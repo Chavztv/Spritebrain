@@ -101,6 +101,7 @@ Owner: Teng (Chavz). Created 2026-11-11.
 
 ## Change log
 
+- 2026-11-27 — **Online text mirror:** private GitHub repo `Chavztv/spritebrain` holds every .md/.py/.json/etc. (no media, no keys) so Claude can read SPRITEBRAIN with the PC off. Update it whenever the PC is on: pack the text files → push (Claude does it). Media lives on the PC + Higgsfield library.
 - 2026-11-27 — realism-002 "Isang Payong" finished and approved; Realism Content: STRICT sync-before-showing rule (SYNC.md, RULES 11), Tagalog spelling fixes (VOICES.md, RULES 12), lessons added.
 - 2026-11-27 — **MAGI-2 motion manga** saved in `CHAVZ STYLE THEME/manga style/MAGI-2-MOTION-MANGA.md` (keyframe with nano_banana_2 → magi_2 10 s 1080p with sound, 25 credits; approved "temple fight" test, original hero + monsters). **realism-002-isang-payong** K-drama Taglish script approved, saved in `Realism Content/episodes/` (not made yet).
 - 2026-11-26 — New content type **`Realism Content/`** (rule 19): full guide, rules, prompt recipe, voices (Chavz + Starla), sync method, costs, lessons, templates incl. tested `revoice.py`; first episode `realism-001-deadline` approved by Teng ("Perfect!").
