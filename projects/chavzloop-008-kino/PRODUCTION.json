@@ -1,0 +1,10 @@
+{
+ "video": "chavzloop-008-kino",
+ "script": "I:/SPRITEBRAIN/next-videos/008-kino-no-editing-app/SCRIPT.md (APPROVED by Teng 2026-11-19)",
+ "style": "kino-montage, Chavz brand colours (violet accent, black/white, gold hero borders)",
+ "voice": {"provider": "ElevenLabs", "voice_id": "xQBcWvYBG6iJ8RZdy3Jj", "model": "eleven_v4", "flow_id": "XP55gUpvl1dKaZDwLF0Z", "generation_id": "egnfqYIV5NQwl715YsHY", "length_s": 52.0, "padded_start_s": 0.3},
+ "elevenlabs_credits": {"before": 75833, "after": 75073},
+ "paid": [{"what": "Chavz voice, one take", "credits": 760, "usd": 0.13, "date": "2026-11-19"}],
+ "film": {"dur_s": 52.4, "bars": 26, "bpm": 119.08, "size": "1080x1920", "fps": 30},
+ "status": "stills v1 sent to Teng 2026-11-19; full render waits for his OK"
+}

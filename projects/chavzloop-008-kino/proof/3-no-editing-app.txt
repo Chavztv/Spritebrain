@@ -1,0 +1,9 @@
+Test 3 — no editing app (checked 2026-11-19)
+chavzloop-002 is built by projects/chavzloop-002-screencast/film/build.sh only:
+ 1. node core/render/still.mjs  (frame 0)
+ 2. node core/render/events.mjs + python mix.py  (score, foley, voice)
+ 3. node core/render/video.mjs  (picture, 30 fps, 1080x1920)
+ 4. sh core/render/mux.sh  (ffmpeg mux, -14 LUFS)
+ 5. still.mjs poster + subs.mjs/srt.py captions
+ 6. loopcheck.py   7. fbmaster.sh (ffmpeg HQ master)
+No Premiere, CapCut, DaVinci or any editor appears in build.sh or PRODUCTION.json. PASS.

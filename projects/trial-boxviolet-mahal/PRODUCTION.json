@@ -1,0 +1,45 @@
+{
+ "video": "TRIAL - Mahal (kino)",
+ "status": "trial, Teng's own copy, not in lineup, not for posting — APPROVED as the box pink test (2026-11-12)",
+ "format": "1920x1080 30 fps, 55.6 s loop, 23 bars",
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "xQBcWvYBG6iJ8RZdy3Jj",
+  "model": "eleven_v4",
+  "flow_id": "d5g7sOrRIMb3r3uN4wIY",
+  "generation_id": "HnRDv3f6Yktm11ktmYNj"
+ },
+ "elevenlabs_credits": {
+  "before": 78354,
+  "after": 77657,
+  "kind": "tracked"
+ },
+ "paid": [
+  {
+   "step": "Chavz voice, one take",
+   "amount": "697 ElevenLabs credits",
+   "usd": 0.12
+  },
+  {
+   "step": "Higgsfield mouth tries (mid, teeth edit, wider edit)",
+   "amount": "about 6 Higgsfield credits; final mouth made locally for free"
+  }
+ ],
+ "checks": {
+  "loudness": "-14.0 LUFS, peak -1.4 dB",
+  "loopcheck_HQ": "PASS 0.80",
+  "blackdetect": 0,
+  "asr": "voice reads back over the music"
+ },
+ "output": "mahal-kino-HQ.mp4 (12 Mbps), film/out/mahal-kino.mp4, poster.jpg",
+ "final": {
+  "hq": "trial-version/Trial HQ/boxpink-HQ-16x9.mp4 (12 Mbps, -14.0 LUFS, peak -2.4 dB)",
+  "preview": "mahal-sport-preview-v5.mp4 (720p)",
+  "design": "sport (?design=sport)",
+  "lipsync": "standard v8 (tools/taglish_lipsync.py, mouth-mid for a)",
+  "outline": "bold black outline on white text",
+  "loop": "page frames 0 and 55.6 s identical (0.0); encoded file 1.46/255 = compression only",
+  "template": "CHAVZ STYLE THEME/box style/box pink/",
+  "working_copy": "F:/dante/CLAUDE/chavzloop/trial-boxviolet-mahal/"
+ }
+}

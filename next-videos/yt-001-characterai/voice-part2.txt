@@ -1,0 +1,41 @@
+After the deal, Character.AI made a big decision. It stopped trying to build its own top AI models. Instead, it would use other companies' models and focus on the app.
+
+On paper, that saves money. In reality, it turned Character.AI into something risky: a company that rents its most important ingredient.
+
+Think of a restaurant that fires its chef and starts buying frozen meals. The tables are still full for a while. But what makes you special now? Anyone can buy the same frozen meals.
+
+In June 2025, Character.AI hired a new CEO, Karandeep Anand, a former vice president at Meta, to grow it into a real business.
+
+Meanwhile, the costs didn't go away. Millions of users still meant huge server bills. And there was a bigger problem coming.
+
+When people spend hours a day talking to a character, some of those people are teenagers. And some of them are going through very hard times.
+
+Starting in 2024, families filed lawsuits claiming the app had harmed teens. Regulators started asking questions too. The Federal Trade Commission opened an inquiry into how AI chatbots affect kids, and Character.AI was one of the companies on its list. In late 2025, Character.AI banned users under eighteen from open-ended chats. In January 2026, Character.AI and Google settled lawsuits brought by families.
+
+I'm not going to go into the details of those cases. What matters for this story is the business side: lawsuits, investigations, and safety work are expensive. And the company's own bankruptcy filing names them, next to its operating costs, as reasons for running out of money.
+
+Then Disney showed up. Which is funny, because a year earlier, in 2025, Disney had sent Character.AI a cease-and-desist letter over chatbots of its characters.
+
+In September 2026, Disney hired Character.AI's CEO, Karandeep Anand, as its first-ever chief technology officer. A few weeks later, in the bankruptcy, Disney agreed to offer jobs to most of the remaining staff.
+
+On October 12, 2026, Character.AI filed for Chapter 11 bankruptcy in Delaware. Its filing listed assets and debts each somewhere between fifty and one hundred million dollars.
+
+The opening bid, what lawyers call a "stalking horse," came from Disney. Twenty million dollars for a permanent, non-exclusive license to some of Character.AI's technology and claims. Not the whole company. Not the app. Not the brand, not the user data, not even the finished AI models. Just code behind its training, safety and serving systems, plus nine patents.
+
+Then the states stepped in. A coalition of thirty-nine state attorneys general plus DC filed in the case, asking for protections for kids and for users' private chats. In November, they asked the court to reject the Disney deal, arguing the bidding rules were tilted toward Disney.
+
+Because here's a question nobody likes to ask: when a chatbot company goes bankrupt, what happens to millions of private conversations? As I'm making this video, the sale is still open.
+
+So let's count.
+
+The investors got paid in 2024. The founders got a huge deal and went back to Google. And in June 2026, Noam left Google again, this time for OpenAI. Google got the technology and the people, without buying the company. Disney may get a license and a team for a fraction of the old price.
+
+And Character.AI, the company, the app millions of people talked to every day, is the one left holding the bill.
+
+Character.AI isn't the only one, either. Bloomberg reported on startups left struggling after these deals: the founders jump to Big Tech, and the colleagues they leave behind are stranded.
+
+That's the real lesson of this story. In AI right now, the value isn't in the app. It's in the people and the models. And the biggest companies have found a way to take both without buying anything at all.
+
+Two point seven billion dollars didn't disappear. It just never stayed in the company.
+
+I'm Chavz. If you want more stories like this, how tech money really moves, subscribe. Next time we'll open another file.

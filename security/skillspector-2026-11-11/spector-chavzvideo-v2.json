@@ -1,0 +1,1415 @@
+{
+  "skill": {
+    "name": "chavzvideo",
+    "source": "C:\\Users\\owner\\.claude\\skills\\chavzvideo",
+    "scanned_at": "2026-11-12T01:46:27.582023+00:00"
+  },
+  "risk_assessment": {
+    "score": 30,
+    "severity": "MEDIUM",
+    "recommendation": "CAUTION",
+    "max_issue_severity": "MEDIUM"
+  },
+  "components": [
+    {
+      "path": "SKILL.md",
+      "type": "markdown",
+      "lines": 88,
+      "executable": false,
+      "size_bytes": 8538,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/loop.md",
+      "type": "markdown",
+      "lines": 76,
+      "executable": false,
+      "size_bytes": 6148,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/loop/LICENSE-marketingskills.txt",
+      "type": "text",
+      "lines": 21,
+      "executable": false,
+      "size_bytes": 1069,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/loop/build-notes.md",
+      "type": "markdown",
+      "lines": 53,
+      "executable": false,
+      "size_bytes": 7376,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/loop/edit-anatomy.md",
+      "type": "markdown",
+      "lines": 88,
+      "executable": false,
+      "size_bytes": 7836,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/loop/sprite-chavz.md",
+      "type": "markdown",
+      "lines": 37,
+      "executable": false,
+      "size_bytes": 4844,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/reel.md",
+      "type": "markdown",
+      "lines": 58,
+      "executable": false,
+      "size_bytes": 4496,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/reel/character-lessons.md",
+      "type": "markdown",
+      "lines": 22,
+      "executable": false,
+      "size_bytes": 2663,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/reel/edit-recipe.md",
+      "type": "markdown",
+      "lines": 56,
+      "executable": false,
+      "size_bytes": 3671,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/reel/phone-gallery.md",
+      "type": "markdown",
+      "lines": 63,
+      "executable": false,
+      "size_bytes": 4245,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/reel/upload-pack.md",
+      "type": "markdown",
+      "lines": 29,
+      "executable": false,
+      "size_bytes": 1728,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/showcase.md",
+      "type": "markdown",
+      "lines": 41,
+      "executable": false,
+      "size_bytes": 3481,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "references/showcase/build-recipe.md",
+      "type": "markdown",
+      "lines": 68,
+      "executable": false,
+      "size_bytes": 5270,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/build_pose_kit.py",
+      "type": "python",
+      "lines": 95,
+      "executable": true,
+      "size_bytes": 5926,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/build_swaps.py",
+      "type": "python",
+      "lines": 26,
+      "executable": true,
+      "size_bytes": 1794,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/check_lipsync.py",
+      "type": "python",
+      "lines": 103,
+      "executable": true,
+      "size_bytes": 6992,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/loopcheck.py",
+      "type": "python",
+      "lines": 13,
+      "executable": true,
+      "size_bytes": 1054,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/make_talk.py",
+      "type": "python",
+      "lines": 83,
+      "executable": true,
+      "size_bytes": 4740,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/tighten_voice.py",
+      "type": "python",
+      "lines": 21,
+      "executable": true,
+      "size_bytes": 1639,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/transcribe.py",
+      "type": "python",
+      "lines": 42,
+      "executable": true,
+      "size_bytes": 1789,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/video_summary.py",
+      "type": "python",
+      "lines": 47,
+      "executable": true,
+      "size_bytes": 2876,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    },
+    {
+      "path": "scripts/word_visemes.py",
+      "type": "python",
+      "lines": 75,
+      "executable": true,
+      "size_bytes": 5673,
+      "source_url": null,
+      "source_identity": null,
+      "source_digest": null
+    }
+  ],
+  "structured_summaries": [],
+  "issues": [
+    {
+      "id": "LP3",
+      "finding_id": "finding-4b619cc6c7cb4804b65a510023d11ba8",
+      "category": "MCP Least Privilege",
+      "pattern": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, shell.",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 1,
+        "end_line": null
+      },
+      "finding": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, shell.",
+      "explanation": "Without declared permissions the skill's intent is opaque and cannot be validated.",
+      "remediation": "Clarify the skill's intended tool scope and review how the host runtime enforces it; runtime permissions are unknown unless separately verified. For Claude Code / Agent Skills SKILL.md, 'allowed-tools' records preapproved tools, not a permission ceiling; add a tool only when it is independently approved as necessary, not to silence this finding. For MCP server manifests, use a 'permissions' list naming the required capabilities.",
+      "code_snippet": null,
+      "intent": null,
+      "tags": [
+        "ASI02"
+      ],
+      "evidence": {},
+      "match_fingerprint": null,
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 1,
+          "end_line": null
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "EA2",
+      "finding_id": "finding-63d5374df89c47cca0b5165cb6f69db5",
+      "category": "Excessive Agency",
+      "pattern": "Autonomous Decision Making",
+      "severity": "MEDIUM",
+      "confidence": 0.75,
+      "location": {
+        "file": "SKILL.md",
+        "start_line": 44,
+        "end_line": null,
+        "start_column": 18
+      },
+      "finding": "without asking",
+      "explanation": "Skill enables autonomous high-impact decisions without human-in-the-loop verification. Critical operations (destructive commands, financial transactions, data deletion) should require explicit user confirmation.",
+      "remediation": "Add human-in-the-loop confirmation for destructive, irreversible, or high-impact operations. Never auto-execute commands that modify files, send data, or alter system state.",
+      "code_snippet": "## Rules for every mode\n- **Teng reviews twice:** the script, then the finished video. Everything between runs without re-asking unless a\n  step costs over about 1 US dollar. Paid tools: `estimate_only` / `simulate_cost` first; one take; never retry a\n  paid generation without asking.\n- **Voice:** the Chavz voice, ElevenLabs `voice_id xQBcWvYBG6iJ8RZdy3Jj` (`eleven_v4`). Subtract every\n  `credit_costs` from `F:\\dante\\CLAUDE\\herk-edit-kit\\video-projects\\_chavz-kit\\elevenlabs-credits.json` and log it\n  in the project's `PRODUCTION.json` (`elevenlabs_credits.before/after`, `paid` list). Never ask Teng for a",
+      "intent": null,
+      "tags": [
+        "Excessive Agency"
+      ],
+      "evidence": {},
+      "match_fingerprint": "8dc77d3dce9ba1f2672e813265a1b1a0c8594866ef38a4e978bf4f4451795465",
+      "occurrences": [
+        {
+          "file": "SKILL.md",
+          "start_line": 44,
+          "end_line": null,
+          "start_column": 18
+        }
+      ],
+      "surface": "instructions"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-bc3e1f0464ae4e5aa99c8481c5c313e4",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/check_lipsync.py",
+        "start_line": 21,
+        "end_line": 21,
+        "start_column": 25,
+        "end_column": 213
+      },
+      "finding": "subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-map', '0:a:0', '-af', 'aresample=async=1:first_pts=0', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True)",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "    results.append(ok or warn)\n    print(f\"{'PASS' if ok else 'WARN' if warn else 'FAIL'}  {name}: {detail}\")\ndef audio(p):\n    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-map', '0:a:0', '-af', 'aresample=async=1:first_pts=0', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)\ndef env(x, h):\n    n = len(x) // h\n    return np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1))",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "d18bed4fb63ec0e66c886af447c4b9c350a5a93644c9232617b0c9c51655abeb",
+      "occurrences": [
+        {
+          "file": "scripts/check_lipsync.py",
+          "start_line": 21,
+          "end_line": 21,
+          "start_column": 25,
+          "end_column": 213
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-c76944a2ad0943e8bd831427b31b7aef",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/check_lipsync.py",
+        "start_line": 83,
+        "end_line": 83,
+        "start_column": 6,
+        "end_column": 186
+      },
+      "finding": "subprocess.run(['ffmpeg', '-v', 'error', '-i', a.clip, '-vf', f'crop=420:330:168:520,scale={W2}:{H2}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True)",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "order = [w for w in words if len(letters(w['text'])) >= 3]\npick = [order[int(i)] for i in np.linspace(0, len(order) - 1, min(12, len(order)))]\nW2, H2 = 280, 220\nraw = subprocess.run(['ffmpeg', '-v', 'error', '-i', a.clip, '-vf', f'crop=420:330:168:520,scale={W2}:{H2}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout\nclip = np.frombuffer(raw, np.uint8).reshape(-1, H2, W2, 3)\ntiles = []\nfor w in pick:",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "0f740a3e38c14efac43b20547fd70501b0ff92f1f6c73fc51794b5c8f32946e1",
+      "occurrences": [
+        {
+          "file": "scripts/check_lipsync.py",
+          "start_line": 83,
+          "end_line": 83,
+          "start_column": 6,
+          "end_column": 186
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-f6168ac46bd148aaa2c0c4afe38c26b0",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/loopcheck.py",
+        "start_line": 9,
+        "end_line": 9,
+        "start_column": 0,
+        "end_column": 118
+      },
+      "finding": "subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp4, '-vf', r'select=eq(n\\,0)', '-frames:v', '1', a], check=True)",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "from PIL import Image, ImageChops, ImageStat\nmp4 = sys.argv[1]; lim = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0\nd = tempfile.mkdtemp(); a, b = os.path.join(d, 'first.png'), os.path.join(d, 'last.png')\nsubprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp4, '-vf', r'select=eq(n\\,0)', '-frames:v', '1', a], check=True)\nsubprocess.run(['ffmpeg', '-v', 'error', '-y', '-sseof', '-0.2', '-i', mp4, '-vf', 'reverse', '-frames:v', '1', b], check=True)\nm = ImageStat.Stat(ImageChops.difference(Image.open(a).convert('L'), Image.open(b).convert('L'))).mean[0]\nprint(f\"LOOP {'PASS' if m <= lim else 'FAIL'}: first vs last frame mean difference {m:.2f} / 255 (limit {lim})\")",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "1298777d860b4edd72d8e06de5b7e27a62999d720e000c6a91be4bbe5aece645",
+      "occurrences": [
+        {
+          "file": "scripts/loopcheck.py",
+          "start_line": 9,
+          "end_line": 9,
+          "start_column": 0,
+          "end_column": 118
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-c0911c005d904f91992ea6fc7da082cd",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/loopcheck.py",
+        "start_line": 10,
+        "end_line": 10,
+        "start_column": 0,
+        "end_column": 127
+      },
+      "finding": "subprocess.run(['ffmpeg', '-v', 'error', '-y', '-sseof', '-0.2', '-i', mp4, '-vf', 'reverse', '-frames:v', '1', b], check=True)",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "mp4 = sys.argv[1]; lim = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0\nd = tempfile.mkdtemp(); a, b = os.path.join(d, 'first.png'), os.path.join(d, 'last.png')\nsubprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp4, '-vf', r'select=eq(n\\,0)', '-frames:v', '1', a], check=True)\nsubprocess.run(['ffmpeg', '-v', 'error', '-y', '-sseof', '-0.2', '-i', mp4, '-vf', 'reverse', '-frames:v', '1', b], check=True)\nm = ImageStat.Stat(ImageChops.difference(Image.open(a).convert('L'), Image.open(b).convert('L'))).mean[0]\nprint(f\"LOOP {'PASS' if m <= lim else 'FAIL'}: first vs last frame mean difference {m:.2f} / 255 (limit {lim})\")\nsys.exit(0 if m <= lim else 1)",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "1a147418e42ad7e3dee1481705adb00259c52c06a11597574cac489a9d12eae2",
+      "occurrences": [
+        {
+          "file": "scripts/loopcheck.py",
+          "start_line": 10,
+          "end_line": 10,
+          "start_column": 0,
+          "end_column": 127
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-82edf1b0fa9d403eb6abf0d2d23165f9",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/make_talk.py",
+        "start_line": 16,
+        "end_line": 16,
+        "start_column": 6,
+        "end_column": 139
+      },
+      "finding": "subprocess.run(['ffmpeg', '-v', 'error', '-i', AUD, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True)",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "ap.add_argument('--words'); ap.add_argument('--kit', default='F:/dante/CLAUDE/herk-edit-kit/video-projects/_chavz-kit')\na = ap.parse_args()\nAUD, D, OUT, FPS, C = a.voice, a.seconds, a.out, 30, Path(a.kit) / 'character'\nraw = subprocess.run(['ffmpeg', '-v', 'error', '-i', AUD, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout\nx = np.frombuffer(raw, np.float32)\nmrate, lead = 15, 0.03\nmh = 16000 // mrate; mn = len(x) // mh",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "6ddb2b3add94fe7caa4bc1d714bc6b8ab16c326da3a812a1f63cf2322cad14a1",
+      "occurrences": [
+        {
+          "file": "scripts/make_talk.py",
+          "start_line": 16,
+          "end_line": 16,
+          "start_column": 6,
+          "end_column": 139
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-b1cd0f644f374ebe92068d694dc80c9c",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/make_talk.py",
+        "start_line": 72,
+        "end_line": 73,
+        "start_column": 4,
+        "end_column": 100
+      },
+      "finding": "subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',\n    '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-g', '",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "        if m != 'rest': im.alpha_composite(sw[m], (0, 130))\n        cache[(m, b)] = im.convert('RGB')\n    return cache[(m, b)]\np = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',\n    '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', '-g', '30', OUT], stdin=subprocess.PIPE)\nfor f in range(int(round(D * FPS))):\n    t = f / FPS",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "06f9ef483facb93ff0d953467dc2388f4a4412b9d556339e05ff6efd3dde484c",
+      "occurrences": [
+        {
+          "file": "scripts/make_talk.py",
+          "start_line": 72,
+          "end_line": 73,
+          "start_column": 4,
+          "end_column": 100
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-a70509880f4d49d08a05f4b038b28afb",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/tighten_voice.py",
+        "start_line": 6,
+        "end_line": 6,
+        "start_column": 6,
+        "end_column": 165
+      },
+      "finding": "subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af', 'silencedetect=noise=-35dB:d=0.28', '-f', 'null', '-'], capture_output=True, text=True)",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "import numpy as np\nSR, KEEP, FADE = 48000, .22, int(.008 * 48000)\nsrc = 'source/voice.mp3'\nlog = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af', 'silencedetect=noise=-35dB:d=0.28', '-f', 'null', '-'], capture_output=True, text=True).stderr\nst = [float(v) for v in re.findall(r'silence_start: ([\\d.]+)', log)]; en = [float(v) for v in re.findall(r'silence_end: ([\\d.]+)', log)]\nx = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()\ncuts = [(a + KEEP / 2, b - KEEP / 2) for a, b in zip(st, en) if b - a > KEEP + .02 and b < len(x) / SR - .05]",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "941dee0e8462b09a8917fdb5863bc316bf4af4226abee235c2e56171c3348dca",
+      "occurrences": [
+        {
+          "file": "scripts/tighten_voice.py",
+          "start_line": 6,
+          "end_line": 6,
+          "start_column": 6,
+          "end_column": 165
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-ef71320dce6e434189853b91cb3a2fee",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/tighten_voice.py",
+        "start_line": 8,
+        "end_line": 8,
+        "start_column": 18,
+        "end_column": 151
+      },
+      "finding": "subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True)",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "src = 'source/voice.mp3'\nlog = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af', 'silencedetect=noise=-35dB:d=0.28', '-f', 'null', '-'], capture_output=True, text=True).stderr\nst = [float(v) for v in re.findall(r'silence_start: ([\\d.]+)', log)]; en = [float(v) for v in re.findall(r'silence_end: ([\\d.]+)', log)]\nx = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).copy()\ncuts = [(a + KEEP / 2, b - KEEP / 2) for a, b in zip(st, en) if b - a > KEEP + .02 and b < len(x) / SR - .05]\nparts, pos = [], 0\nfor a, b in cuts:",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "1de53a40f7098d6a69d25b88218cd9625342f95d9aee2009213fb58a19dad2b5",
+      "occurrences": [
+        {
+          "file": "scripts/tighten_voice.py",
+          "start_line": 8,
+          "end_line": 8,
+          "start_column": 18,
+          "end_column": 151
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-295656feba68422d8b70eff6aaa6c845",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/tighten_voice.py",
+        "start_line": 18,
+        "end_line": 18,
+        "start_column": 4,
+        "end_column": 177
+      },
+      "finding": "subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s24le', 'source/voice-tight.wav'], stdin=subprocess.PIPE)",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "ramp = np.linspace(0, 1, FADE, dtype=np.float32)\nfor p in parts[1:]:\n    out = np.concatenate([out[:-FADE], out[-FADE:] * ramp[::-1] + p[:FADE] * ramp, p[FADE:]])\np = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s24le', 'source/voice-tight.wav'], stdin=subprocess.PIPE)\np.stdin.write(out.tobytes()); p.stdin.close(); p.wait()\njson.dump({'cuts': cuts, 'reason': 'Pauses shortened to 0.22 s to stay under 30 seconds; no words removed.'}, open('analysis/voice-cuts.json', 'w'), indent=1)\nprint('cuts', len(cuts), 'from', round(len(x) / SR, 2), 'to', round(len(out) / SR, 2))",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "ee12fca89485d8e4bbc087174a31c6d7d683ba0b37e561aff4e8eaa083e8e548",
+      "occurrences": [
+        {
+          "file": "scripts/tighten_voice.py",
+          "start_line": 18,
+          "end_line": 18,
+          "start_column": 4,
+          "end_column": 177
+        }
+      ],
+      "surface": "code"
+    },
+    {
+      "id": "AST4",
+      "finding_id": "finding-a1b3c96b1ce34faaabc289f3dfc58d6f",
+      "category": "Dangerous Code Execution",
+      "pattern": "subprocess module call",
+      "severity": "MEDIUM",
+      "confidence": 0.7,
+      "location": {
+        "file": "scripts/video_summary.py",
+        "start_line": 17,
+        "end_line": 17,
+        "start_column": 15,
+        "end_column": 152
+      },
+      "finding": "subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a.draft], capture_output=True, text=True)",
+      "explanation": "subprocess module calls execute external commands. Without careful input validation, this enables command injection.",
+      "remediation": "Use subprocess.run() with shell=False and an explicit argument list. Validate all inputs and avoid passing user-controlled data to commands.",
+      "code_snippet": "    d = datetime.fromisoformat(s.replace('Z', '+00:00'))\n    return d if d.tzinfo else d.astimezone()\nstart, end = when(a.start), when(a.end)\nlength = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a.draft], capture_output=True, text=True).stdout)\nseen, tok, files = set(), dict(input=0, output=0, cache_read=0, cache_write=0), 0\nfor f in glob.glob(a.transcripts + '/**/*.jsonl', recursive=True):\n    if datetime.fromtimestamp(os.path.getmtime(f), timezone.utc) < start:",
+      "intent": null,
+      "tags": [
+        "Dangerous Code Execution"
+      ],
+      "evidence": {},
+      "match_fingerprint": "4904a676c6dcd8ab833dbf93436b86e68aa55f38a3a999d9061b2b7ed7711fe9",
+      "occurrences": [
+        {
+          "file": "scripts/video_summary.py",
+          "start_line": 17,
+          "end_line": 17,
+          "start_column": 15,
+          "end_column": 152
+        }
+      ],
+      "surface": "code"
+    }
+  ],
+  "suppressed_count": 0,
+  "suppressed": [],
+  "metadata": {
+    "has_executable_scripts": true,
+    "skillspector_version": "2.12.0",
+    "llm_requested": false,
+    "llm_available": false,
+    "meta_analysis_applied": false,
+    "inference_usage": [],
+    "llm_provenance": {
+      "schema_version": 1,
+      "provider": {
+        "configured_adapter": "unknown",
+        "resolved_adapter": "unknown",
+        "effective_adapter": "not_applicable",
+        "effective_adapters": [],
+        "service": "unknown",
+        "routing": {
+          "deployment_override": null,
+          "deployment_source": "unknown",
+          "api_version": null,
+          "api_version_source": "unknown"
+        }
+      },
+      "analyzers": [
+        {
+          "analyzer_id": "mcp_tool_poisoning",
+          "model": "z-ai/glm-5.3",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.12.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "3c2c5d7a1ee148d228398070b91d3beaf0d73b11",
+              "source": "package_vcs_metadata"
+            }
+          }
+        },
+        {
+          "analyzer_id": "semantic_developer_intent",
+          "model": "z-ai/glm-5.3",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.12.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "3c2c5d7a1ee148d228398070b91d3beaf0d73b11",
+              "source": "package_vcs_metadata"
+            }
+          }
+        },
+        {
+          "analyzer_id": "semantic_quality_policy",
+          "model": "z-ai/glm-5.3",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.12.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "3c2c5d7a1ee148d228398070b91d3beaf0d73b11",
+              "source": "package_vcs_metadata"
+            }
+          }
+        },
+        {
+          "analyzer_id": "semantic_security_discovery",
+          "model": "z-ai/glm-5.3",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.12.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "3c2c5d7a1ee148d228398070b91d3beaf0d73b11",
+              "source": "package_vcs_metadata"
+            }
+          }
+        },
+        {
+          "analyzer_id": "meta_analyzer",
+          "model": "z-ai/glm-5.3",
+          "model_source": "resolved_configuration",
+          "analyzer_revision": {
+            "value": "2.12.0",
+            "source": "skillspector_package",
+            "source_revision": {
+              "value": "3c2c5d7a1ee148d228398070b91d3beaf0d73b11",
+              "source": "package_vcs_metadata"
+            }
+          }
+        }
+      ],
+      "sampling": {
+        "temperature": {
+          "requested": null,
+          "source": "provider_default",
+          "forwarded_to_client": null,
+          "adapter_support": false,
+          "provider_support": "unknown"
+        },
+        "seed": {
+          "requested": null,
+          "source": "unset",
+          "forwarded_to_client": null,
+          "adapter_support": false,
+          "provider_support": "unknown"
+        },
+        "reasoning_effort": {
+          "requested": null,
+          "source": "provider_default",
+          "forwarded_to_client": null,
+          "adapter_support": false,
+          "provider_support": "unknown"
+        }
+      },
+      "determinism": {
+        "classification": "not_applicable",
+        "control_status": "not_applied",
+        "provider_guarantee": false,
+        "reason": "LLM analysis was not executed for this scan."
+      }
+    },
+    "filtering_mode": "heuristic"
+  },
+  "execution_successful": true,
+  "analysis_completeness": {
+    "total_components": 22,
+    "scanned_components": 22,
+    "coverage_percent": 100.0,
+    "is_complete": true,
+    "status": "complete_with_caveats",
+    "execution_successful": true,
+    "fully_inspected_files": 22,
+    "partially_inspected_files": 0,
+    "entirely_uninspected_files": 0,
+    "ledger_exceptions": [
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 33,
+        "end_line": 33,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 39,
+        "end_line": 39,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 47,
+        "end_line": 47,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 53,
+        "end_line": 53,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 60,
+        "end_line": 60,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 61,
+        "end_line": 61,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 64,
+        "end_line": 64,
+        "fatal": false
+      },
+      {
+        "outcome": "partial",
+        "phase": "reference_resolution",
+        "reason_code": "reference_missing",
+        "message": "A local path-like reference does not match any bundled artifact, such as a file the skill writes at runtime.",
+        "path": "SKILL.md",
+        "start_line": 65,
+        "end_line": 65,
+        "fatal": false
+      }
+    ],
+    "scope_exclusions": [],
+    "analyzer_statuses": [
+      {
+        "analyzer_id": "artifact_integrity",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "behavioral_ast",
+        "status": "completed",
+        "planned_work": 9,
+        "completed": 9,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "behavioral_taint_tracking",
+        "status": "completed",
+        "planned_work": 9,
+        "completed": 9,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "bundled_execution_surface",
+        "status": "not_applicable",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "no_applicable_files",
+        "message": "No files matched this analyzer's applicability contract."
+      },
+      {
+        "analyzer_id": "mcp_least_privilege",
+        "status": "completed",
+        "planned_work": 10,
+        "completed": 10,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "mcp_rug_pull",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "mcp_tool_poisoning",
+        "status": "completed",
+        "planned_work": 1,
+        "completed": 1,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "meta_analyzer",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "semantic_developer_intent",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "semantic_quality_policy",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "semantic_security_discovery",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "static_patterns_agent_snooping",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_anti_refusal",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_data_exfiltration",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_deserialization",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_excessive_agency",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_harmful_content",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_memory_poisoning",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_output_handling",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_privilege_escalation",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_prompt_injection",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_rogue_agent",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_ssrf",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_supply_chain",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_system_prompt_leakage",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_tool_misuse",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_yara",
+        "status": "completed",
+        "planned_work": 22,
+        "completed": 22,
+        "partial": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      }
+    ],
+    "references": [
+      {
+        "source_path": "SKILL.md",
+        "line": 13,
+        "column": 226,
+        "evidence": "oop reel, Lemo style, small sprite, last frame = frame 0 | [references/loop.md](references/loop.md) |",
+        "target_path": "references/loop.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 13,
+        "column": 206,
+        "evidence": "| ~50\u201357 s 9:16 FB loop reel, Lemo style, small sprite, last frame = frame 0 | [references/loop.md](references/loop.md) |",
+        "target_path": "references/loop.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 14,
+        "column": 149,
+        "evidence": "talking big-head reel, Herk HyperFrames edit, Chavz Gold | [references/reel.md](references/reel.md) |",
+        "target_path": "references/reel.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 14,
+        "column": 129,
+        "evidence": "chavz-reel` | \u226430 s talking big-head reel, Herk HyperFrames edit, Chavz Gold | [references/reel.md](references/reel.md) |",
+        "target_path": "references/reel.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 15,
+        "column": 170,
+        "evidence": "owcase, big-head placements, asks 16:9 or 9:16 first | [references/showcase.md](references/showcase.md) |",
+        "target_path": "references/showcase.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "markdown_link"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 15,
+        "column": 146,
+        "evidence": "z-showcase` | 45\u201390 s showcase, big-head placements, asks 16:9 or 9:16 first | [references/showcase.md](references/showcase.md) |",
+        "target_path": "references/showcase.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "plain_path"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 33,
+        "column": 69,
+        "evidence": "posts it and tracks it. If the lineup idea already has an approved `SCRIPT.md` (from `chavzscript`), use it and skip",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 39,
+        "column": 72,
+        "evidence": "Before any paid step (voice, images), run the script's **test plan** (`IDEA.md` \u2192 `## Test plan`) for real and confirm every claim works. Save the proof (screen",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 47,
+        "column": 21,
+        "evidence": "in the project's `PRODUCTION.json` (`elevenlabs_credits.before/after`, `paid` list). Never ask Teng for a",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 53,
+        "column": 45,
+        "evidence": "be the real owner). Internal `CREDITS` / `BREAKDOWN.md` may record where the idea came from.",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 56,
+        "column": 183,
+        "evidence": "s into his head in a rounded square and back, both morphs on a music beat (see `references/loop/build-notes.md`, 002 v2).",
+        "target_path": "references/loop/build-notes.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 60,
+        "column": 50,
+        "evidence": "1. **HQ master \u2014 this is the file to post.** `sh film/tools/fbmaster.sh <picture.mp4> <final.mp4> <name>-HQ.mp4`",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "inline_command"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 61,
+        "column": 11,
+        "evidence": "(copy `fbmaster.sh` from `F:\\dante\\CLAUDE\\chavzloop\\001-claude-loop-reels\\film\\tools\\`): H.264 High, 2-pass",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 63,
+        "column": 16,
+        "evidence": "Loop mode: `loopcheck.py` must PASS on the HQ file too.",
+        "target_path": "scripts/loopcheck.py",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 64,
+        "column": 21,
+        "evidence": "2. **Cover:** copy `make_cover.py` from `F:\\dante\\CLAUDE\\chavzloop\\001-claude-loop-reels\\` \u2014 approved 9:16 thumbnail",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 65,
+        "column": 43,
+        "evidence": "look with the real sprite (a pose kit `base.png`, cut out), hook from the script, Chavz Gold; change only",
+        "target_path": null,
+        "status": "missing",
+        "disposition": "partial",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 68,
+        "column": 22,
+        "evidence": "3. **Upload pack** (`upload-pack.md`): title, caption (hook, real links only, honest AI note, \"Follow para sa Part N\"",
+        "target_path": "references/reel/upload-pack.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 70,
+        "column": 11,
+        "evidence": "001's `upload-pack.md`; reel/showcase detail in `references/reel/upload-pack.md`.",
+        "target_path": "references/reel/upload-pack.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 70,
+        "column": 53,
+        "evidence": "001's `upload-pack.md`; reel/showcase detail in `references/reel/upload-pack.md`.",
+        "target_path": "references/reel/upload-pack.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 79,
+        "column": 6,
+        "evidence": "(`references/loop/build-notes.md`, `references/reel/edit-recipe.md`, `references/showcase/build-recipe.md`) and",
+        "target_path": "references/loop/build-notes.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 79,
+        "column": 40,
+        "evidence": "(`references/loop/build-notes.md`, `references/reel/edit-recipe.md`, `references/showcase/build-recipe.md`) and",
+        "target_path": "references/reel/edit-recipe.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 79,
+        "column": 74,
+        "evidence": "(`references/loop/build-notes.md`, `references/reel/edit-recipe.md`, `references/showcase/build-recipe.md`) and",
+        "target_path": "references/showcase/build-recipe.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 83,
+        "column": 4,
+        "evidence": "- `references/loop.md`, `reel.md`, `showcase.md` \u2014 the full steps per mode.",
+        "target_path": "references/loop.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 83,
+        "column": 26,
+        "evidence": "- `references/loop.md`, `reel.md`, `showcase.md` \u2014 the full steps per mode.",
+        "target_path": "references/reel.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      },
+      {
+        "source_path": "SKILL.md",
+        "line": 83,
+        "column": 37,
+        "evidence": "- `references/loop.md`, `reel.md`, `showcase.md` \u2014 the full steps per mode.",
+        "target_path": "references/showcase.md",
+        "status": "resolved",
+        "disposition": "analyzed",
+        "reference_kind": "quoted_or_code"
+      }
+    ],
+    "limitations": [],
+    "findings_before_filtering": 12,
+    "findings_after_filtering": 12,
+    "dependency_inspection": {
+      "enabled": false,
+      "status": "not_requested",
+      "mode": "static_local",
+      "locked_entries": 0,
+      "inspected_artifacts": 0,
+      "artifacts": []
+    }
+  }
+}

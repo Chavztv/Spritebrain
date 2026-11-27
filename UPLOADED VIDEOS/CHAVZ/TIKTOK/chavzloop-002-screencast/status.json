@@ -1,0 +1,31 @@
+{
+  "video": "chavzloop-002-screencast",
+  "title": "Iisang utak (Part 2)",
+  "account": "CHAVZ",
+  "file": "chavzloop-002-HQ.mp4",
+  "review": "approved",
+  "post_plan": "today",
+  "added": "2026-11-11",
+  "platforms": {
+    "FBPAGE": {
+      "status": "uploaded",
+      "date": "2026-11-19",
+      "link": "https://www.facebook.com/reel/2325747404857913/"
+    },
+    "INSTAGRAM": {
+      "status": "uploaded",
+      "date": "2026-11-22",
+      "link": "https://www.instagram.com/reel/DgCB3IkS7T3/"
+    },
+    "TIKTOK": {
+      "status": "uploaded",
+      "date": "2026-11-22",
+      "link": "https://www.tiktok.com/@chavz.ai/video/7710854995494669569"
+    },
+    "YOUTUBE": {
+      "status": "skipped",
+      "date": "2026-11-22"
+    }
+  },
+  "approved_on": "2026-11-11"
+}

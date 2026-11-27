@@ -1,0 +1,417 @@
+[
+ {
+  "start": 0.0,
+  "end": 0.34,
+  "word": "In"
+ },
+ {
+  "start": 0.34,
+  "end": 0.6,
+  "word": "August"
+ },
+ {
+  "start": 0.6,
+  "end": 1.28,
+  "word": "2024,"
+ },
+ {
+  "start": 1.88,
+  "end": 2.04,
+  "word": "Google"
+ },
+ {
+  "start": 2.04,
+  "end": 2.36,
+  "word": "paid"
+ },
+ {
+  "start": 2.36,
+  "end": 2.66,
+  "word": "$2"
+ },
+ {
+  "start": 2.66,
+  "end": 3.32,
+  "word": ".7"
+ },
+ {
+  "start": 3.32,
+  "end": 3.72,
+  "word": "billion"
+ },
+ {
+  "start": 3.72,
+  "end": 4.46,
+  "word": "to"
+ },
+ {
+  "start": 4.46,
+  "end": 4.6,
+  "word": "a"
+ },
+ {
+  "start": 4.6,
+  "end": 4.84,
+  "word": "company"
+ },
+ {
+  "start": 4.84,
+  "end": 5.1,
+  "word": "called"
+ },
+ {
+  "start": 5.1,
+  "end": 5.48,
+  "word": "Character"
+ },
+ {
+  "start": 5.48,
+  "end": 6.34,
+  "word": "AI."
+ },
+ {
+  "start": 7.02,
+  "end": 7.12,
+  "word": "In"
+ },
+ {
+  "start": 7.12,
+  "end": 7.42,
+  "word": "October"
+ },
+ {
+  "start": 7.42,
+  "end": 8.34,
+  "word": "2026,"
+ },
+ {
+  "start": 8.74,
+  "end": 8.8,
+  "word": "that"
+ },
+ {
+  "start": 8.8,
+  "end": 9.14,
+  "word": "company"
+ },
+ {
+  "start": 9.14,
+  "end": 9.5,
+  "word": "filed"
+ },
+ {
+  "start": 9.5,
+  "end": 9.68,
+  "word": "for"
+ },
+ {
+  "start": 9.68,
+  "end": 10.04,
+  "word": "bankruptcy,"
+ },
+ {
+  "start": 10.52,
+  "end": 10.86,
+  "word": "and"
+ },
+ {
+  "start": 10.86,
+  "end": 10.98,
+  "word": "the"
+ },
+ {
+  "start": 10.98,
+  "end": 11.18,
+  "word": "best"
+ },
+ {
+  "start": 11.18,
+  "end": 11.52,
+  "word": "offer"
+ },
+ {
+  "start": 11.52,
+  "end": 11.7,
+  "word": "on"
+ },
+ {
+  "start": 11.7,
+  "end": 11.8,
+  "word": "the"
+ },
+ {
+  "start": 11.8,
+  "end": 12.12,
+  "word": "table"
+ },
+ {
+  "start": 12.12,
+  "end": 12.4,
+  "word": "came"
+ },
+ {
+  "start": 12.4,
+  "end": 12.6,
+  "word": "from"
+ },
+ {
+  "start": 12.6,
+  "end": 12.94,
+  "word": "Disney,"
+ },
+ {
+  "start": 13.32,
+  "end": 13.56,
+  "word": "$20"
+ },
+ {
+  "start": 13.56,
+  "end": 13.88,
+  "word": "million."
+ },
+ {
+  "start": 14.66,
+  "end": 15.06,
+  "word": "Not"
+ },
+ {
+  "start": 15.06,
+  "end": 15.24,
+  "word": "for"
+ },
+ {
+  "start": 15.24,
+  "end": 15.32,
+  "word": "the"
+ },
+ {
+  "start": 15.32,
+  "end": 15.6,
+  "word": "company."
+ },
+ {
+  "start": 16.12,
+  "end": 16.36,
+  "word": "Not"
+ },
+ {
+  "start": 16.36,
+  "end": 16.58,
+  "word": "even"
+ },
+ {
+  "start": 16.58,
+  "end": 16.8,
+  "word": "for"
+ },
+ {
+  "start": 16.8,
+  "end": 16.9,
+  "word": "the"
+ },
+ {
+  "start": 16.9,
+  "end": 17.2,
+  "word": "app."
+ },
+ {
+  "start": 17.72,
+  "end": 17.92,
+  "word": "For"
+ },
+ {
+  "start": 17.92,
+  "end": 18.04,
+  "word": "a"
+ },
+ {
+  "start": 18.04,
+  "end": 18.3,
+  "word": "license"
+ },
+ {
+  "start": 18.3,
+  "end": 18.56,
+  "word": "to"
+ },
+ {
+  "start": 18.56,
+  "end": 18.74,
+  "word": "some"
+ },
+ {
+  "start": 18.74,
+  "end": 18.84,
+  "word": "of"
+ },
+ {
+  "start": 18.84,
+  "end": 18.96,
+  "word": "its"
+ },
+ {
+  "start": 18.96,
+  "end": 19.24,
+  "word": "code."
+ },
+ {
+  "start": 19.74,
+  "end": 19.94,
+  "word": "So"
+ },
+ {
+  "start": 19.94,
+  "end": 20.12,
+  "word": "where"
+ },
+ {
+  "start": 20.12,
+  "end": 20.3,
+  "word": "did"
+ },
+ {
+  "start": 20.3,
+  "end": 20.56,
+  "word": "$2"
+ },
+ {
+  "start": 20.56,
+  "end": 21.16,
+  "word": ".7"
+ },
+ {
+  "start": 21.16,
+  "end": 21.52,
+  "word": "billion"
+ },
+ {
+  "start": 21.52,
+  "end": 22.12,
+  "word": "go?"
+ },
+ {
+  "start": 22.86,
+  "end": 23.2,
+  "word": "Here's"
+ },
+ {
+  "start": 23.2,
+  "end": 23.3,
+  "word": "the"
+ },
+ {
+  "start": 23.3,
+  "end": 23.54,
+  "word": "strange"
+ },
+ {
+  "start": 23.54,
+  "end": 23.82,
+  "word": "part."
+ },
+ {
+  "start": 24.12,
+  "end": 24.3,
+  "word": "Nobody"
+ },
+ {
+  "start": 24.3,
+  "end": 24.66,
+  "word": "stole"
+ },
+ {
+  "start": 24.66,
+  "end": 24.82,
+  "word": "it."
+ },
+ {
+  "start": 25.24,
+  "end": 25.58,
+  "word": "Everything"
+ },
+ {
+  "start": 25.58,
+  "end": 25.82,
+  "word": "in"
+ },
+ {
+  "start": 25.82,
+  "end": 25.96,
+  "word": "this"
+ },
+ {
+  "start": 25.96,
+  "end": 26.24,
+  "word": "story"
+ },
+ {
+  "start": 26.24,
+  "end": 26.44,
+  "word": "was"
+ },
+ {
+  "start": 26.44,
+  "end": 26.76,
+  "word": "legal."
+ },
+ {
+  "start": 26.76,
+  "end": 27.34,
+  "word": "And"
+ },
+ {
+  "start": 27.34,
+  "end": 27.6,
+  "word": "that's"
+ },
+ {
+  "start": 27.6,
+  "end": 27.98,
+  "word": "exactly"
+ },
+ {
+  "start": 27.98,
+  "end": 28.24,
+  "word": "why"
+ },
+ {
+  "start": 28.24,
+  "end": 28.36,
+  "word": "it"
+ },
+ {
+  "start": 28.36,
+  "end": 28.7,
+  "word": "matters."
+ },
+ {
+  "start": 29.24,
+  "end": 29.46,
+  "word": "On"
+ },
+ {
+  "start": 29.46,
+  "end": 29.88,
+  "word": "Chuffs,"
+ },
+ {
+  "start": 30.28,
+  "end": 30.62,
+  "word": "let's"
+ },
+ {
+  "start": 30.62,
+  "end": 30.8,
+  "word": "open"
+ },
+ {
+  "start": 30.8,
+  "end": 30.94,
+  "word": "the"
+ },
+ {
+  "start": 30.94,
+  "end": 31.18,
+  "word": "file."
+ }
+]

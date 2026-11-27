@@ -1,0 +1,647 @@
+[
+{
+"word": "Wala",
+"start": 0.3,
+"end": 0.64
+},
+{
+"word": "akong",
+"start": 0.64,
+"end": 0.84
+},
+{
+"word": "premiere,",
+"start": 0.84,
+"end": 1.46
+},
+{
+"word": "wala",
+"start": 1.9,
+"end": 2.08
+},
+{
+"word": "akong",
+"start": 2.08,
+"end": 2.32
+},
+{
+"word": "cap",
+"start": 2.32,
+"end": 2.62
+},
+{
+"word": "cut.",
+"start": 2.62,
+"end": 3.1
+},
+{
+"word": "Pero",
+"start": 3.4,
+"end": 3.58
+},
+{
+"word": "may",
+"start": 3.58,
+"end": 3.92
+},
+{
+"word": "rila",
+"start": 3.92,
+"end": 4.2
+},
+{
+"word": "ko.",
+"start": 4.2,
+"end": 4.76
+},
+{
+"word": "Ito",
+"start": 4.96,
+"end": 5.18
+},
+{
+"word": "mismo.",
+"start": 5.18,
+"end": 5.54
+},
+{
+"word": "Walang",
+"start": 6.16,
+"end": 6.4
+},
+{
+"word": "timeline,",
+"start": 6.4,
+"end": 7.02
+},
+{
+"word": "walang",
+"start": 7.34,
+"end": 7.58
+},
+{
+"word": "hilahila",
+"start": 7.58,
+"end": 8.12
+},
+{
+"word": "ng",
+"start": 8.12,
+"end": 8.3
+},
+{
+"word": "clips.",
+"start": 8.3,
+"end": 8.76
+},
+{
+"word": "Ang",
+"start": 9.26,
+"end": 9.38
+},
+{
+"word": "buong",
+"start": 9.38,
+"end": 9.66
+},
+{
+"word": "edit,",
+"start": 9.66,
+"end": 10.16
+},
+{
+"word": "isang",
+"start": 10.28,
+"end": 10.66
+},
+{
+"word": "file",
+"start": 10.66,
+"end": 10.92
+},
+{
+"word": "lang.",
+"start": 10.92,
+"end": 11.26
+},
+{
+"word": "Code.",
+"start": 11.62,
+"end": 12.06
+},
+{
+"word": "Si",
+"start": 12.42,
+"end": 12.62
+},
+{
+"word": "Claude",
+"start": 12.62,
+"end": 12.9
+},
+{
+"word": "ang",
+"start": 12.9,
+"end": 13.04
+},
+{
+"word": "nagsusulat.",
+"start": 13.04,
+"end": 14.1
+},
+{
+"word": "Yung",
+"start": 14.28,
+"end": 14.36
+},
+{
+"word": "bibig",
+"start": 14.36,
+"end": 14.72
+},
+{
+"word": "ng",
+"start": 14.72,
+"end": 14.84
+},
+{
+"word": "karakter",
+"start": 14.84,
+"end": 15.3
+},
+{
+"word": "ko",
+"start": 15.3,
+"end": 15.48
+},
+{
+"word": "sa",
+"start": 15.48,
+"end": 15.66
+},
+{
+"word": "bawat",
+"start": 15.66,
+"end": 15.98
+},
+{
+"word": "salita,",
+"start": 15.98,
+"end": 16.48
+},
+{
+"word": "yung",
+"start": 16.8,
+"end": 16.94
+},
+{
+"word": "captions,",
+"start": 16.94,
+"end": 17.6
+},
+{
+"word": "yung",
+"start": 17.86,
+"end": 17.98
+},
+{
+"word": "cuts",
+"start": 17.98,
+"end": 18.28
+},
+{
+"word": "sa",
+"start": 18.28,
+"end": 18.48
+},
+{
+"word": "beat,",
+"start": 18.48,
+"end": 18.76
+},
+{
+"word": "lahat",
+"start": 19.2,
+"end": 19.44
+},
+{
+"word": "yan",
+"start": 19.44,
+"end": 19.78
+},
+{
+"word": "linya",
+"start": 19.78,
+"end": 20.4
+},
+{
+"word": "sa",
+"start": 20.4,
+"end": 20.56
+},
+{
+"word": "code.",
+"start": 20.56,
+"end": 20.88
+},
+{
+"word": "Pag",
+"start": 21.4,
+"end": 21.54
+},
+{
+"word": "may",
+"start": 21.54,
+"end": 21.68
+},
+{
+"word": "gusto",
+"start": 21.68,
+"end": 21.92
+},
+{
+"word": "akong",
+"start": 21.92,
+"end": 22.12
+},
+{
+"word": "baguhin,",
+"start": 22.12,
+"end": 22.8
+},
+{
+"word": "sinasabi",
+"start": 22.96,
+"end": 23.4
+},
+{
+"word": "ko",
+"start": 23.4,
+"end": 23.6
+},
+{
+"word": "lang.",
+"start": 23.6,
+"end": 23.78
+},
+{
+"word": "Palakihin",
+"start": 24.18,
+"end": 24.58
+},
+{
+"word": "mo",
+"start": 24.58,
+"end": 24.72
+},
+{
+"word": "siya.",
+"start": 24.72,
+"end": 25.24
+},
+{
+"word": "Itaas",
+"start": 25.42,
+"end": 25.74
+},
+{
+"word": "mo",
+"start": 25.74,
+"end": 25.86
+},
+{
+"word": "yung",
+"start": 25.86,
+"end": 25.96
+},
+{
+"word": "title.",
+"start": 25.96,
+"end": 26.42
+},
+{
+"word": "Babaguhin",
+"start": 26.42,
+"end": 27.34
+},
+{
+"word": "ni",
+"start": 27.34,
+"end": 27.5
+},
+{
+"word": "Claude",
+"start": 27.5,
+"end": 27.7
+},
+{
+"word": "yung",
+"start": 27.7,
+"end": 27.88
+},
+{
+"word": "code,",
+"start": 27.88,
+"end": 28.32
+},
+{
+"word": "tapos",
+"start": 28.66,
+"end": 29.02
+},
+{
+"word": "picture",
+"start": 29.02,
+"end": 29.42
+},
+{
+"word": "muna",
+"start": 29.42,
+"end": 29.7
+},
+{
+"word": "ang",
+"start": 29.7,
+"end": 29.86
+},
+{
+"word": "ipapakita",
+"start": 29.86,
+"end": 30.44
+},
+{
+"word": "niya,",
+"start": 30.44,
+"end": 30.78
+},
+{
+"word": "para",
+"start": 30.98,
+"end": 31.08
+},
+{
+"word": "makita",
+"start": 31.08,
+"end": 31.4
+},
+{
+"word": "ko",
+"start": 31.4,
+"end": 31.54
+},
+{
+"word": "agad.",
+"start": 31.54,
+"end": 32.16
+},
+{
+"word": "Ok",
+"start": 32.48,
+"end": 32.56
+},
+{
+"word": "sa",
+"start": 32.56,
+"end": 32.8
+},
+{
+"word": "akin?",
+"start": 32.8,
+"end": 33.04
+},
+{
+"word": "Sakalang",
+"start": 33.44,
+"end": 33.82
+},
+{
+"word": "mag",
+"start": 33.82,
+"end": 34.0
+},
+{
+"word": "-render.",
+"start": 34.0,
+"end": 34.42
+},
+{
+"word": "Hindi?",
+"start": 34.82,
+"end": 35.08
+},
+{
+"word": "Ayusin",
+"start": 35.6,
+"end": 36.06
+},
+{
+"word": "ulit",
+"start": 36.06,
+"end": 36.28
+},
+{
+"word": "yung",
+"start": 36.28,
+"end": 36.4
+},
+{
+"word": "picture.",
+"start": 36.4,
+"end": 36.92
+},
+{
+"word": "Walang",
+"start": 37.34,
+"end": 37.72
+},
+{
+"word": "sayang",
+"start": 37.72,
+"end": 38.08
+},
+{
+"word": "na",
+"start": 38.08,
+"end": 38.24
+},
+{
+"word": "export.",
+"start": 38.24,
+"end": 38.72
+},
+{
+"word": "Same",
+"start": 39.22,
+"end": 39.4
+},
+{
+"word": "script.",
+"start": 39.4,
+"end": 39.9
+},
+{
+"word": "Gusto",
+"start": 40.12,
+"end": 40.4
+},
+{
+"word": "ko",
+"start": 40.4,
+"end": 40.48
+},
+{
+"word": "ng",
+"start": 40.48,
+"end": 40.6
+},
+{
+"word": "ibang",
+"start": 40.6,
+"end": 40.86
+},
+{
+"word": "style?",
+"start": 40.86,
+"end": 41.2
+},
+{
+"word": "Gagawin",
+"start": 41.66,
+"end": 42.08
+},
+{
+"word": "ulit",
+"start": 42.08,
+"end": 42.3
+},
+{
+"word": "ni",
+"start": 42.3,
+"end": 42.44
+},
+{
+"word": "Claude",
+"start": 42.44,
+"end": 42.68
+},
+{
+"word": "sa",
+"start": 42.68,
+"end": 42.86
+},
+{
+"word": "code.",
+"start": 42.86,
+"end": 43.18
+},
+{
+"word": "Pixel",
+"start": 43.68,
+"end": 44.0
+},
+{
+"word": "game",
+"start": 44.0,
+"end": 44.32
+},
+{
+"word": "man",
+"start": 44.32,
+"end": 44.48
+},
+{
+"word": "o",
+"start": 44.48,
+"end": 44.68
+},
+{
+"word": "chalkboard.",
+"start": 44.68,
+"end": 45.3
+},
+{
+"word": "Parehong",
+"start": 45.48,
+"end": 45.94
+},
+{
+"word": "kwento.",
+"start": 45.94,
+"end": 46.48
+},
+{
+"word": "At",
+"start": 46.88,
+"end": 47.02
+},
+{
+"word": "yung",
+"start": 47.02,
+"end": 47.14
+},
+{
+"word": "huling",
+"start": 47.14,
+"end": 47.44
+},
+{
+"word": "frame?",
+"start": 47.44,
+"end": 47.88
+},
+{
+"word": "Kapareho",
+"start": 48.16,
+"end": 48.58
+},
+{
+"word": "ng",
+"start": 48.58,
+"end": 48.72
+},
+{
+"word": "una.",
+"start": 48.72,
+"end": 49.04
+},
+{
+"word": "Kaya",
+"start": 49.38,
+"end": 49.62
+},
+{
+"word": "tuloy",
+"start": 49.62,
+"end": 49.92
+},
+{
+"word": "-tuloy",
+"start": 49.92,
+"end": 50.22
+},
+{
+"word": "lang",
+"start": 50.22,
+"end": 50.34
+},
+{
+"word": "siya.",
+"start": 50.34,
+"end": 50.96
+},
+{
+"word": "Pero",
+"start": 51.18,
+"end": 51.36
+},
+{
+"word": "ang",
+"start": 51.36,
+"end": 51.6
+},
+{
+"word": "totoo...",
+"start": 51.6,
+"end": 52.28
+}
+]

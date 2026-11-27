@@ -1,0 +1,18 @@
+# language: tl (1.00)  model: medium
+[  0.00 -   2.56] Lahat ng reel ko gawa ni Claude.
+[  2.78 -   5.56] Ipatakita ko sa'yo kung paano, step by step.
+[  6.00 -  10.20] Una, i-download mo ang Claude Desktop App, hindi yung browser.
+[ 10.62 -  13.50] Pangalawa, gumawa ka ng folder sa computer mo.
+[ 13.86 -  15.80] Dito titira lahat ng reels mo.
+[ 16.18 -  22.52] Pangatlo, buksan mo si Claude, piliin ang folder at kaya na niyang magbasa at magsulat ng files mo.
+[ 22.84 -  26.74] Pero eto ang sekreto, may library na Lemmo Opuskar.
+[ 26.74 -  28.80] 66 na video styles.
+[ 29.40 -  32.56] Watercolor, pixel game, hologram, kahit ano.
+[ 33.04 -  35.88] Ibibigay ko lang ang link ng video na gusto kong pag-aralan.
+[ 36.32 -  40.34] Babasahin ni Claude ang buong script, gagawa kami ng sariling versyon,
+[ 40.54 -  42.64] at siya na ang pipili ng bagay na style.
+[ 43.12 -  47.36] Siya na rin ang boses, animation at captions na sabay sa bawat salita.
+[ 47.78 -  50.36] At ang huling trick, ginagawa niyang loop.
+[ 50.72 -  53.28] Yung huling frame, kapareho ng unang frame.
+[ 53.50 -  56.18] Kaya hindi mo napapansin na umulit na pala.
+[ 56.18 -  56.90] Kasi.

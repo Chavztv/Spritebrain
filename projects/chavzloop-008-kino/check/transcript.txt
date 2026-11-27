@@ -1,0 +1,17 @@
+# language: tl (0.99)  model: small
+[  0.00 -   4.32] Wala akong premiere. Wala akong top cut. Pero may rila ko.
+[  4.84 -   8.52] Ito mismo. Wala ng timeline. Wala ng hila-hila ng clips.
+[  9.16 -  13.62] Ang buong edit, isang file lang. Code. Si Claude ang nagsusulat.
+[ 14.18 -  18.60] Yung bibig ng karakter ko sa bawat salita. Yung captions. Yung cuts sa beat.
+[ 19.10 -  20.72] Lahat yan. Linya sa code.
+[ 21.32 -  23.62] Bag may gusto akong baguhin, sinasabi ko lang.
+[ 24.08 -  26.14] Palakihin mo siya. Itaas mo yung title.
+[ 26.76 -  30.68] Babaguhin ni Claude yung code. Tapos, picture mo na ang ipapakita niya.
+[ 30.82 -  31.80] Para makita ko agad.
+[ 32.24 -  35.00] Ok sa akin? Sa kalang mag render? Hindi?
+[ 35.56 -  38.56] Ayusin ulit yung picture. Wala ng sayang na export.
+[ 39.06 -  41.04] Same script. Gusto ko ng ibang style.
+[ 41.60 -  43.06] Gagawin ulit ni Claude sa code.
+[ 43.50 -  46.30] Pixel Game Man o Chalkboard. Parehong kwento.
+[ 46.80 -  50.62] At yung huling frame, ka pareho ng una. Kaya tuloy-tuloy lang siya.
+[ 51.02 -  51.94] Pero ang tuto o.

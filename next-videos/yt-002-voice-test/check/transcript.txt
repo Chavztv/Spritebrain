@@ -1,0 +1,7 @@
+# language: en (1.00)  model: small
+[  0.00 -   6.34] In August 2024, Google paid $2.7 billion to a company called Character AI.
+[  7.02 -  12.94] In October 2026, that company filed for bankruptcy, and the best offer on the table came from Disney,
+[ 13.32 -  17.20] $20 million. Not for the company. Not even for the app.
+[ 17.72 -  22.12] For a license to some of its code. So where did $2.7 billion go?
+[ 22.86 -  26.76] Here's the strange part. Nobody stole it. Everything in this story was legal.
+[ 26.76 -  31.18] And that's exactly why it matters. On Chuffs, let's open the file.

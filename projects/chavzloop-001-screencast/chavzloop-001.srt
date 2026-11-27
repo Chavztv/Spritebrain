@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:02,680
+Lahat ng reel ko, gawa ni Claude.
+
+2
+00:00:02,730 --> 00:00:05,920
+Ipapakita ko sa'yo kung paano, step by step.
+
+3
+00:00:05,950 --> 00:00:09,320
+Una: i-download mo ang Claude desktop app.
+
+4
+00:00:09,350 --> 00:00:10,540
+Hindi yung browser.
+
+5
+00:00:10,570 --> 00:00:13,780
+Pangalawa: gumawa ka ng folder.
+
+6
+00:00:13,810 --> 00:00:16,100
+Dito titira lahat ng reels mo.
+
+7
+00:00:16,130 --> 00:00:19,900
+Pangatlo: buksan si Claude, piliin ang folder…
+
+8
+00:00:19,930 --> 00:00:22,760
+…kaya na niyang magbasa at magsulat ng files mo.
+
+9
+00:00:22,790 --> 00:00:24,480
+Pero eto ang sikreto.
+
+10
+00:00:24,510 --> 00:00:26,660
+May library na Lemo-Opuscar,
+
+11
+00:00:26,690 --> 00:00:29,320
+66 na video styles.
+
+12
+00:00:29,350 --> 00:00:32,960
+Watercolor, pixel game, hologram… kahit ano.
+
+13
+00:00:32,990 --> 00:00:36,240
+Ibibigay ko lang ang link ng video na gusto kong pag-aralan.
+
+14
+00:00:36,270 --> 00:00:38,520
+Babasahin ni Claude ang buong script,
+
+15
+00:00:38,550 --> 00:00:40,580
+gagawa kami ng sariling bersyon,
+
+16
+00:00:40,610 --> 00:00:43,040
+at siya na ang pipili ng bagay na style.
+
+17
+00:00:43,070 --> 00:00:47,700
+Siya na rin ang boses, animation at captions, sabay sa bawat salita.
+
+18
+00:00:47,730 --> 00:00:50,640
+At ang huling trick: ginagawa niyang loop.
+
+19
+00:00:50,670 --> 00:00:53,420
+Yung huling frame, kapareho ng unang frame.
+
+20
+00:00:53,450 --> 00:00:56,800
+Kaya hindi mo napapansin na umulit na pala… kasi—

@@ -1,0 +1,5 @@
+Test 3 — 2026-11-23. A fresh Claude agent (Haiku) got only the message: "gawa ka ng script"
+It loaded a skill by itself with the Skill tool (1 tool call). Its report:
+SKILL: chavzscript
+WHY: Its description lists the exact phrase "gawa ka ng script" as a trigger, so the request matches it directly.
+=> PASS: Claude reads the skill's name + description and picks chavzscript on its own.

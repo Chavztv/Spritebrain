@@ -1,0 +1,24 @@
+Test 3 — SPRITEBRAIN change log (lessons saved after work), 2026-11-11
+## Change log
+
+- 2026-11-11 — **Skills merged 7 → 3:** `chavzscript` (+ topic research from the chavz-researcher agent + reel script rules), `chavzvideo` (chavzloop + chavz-reel + chavz-showcase as loop / reel / showcase modes; all their references and scripts), `chavzmanager` (chavznext + chavzsocialmediamanager). Old skills backed up in `skills/_old-before-merge-2026-11-11/`.
+
+- 2026-11-11 — New skill `chavzscript`: fresh scripts only (no voice, no video), Teng's writing order, saved to the lineup as 📝 script ready; batch mode for the 66 style scripts.
+
+- 2026-11-11 — Added outside skill `humanizer` (MIT) with a Taglish note on top. Script order (Teng): English draft → humanizer → translate to Taglish → quick final check → `social` hook + loop rule.
+
+- 2026-11-11 — Upload queue: `FOR UPLOAD/` + `UPLOADED VIDEOS/<ACCOUNT>/<PLATFORM>/`, tracker `tools/upload_report.py`, and a session-start hook (in the user's Claude settings) that reports videos waiting for approval or not yet on every platform. 001: Facebook ✅, Instagram / TikTok / YouTube ❌.
+
+- 2026-11-11 — New skill `chavzsocialmediamanager` (posting, numbers report, calendar, comment replies, monetization progress; Facebook Chavz only; Teng approves everything) + `social/` folder.
+
+- 2026-11-11 — Added outside skill `social` (marketingskills, MIT) with Chavz house rules on top, and `edit-anatomy.md` into chavzloop references. Checked the '16 Claude skills' list: only these were worth adding; details in memory `outside-skills-checked`.
+
+- 2026-11-11 — 001 reposted in HQ with `cover.png` as thumbnail. Claude can upload big files itself (9 MB pieces joined in the page) and FB web DOES have a cover upload (Cover button on the uploaded-media tile) — steps in the chavzloop skill.
+
+- 2026-11-11 — **Output quality rule:** every video gets an HQ master (`NNN-HQ.mp4`, ~12 Mbps, TV range, BT.709) made by `film/tools/fbmaster.sh`; that is the file to post. The 1.2 Mbps upload of 001 looked like 480p on Facebook.
+
+- 2026-11-11 — chavzloop-001 posted on the Chavz Facebook page (first Reel). Upload pack + cover in its project folder. Lesson: FB web upload via Claude in Chrome needs a file under 10 MB (2-pass x264 ~1180k) and can't set a custom cover.
+
+
+Lesson files:
+-rw-r--r-- 1 owner 197121 5727 Nov 11 12:15 /c/Users/owner/.claude/skills/chavzvideo/references/loop/build-notes.md

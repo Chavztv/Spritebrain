@@ -1,0 +1,13 @@
+# text-only mirror of I:\SPRITEBRAIN — no media, no keys
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+*key*
+*.env
+*secret*
+*token*

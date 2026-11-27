@@ -1,0 +1,4 @@
+159c159
+<   M.stand(T.g + .4, W('Tinawag') - .02, at('xv', 1, 0, 260), { eyes: t => t > T.newClick ? 'l' : 'n' });
+---
+>   M.stand(T.g + .4, W('Tinawag') - .02, at('xv', 1, 0, 260), { px: 8, eyes: t => t > T.newClick ? 'l' : 'n' });

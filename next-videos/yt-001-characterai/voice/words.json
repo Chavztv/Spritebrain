@@ -1,0 +1,6282 @@
+[
+ {
+  "start": 0.0,
+  "end": 0.26,
+  "word": "In"
+ },
+ {
+  "start": 0.26,
+  "end": 0.62,
+  "word": "August"
+ },
+ {
+  "start": 0.62,
+  "end": 1.42,
+  "word": "2024,"
+ },
+ {
+  "start": 1.86,
+  "end": 2.14,
+  "word": "Google"
+ },
+ {
+  "start": 2.14,
+  "end": 2.52,
+  "word": "paid"
+ },
+ {
+  "start": 2.52,
+  "end": 2.9,
+  "word": "$2"
+ },
+ {
+  "start": 2.9,
+  "end": 3.62,
+  "word": ".7"
+ },
+ {
+  "start": 3.62,
+  "end": 4.16,
+  "word": "billion"
+ },
+ {
+  "start": 4.16,
+  "end": 4.74,
+  "word": "to"
+ },
+ {
+  "start": 4.74,
+  "end": 4.94,
+  "word": "a"
+ },
+ {
+  "start": 4.94,
+  "end": 5.22,
+  "word": "company"
+ },
+ {
+  "start": 5.22,
+  "end": 5.62,
+  "word": "called"
+ },
+ {
+  "start": 5.62,
+  "end": 6.12,
+  "word": "Character"
+ },
+ {
+  "start": 6.12,
+  "end": 6.84,
+  "word": ".ai."
+ },
+ {
+  "start": 7.32,
+  "end": 7.46,
+  "word": "In"
+ },
+ {
+  "start": 7.46,
+  "end": 7.88,
+  "word": "October,"
+ },
+ {
+  "start": 7.88,
+  "end": 8.84,
+  "word": "2026,"
+ },
+ {
+  "start": 9.3,
+  "end": 9.42,
+  "word": "that"
+ },
+ {
+  "start": 9.42,
+  "end": 9.82,
+  "word": "company"
+ },
+ {
+  "start": 9.82,
+  "end": 10.18,
+  "word": "filed"
+ },
+ {
+  "start": 10.18,
+  "end": 10.46,
+  "word": "for"
+ },
+ {
+  "start": 10.46,
+  "end": 11.14,
+  "word": "bankruptcy"
+ },
+ {
+  "start": 11.14,
+  "end": 11.6,
+  "word": "and"
+ },
+ {
+  "start": 11.6,
+  "end": 11.88,
+  "word": "the"
+ },
+ {
+  "start": 11.88,
+  "end": 12.12,
+  "word": "best"
+ },
+ {
+  "start": 12.12,
+  "end": 12.36,
+  "word": "offer"
+ },
+ {
+  "start": 12.36,
+  "end": 12.54,
+  "word": "on"
+ },
+ {
+  "start": 12.54,
+  "end": 12.72,
+  "word": "the"
+ },
+ {
+  "start": 12.72,
+  "end": 13.0,
+  "word": "table"
+ },
+ {
+  "start": 13.0,
+  "end": 13.28,
+  "word": "came"
+ },
+ {
+  "start": 13.28,
+  "end": 13.56,
+  "word": "from"
+ },
+ {
+  "start": 13.56,
+  "end": 13.96,
+  "word": "Disney."
+ },
+ {
+  "start": 14.42,
+  "end": 15.08,
+  "word": "$20"
+ },
+ {
+  "start": 15.08,
+  "end": 15.54,
+  "word": "million,"
+ },
+ {
+  "start": 16.28,
+  "end": 16.6,
+  "word": "not"
+ },
+ {
+  "start": 16.6,
+  "end": 16.78,
+  "word": "for"
+ },
+ {
+  "start": 16.78,
+  "end": 16.94,
+  "word": "the"
+ },
+ {
+  "start": 16.94,
+  "end": 17.3,
+  "word": "company,"
+ },
+ {
+  "start": 17.62,
+  "end": 17.82,
+  "word": "not"
+ },
+ {
+  "start": 17.82,
+  "end": 18.02,
+  "word": "even"
+ },
+ {
+  "start": 18.02,
+  "end": 18.22,
+  "word": "for"
+ },
+ {
+  "start": 18.22,
+  "end": 18.38,
+  "word": "the"
+ },
+ {
+  "start": 18.38,
+  "end": 18.64,
+  "word": "app,"
+ },
+ {
+  "start": 18.98,
+  "end": 19.2,
+  "word": "for"
+ },
+ {
+  "start": 19.2,
+  "end": 19.48,
+  "word": "a"
+ },
+ {
+  "start": 19.48,
+  "end": 19.82,
+  "word": "license"
+ },
+ {
+  "start": 19.82,
+  "end": 20.14,
+  "word": "to"
+ },
+ {
+  "start": 20.14,
+  "end": 20.3,
+  "word": "some"
+ },
+ {
+  "start": 20.3,
+  "end": 20.48,
+  "word": "of"
+ },
+ {
+  "start": 20.48,
+  "end": 20.68,
+  "word": "its"
+ },
+ {
+  "start": 20.68,
+  "end": 20.98,
+  "word": "code."
+ },
+ {
+  "start": 21.46,
+  "end": 21.92,
+  "word": "So"
+ },
+ {
+  "start": 21.92,
+  "end": 22.16,
+  "word": "where"
+ },
+ {
+  "start": 22.16,
+  "end": 22.46,
+  "word": "did"
+ },
+ {
+  "start": 22.46,
+  "end": 22.76,
+  "word": "$2"
+ },
+ {
+  "start": 22.76,
+  "end": 23.4,
+  "word": ".7"
+ },
+ {
+  "start": 23.4,
+  "end": 23.86,
+  "word": "billion"
+ },
+ {
+  "start": 23.86,
+  "end": 24.46,
+  "word": "go?"
+ },
+ {
+  "start": 25.0,
+  "end": 25.26,
+  "word": "Here's"
+ },
+ {
+  "start": 25.26,
+  "end": 25.46,
+  "word": "the"
+ },
+ {
+  "start": 25.46,
+  "end": 25.68,
+  "word": "strange"
+ },
+ {
+  "start": 25.68,
+  "end": 26.04,
+  "word": "part,"
+ },
+ {
+  "start": 26.48,
+  "end": 26.84,
+  "word": "nobody"
+ },
+ {
+  "start": 26.84,
+  "end": 27.22,
+  "word": "stole"
+ },
+ {
+  "start": 27.22,
+  "end": 27.48,
+  "word": "it."
+ },
+ {
+  "start": 27.48,
+  "end": 28.22,
+  "word": "Everything"
+ },
+ {
+  "start": 28.22,
+  "end": 28.42,
+  "word": "in"
+ },
+ {
+  "start": 28.42,
+  "end": 28.7,
+  "word": "this"
+ },
+ {
+  "start": 28.7,
+  "end": 28.98,
+  "word": "story"
+ },
+ {
+  "start": 28.98,
+  "end": 29.36,
+  "word": "was"
+ },
+ {
+  "start": 29.36,
+  "end": 29.84,
+  "word": "legal,"
+ },
+ {
+  "start": 30.28,
+  "end": 30.34,
+  "word": "and"
+ },
+ {
+  "start": 30.34,
+  "end": 30.72,
+  "word": "that's"
+ },
+ {
+  "start": 30.72,
+  "end": 31.3,
+  "word": "exactly"
+ },
+ {
+  "start": 31.3,
+  "end": 31.56,
+  "word": "why"
+ },
+ {
+  "start": 31.56,
+  "end": 31.68,
+  "word": "it"
+ },
+ {
+  "start": 31.68,
+  "end": 32.14,
+  "word": "matters."
+ },
+ {
+  "start": 32.58,
+  "end": 32.88,
+  "word": "I'm"
+ },
+ {
+  "start": 32.88,
+  "end": 33.48,
+  "word": "Chavs,"
+ },
+ {
+  "start": 33.52,
+  "end": 33.84,
+  "word": "let's"
+ },
+ {
+  "start": 33.84,
+  "end": 34.02,
+  "word": "open"
+ },
+ {
+  "start": 34.02,
+  "end": 34.24,
+  "word": "the"
+ },
+ {
+  "start": 34.24,
+  "end": 34.54,
+  "word": "file."
+ },
+ {
+  "start": 35.08,
+  "end": 35.14,
+  "word": "To"
+ },
+ {
+  "start": 35.14,
+  "end": 35.76,
+  "word": "understand"
+ },
+ {
+  "start": 35.76,
+  "end": 36.22,
+  "word": "Character"
+ },
+ {
+  "start": 36.22,
+  "end": 36.8,
+  "word": ".ai,"
+ },
+ {
+  "start": 37.2,
+  "end": 37.32,
+  "word": "you"
+ },
+ {
+  "start": 37.32,
+  "end": 37.54,
+  "word": "have"
+ },
+ {
+  "start": 37.54,
+  "end": 37.72,
+  "word": "to"
+ },
+ {
+  "start": 37.72,
+  "end": 37.94,
+  "word": "meet"
+ },
+ {
+  "start": 37.94,
+  "end": 38.32,
+  "word": "Noam"
+ },
+ {
+  "start": 38.32,
+  "end": 38.8,
+  "word": "Shazir."
+ },
+ {
+  "start": 39.22,
+  "end": 39.34,
+  "word": "In"
+ },
+ {
+  "start": 39.34,
+  "end": 40.22,
+  "word": "2017,"
+ },
+ {
+  "start": 40.5,
+  "end": 40.76,
+  "word": "Noam"
+ },
+ {
+  "start": 40.76,
+  "end": 40.92,
+  "word": "was"
+ },
+ {
+  "start": 40.92,
+  "end": 41.12,
+  "word": "one"
+ },
+ {
+  "start": 41.12,
+  "end": 41.24,
+  "word": "of"
+ },
+ {
+  "start": 41.24,
+  "end": 41.44,
+  "word": "the"
+ },
+ {
+  "start": 41.44,
+  "end": 41.64,
+  "word": "eight"
+ },
+ {
+  "start": 41.64,
+  "end": 42.06,
+  "word": "Google"
+ },
+ {
+  "start": 42.06,
+  "end": 42.54,
+  "word": "researchers"
+ },
+ {
+  "start": 42.54,
+  "end": 42.78,
+  "word": "who"
+ },
+ {
+  "start": 42.78,
+  "end": 42.94,
+  "word": "wrote"
+ },
+ {
+  "start": 42.94,
+  "end": 43.1,
+  "word": "a"
+ },
+ {
+  "start": 43.1,
+  "end": 43.38,
+  "word": "paper"
+ },
+ {
+  "start": 43.38,
+  "end": 43.76,
+  "word": "called"
+ },
+ {
+  "start": 43.76,
+  "end": 44.46,
+  "word": "Attention"
+ },
+ {
+  "start": 44.46,
+  "end": 44.76,
+  "word": "Is"
+ },
+ {
+  "start": 44.76,
+  "end": 44.98,
+  "word": "All"
+ },
+ {
+  "start": 44.98,
+  "end": 45.22,
+  "word": "You"
+ },
+ {
+  "start": 45.22,
+  "end": 45.46,
+  "word": "Need."
+ },
+ {
+  "start": 45.86,
+  "end": 46.04,
+  "word": "It"
+ },
+ {
+  "start": 46.04,
+  "end": 46.46,
+  "word": "introduced"
+ },
+ {
+  "start": 46.46,
+  "end": 46.8,
+  "word": "the"
+ },
+ {
+  "start": 46.8,
+  "end": 47.34,
+  "word": "transformer,"
+ },
+ {
+  "start": 47.78,
+  "end": 48.08,
+  "word": "that's"
+ },
+ {
+  "start": 48.08,
+  "end": 48.28,
+  "word": "the"
+ },
+ {
+  "start": 48.28,
+  "end": 48.52,
+  "word": "T"
+ },
+ {
+  "start": 48.52,
+  "end": 48.76,
+  "word": "in"
+ },
+ {
+  "start": 48.76,
+  "end": 49.06,
+  "word": "chat"
+ },
+ {
+  "start": 49.06,
+  "end": 49.64,
+  "word": "GPT."
+ },
+ {
+  "start": 50.04,
+  "end": 50.36,
+  "word": "Almost"
+ },
+ {
+  "start": 50.36,
+  "end": 50.94,
+  "word": "every"
+ },
+ {
+  "start": 50.94,
+  "end": 51.24,
+  "word": "AI"
+ },
+ {
+  "start": 51.24,
+  "end": 51.52,
+  "word": "chat"
+ },
+ {
+  "start": 51.52,
+  "end": 51.62,
+  "word": "bot"
+ },
+ {
+  "start": 51.62,
+  "end": 51.94,
+  "word": "you've"
+ },
+ {
+  "start": 51.94,
+  "end": 52.14,
+  "word": "used"
+ },
+ {
+  "start": 52.14,
+  "end": 52.42,
+  "word": "is"
+ },
+ {
+  "start": 52.42,
+  "end": 52.68,
+  "word": "built"
+ },
+ {
+  "start": 52.68,
+  "end": 52.84,
+  "word": "on"
+ },
+ {
+  "start": 52.84,
+  "end": 53.08,
+  "word": "that"
+ },
+ {
+  "start": 53.08,
+  "end": 53.4,
+  "word": "idea."
+ },
+ {
+  "start": 53.88,
+  "end": 54.1,
+  "word": "A"
+ },
+ {
+  "start": 54.1,
+  "end": 54.2,
+  "word": "few"
+ },
+ {
+  "start": 54.2,
+  "end": 54.46,
+  "word": "years"
+ },
+ {
+  "start": 54.46,
+  "end": 54.86,
+  "word": "later,"
+ },
+ {
+  "start": 55.12,
+  "end": 55.38,
+  "word": "Noam"
+ },
+ {
+  "start": 55.38,
+  "end": 55.6,
+  "word": "and"
+ },
+ {
+  "start": 55.6,
+  "end": 55.86,
+  "word": "another"
+ },
+ {
+  "start": 55.86,
+  "end": 56.2,
+  "word": "Google"
+ },
+ {
+  "start": 56.2,
+  "end": 56.68,
+  "word": "engineer,"
+ },
+ {
+  "start": 56.68,
+  "end": 57.08,
+  "word": "Daniel"
+ },
+ {
+  "start": 57.08,
+  "end": 57.74,
+  "word": "Defretas,"
+ },
+ {
+  "start": 57.96,
+  "end": 58.06,
+  "word": "built"
+ },
+ {
+  "start": 58.06,
+  "end": 58.3,
+  "word": "a"
+ },
+ {
+  "start": 58.3,
+  "end": 58.5,
+  "word": "chat"
+ },
+ {
+  "start": 58.5,
+  "end": 58.62,
+  "word": "bot"
+ },
+ {
+  "start": 58.62,
+  "end": 59.2,
+  "word": "inside"
+ },
+ {
+  "start": 59.2,
+  "end": 59.62,
+  "word": "Google."
+ },
+ {
+  "start": 59.94,
+  "end": 60.1,
+  "word": "You"
+ },
+ {
+  "start": 60.1,
+  "end": 60.28,
+  "word": "might"
+ },
+ {
+  "start": 60.28,
+  "end": 60.4,
+  "word": "know"
+ },
+ {
+  "start": 60.4,
+  "end": 60.62,
+  "word": "it"
+ },
+ {
+  "start": 60.62,
+  "end": 60.84,
+  "word": "later"
+ },
+ {
+  "start": 60.84,
+  "end": 61.18,
+  "word": "as"
+ },
+ {
+  "start": 61.18,
+  "end": 61.56,
+  "word": "Lambda."
+ },
+ {
+  "start": 61.96,
+  "end": 62.1,
+  "word": "It"
+ },
+ {
+  "start": 62.1,
+  "end": 62.34,
+  "word": "could"
+ },
+ {
+  "start": 62.34,
+  "end": 62.56,
+  "word": "hold"
+ },
+ {
+  "start": 62.56,
+  "end": 62.84,
+  "word": "a"
+ },
+ {
+  "start": 62.84,
+  "end": 63.14,
+  "word": "real"
+ },
+ {
+  "start": 63.14,
+  "end": 63.82,
+  "word": "conversation."
+ },
+ {
+  "start": 64.24,
+  "end": 64.36,
+  "word": "They"
+ },
+ {
+  "start": 64.36,
+  "end": 64.62,
+  "word": "wanted"
+ },
+ {
+  "start": 64.62,
+  "end": 64.76,
+  "word": "to"
+ },
+ {
+  "start": 64.76,
+  "end": 64.86,
+  "word": "put"
+ },
+ {
+  "start": 64.86,
+  "end": 65.04,
+  "word": "it"
+ },
+ {
+  "start": 65.04,
+  "end": 65.18,
+  "word": "in"
+ },
+ {
+  "start": 65.18,
+  "end": 65.28,
+  "word": "front"
+ },
+ {
+  "start": 65.28,
+  "end": 65.42,
+  "word": "of"
+ },
+ {
+  "start": 65.42,
+  "end": 65.56,
+  "word": "the"
+ },
+ {
+  "start": 65.56,
+  "end": 65.9,
+  "word": "public."
+ },
+ {
+  "start": 66.36,
+  "end": 66.68,
+  "word": "Google"
+ },
+ {
+  "start": 66.68,
+  "end": 67.0,
+  "word": "said"
+ },
+ {
+  "start": 67.0,
+  "end": 67.42,
+  "word": "no,"
+ },
+ {
+  "start": 67.72,
+  "end": 67.96,
+  "word": "too"
+ },
+ {
+  "start": 67.96,
+  "end": 68.4,
+  "word": "risky,"
+ },
+ {
+  "start": 68.74,
+  "end": 68.9,
+  "word": "not"
+ },
+ {
+  "start": 68.9,
+  "end": 69.22,
+  "word": "ready."
+ },
+ {
+  "start": 69.6,
+  "end": 69.88,
+  "word": "So"
+ },
+ {
+  "start": 69.88,
+  "end": 70.12,
+  "word": "in"
+ },
+ {
+  "start": 70.12,
+  "end": 70.74,
+  "word": "2021,"
+ },
+ {
+  "start": 71.1,
+  "end": 71.32,
+  "word": "they"
+ },
+ {
+  "start": 71.32,
+  "end": 71.64,
+  "word": "left."
+ },
+ {
+  "start": 72.02,
+  "end": 72.22,
+  "word": "They"
+ },
+ {
+  "start": 72.22,
+  "end": 72.48,
+  "word": "started"
+ },
+ {
+  "start": 72.48,
+  "end": 72.82,
+  "word": "their"
+ },
+ {
+  "start": 72.82,
+  "end": 73.08,
+  "word": "own"
+ },
+ {
+  "start": 73.08,
+  "end": 73.5,
+  "word": "company"
+ },
+ {
+  "start": 73.5,
+  "end": 73.84,
+  "word": "and"
+ },
+ {
+  "start": 73.84,
+  "end": 74.1,
+  "word": "they"
+ },
+ {
+  "start": 74.1,
+  "end": 74.22,
+  "word": "called"
+ },
+ {
+  "start": 74.22,
+  "end": 74.68,
+  "word": "it"
+ },
+ {
+  "start": 74.68,
+  "end": 75.12,
+  "word": "Character"
+ },
+ {
+  "start": 75.12,
+  "end": 75.94,
+  "word": ".ai."
+ },
+ {
+  "start": 76.34,
+  "end": 76.48,
+  "word": "The"
+ },
+ {
+  "start": 76.48,
+  "end": 76.78,
+  "word": "idea"
+ },
+ {
+  "start": 76.78,
+  "end": 76.98,
+  "word": "was"
+ },
+ {
+  "start": 76.98,
+  "end": 77.34,
+  "word": "simple,"
+ },
+ {
+  "start": 77.66,
+  "end": 77.92,
+  "word": "don't"
+ },
+ {
+  "start": 77.92,
+  "end": 78.22,
+  "word": "build"
+ },
+ {
+  "start": 78.22,
+  "end": 78.54,
+  "word": "one"
+ },
+ {
+  "start": 78.54,
+  "end": 79.06,
+  "word": "assistant,"
+ },
+ {
+  "start": 79.3,
+  "end": 79.66,
+  "word": "build"
+ },
+ {
+  "start": 79.66,
+  "end": 80.2,
+  "word": "millions"
+ },
+ {
+  "start": 80.2,
+  "end": 80.54,
+  "word": "of"
+ },
+ {
+  "start": 80.54,
+  "end": 80.9,
+  "word": "characters."
+ },
+ {
+  "start": 81.26,
+  "end": 81.48,
+  "word": "You"
+ },
+ {
+  "start": 81.48,
+  "end": 81.64,
+  "word": "could"
+ },
+ {
+  "start": 81.64,
+  "end": 81.84,
+  "word": "talk"
+ },
+ {
+  "start": 81.84,
+  "end": 82.0,
+  "word": "to"
+ },
+ {
+  "start": 82.0,
+  "end": 82.2,
+  "word": "a"
+ },
+ {
+  "start": 82.2,
+  "end": 82.32,
+  "word": "fake"
+ },
+ {
+  "start": 82.32,
+  "end": 82.82,
+  "word": "Napoleon,"
+ },
+ {
+  "start": 83.3,
+  "end": 83.56,
+  "word": "a"
+ },
+ {
+  "start": 83.56,
+  "end": 83.9,
+  "word": "therapist"
+ },
+ {
+  "start": 83.9,
+  "end": 84.2,
+  "word": "style"
+ },
+ {
+  "start": 84.2,
+  "end": 84.5,
+  "word": "bot,"
+ },
+ {
+  "start": 84.94,
+  "end": 85.2,
+  "word": "a"
+ },
+ {
+  "start": 85.2,
+  "end": 85.46,
+  "word": "video"
+ },
+ {
+  "start": 85.46,
+  "end": 85.64,
+  "word": "game"
+ },
+ {
+  "start": 85.64,
+  "end": 86.0,
+  "word": "hero,"
+ },
+ {
+  "start": 86.0,
+  "end": 86.58,
+  "word": "or"
+ },
+ {
+  "start": 86.58,
+  "end": 86.92,
+  "word": "a"
+ },
+ {
+  "start": 86.92,
+  "end": 87.16,
+  "word": "character"
+ },
+ {
+  "start": 87.16,
+  "end": 87.38,
+  "word": "you"
+ },
+ {
+  "start": 87.38,
+  "end": 87.52,
+  "word": "made"
+ },
+ {
+  "start": 87.52,
+  "end": 88.08,
+  "word": "yourself."
+ },
+ {
+  "start": 88.44,
+  "end": 88.58,
+  "word": "The"
+ },
+ {
+  "start": 88.58,
+  "end": 88.8,
+  "word": "app"
+ },
+ {
+  "start": 88.8,
+  "end": 89.1,
+  "word": "opened"
+ },
+ {
+  "start": 89.1,
+  "end": 89.28,
+  "word": "to"
+ },
+ {
+  "start": 89.28,
+  "end": 89.42,
+  "word": "the"
+ },
+ {
+  "start": 89.42,
+  "end": 89.66,
+  "word": "public"
+ },
+ {
+  "start": 89.66,
+  "end": 89.9,
+  "word": "in"
+ },
+ {
+  "start": 89.9,
+  "end": 90.42,
+  "word": "September,"
+ },
+ {
+  "start": 90.42,
+  "end": 91.26,
+  "word": "2022,"
+ },
+ {
+  "start": 91.66,
+  "end": 91.78,
+  "word": "a"
+ },
+ {
+  "start": 91.78,
+  "end": 91.94,
+  "word": "couple"
+ },
+ {
+  "start": 91.94,
+  "end": 92.1,
+  "word": "of"
+ },
+ {
+  "start": 92.1,
+  "end": 92.26,
+  "word": "months"
+ },
+ {
+  "start": 92.26,
+  "end": 92.7,
+  "word": "before"
+ },
+ {
+  "start": 92.7,
+  "end": 92.96,
+  "word": "chat"
+ },
+ {
+  "start": 92.96,
+  "end": 93.54,
+  "word": "GPT,"
+ },
+ {
+  "start": 93.9,
+  "end": 94.16,
+  "word": "and"
+ },
+ {
+  "start": 94.16,
+  "end": 94.56,
+  "word": "people"
+ },
+ {
+  "start": 94.56,
+  "end": 95.0,
+  "word": "loved"
+ },
+ {
+  "start": 95.0,
+  "end": 95.38,
+  "word": "it."
+ },
+ {
+  "start": 95.56,
+  "end": 95.92,
+  "word": "Not"
+ },
+ {
+  "start": 95.92,
+  "end": 96.14,
+  "word": "tried"
+ },
+ {
+  "start": 96.14,
+  "end": 96.44,
+  "word": "it"
+ },
+ {
+  "start": 96.44,
+  "end": 96.68,
+  "word": "once"
+ },
+ {
+  "start": 96.68,
+  "end": 96.92,
+  "word": "loved"
+ },
+ {
+  "start": 96.92,
+  "end": 97.24,
+  "word": "it."
+ },
+ {
+  "start": 97.48,
+  "end": 97.7,
+  "word": "Some"
+ },
+ {
+  "start": 97.7,
+  "end": 98.04,
+  "word": "users"
+ },
+ {
+  "start": 98.04,
+  "end": 98.4,
+  "word": "spent"
+ },
+ {
+  "start": 98.4,
+  "end": 98.86,
+  "word": "hours"
+ },
+ {
+  "start": 98.86,
+  "end": 99.16,
+  "word": "a"
+ },
+ {
+  "start": 99.16,
+  "end": 99.36,
+  "word": "day"
+ },
+ {
+  "start": 99.36,
+  "end": 99.66,
+  "word": "talking"
+ },
+ {
+  "start": 99.66,
+  "end": 99.86,
+  "word": "to"
+ },
+ {
+  "start": 99.86,
+  "end": 100.1,
+  "word": "their"
+ },
+ {
+  "start": 100.1,
+  "end": 100.52,
+  "word": "characters."
+ },
+ {
+  "start": 100.96,
+  "end": 101.14,
+  "word": "For"
+ },
+ {
+  "start": 101.14,
+  "end": 101.3,
+  "word": "a"
+ },
+ {
+  "start": 101.3,
+  "end": 101.38,
+  "word": "lot"
+ },
+ {
+  "start": 101.38,
+  "end": 101.52,
+  "word": "of"
+ },
+ {
+  "start": 101.52,
+  "end": 101.74,
+  "word": "them,"
+ },
+ {
+  "start": 101.8,
+  "end": 102.0,
+  "word": "it"
+ },
+ {
+  "start": 102.0,
+  "end": 102.26,
+  "word": "wasn't"
+ },
+ {
+  "start": 102.26,
+  "end": 102.54,
+  "word": "a"
+ },
+ {
+  "start": 102.54,
+  "end": 102.76,
+  "word": "tool,"
+ },
+ {
+  "start": 103.08,
+  "end": 103.22,
+  "word": "it"
+ },
+ {
+  "start": 103.22,
+  "end": 103.5,
+  "word": "was"
+ },
+ {
+  "start": 103.5,
+  "end": 103.92,
+  "word": "company."
+ },
+ {
+  "start": 104.36,
+  "end": 104.48,
+  "word": "By"
+ },
+ {
+  "start": 104.48,
+  "end": 105.2,
+  "word": "2025,"
+ },
+ {
+  "start": 105.64,
+  "end": 105.92,
+  "word": "about"
+ },
+ {
+  "start": 105.92,
+  "end": 106.28,
+  "word": "20"
+ },
+ {
+  "start": 106.28,
+  "end": 106.5,
+  "word": "million"
+ },
+ {
+  "start": 106.5,
+  "end": 106.88,
+  "word": "people"
+ },
+ {
+  "start": 106.88,
+  "end": 107.12,
+  "word": "were"
+ },
+ {
+  "start": 107.12,
+  "end": 107.32,
+  "word": "using"
+ },
+ {
+  "start": 107.32,
+  "end": 107.64,
+  "word": "it"
+ },
+ {
+  "start": 107.64,
+  "end": 107.94,
+  "word": "every"
+ },
+ {
+  "start": 107.94,
+  "end": 108.28,
+  "word": "month."
+ },
+ {
+  "start": 108.5,
+  "end": 108.68,
+  "word": "And"
+ },
+ {
+  "start": 108.68,
+  "end": 108.84,
+  "word": "the"
+ },
+ {
+  "start": 108.84,
+  "end": 109.3,
+  "word": "company's"
+ },
+ {
+  "start": 109.3,
+  "end": 109.5,
+  "word": "own"
+ },
+ {
+  "start": 109.5,
+  "end": 109.94,
+  "word": "CEO"
+ },
+ {
+  "start": 109.94,
+  "end": 110.24,
+  "word": "said"
+ },
+ {
+  "start": 110.24,
+  "end": 110.54,
+  "word": "the"
+ },
+ {
+  "start": 110.54,
+  "end": 110.84,
+  "word": "average"
+ },
+ {
+  "start": 110.84,
+  "end": 111.12,
+  "word": "user"
+ },
+ {
+  "start": 111.12,
+  "end": 111.4,
+  "word": "spent"
+ },
+ {
+  "start": 111.4,
+  "end": 111.78,
+  "word": "around"
+ },
+ {
+  "start": 111.78,
+  "end": 112.08,
+  "word": "80"
+ },
+ {
+  "start": 112.08,
+  "end": 112.42,
+  "word": "minutes"
+ },
+ {
+  "start": 112.42,
+  "end": 112.66,
+  "word": "a"
+ },
+ {
+  "start": 112.66,
+  "end": 112.88,
+  "word": "day"
+ },
+ {
+  "start": 112.88,
+  "end": 113.2,
+  "word": "talking"
+ },
+ {
+  "start": 113.2,
+  "end": 113.52,
+  "word": "to"
+ },
+ {
+  "start": 113.52,
+  "end": 113.96,
+  "word": "characters."
+ },
+ {
+  "start": 113.96,
+  "end": 114.96,
+  "word": "Investors"
+ },
+ {
+  "start": 114.96,
+  "end": 115.2,
+  "word": "had"
+ },
+ {
+  "start": 115.2,
+  "end": 115.48,
+  "word": "noticed"
+ },
+ {
+  "start": 115.48,
+  "end": 115.94,
+  "word": "early."
+ },
+ {
+  "start": 116.28,
+  "end": 116.48,
+  "word": "Back"
+ },
+ {
+  "start": 116.48,
+  "end": 116.64,
+  "word": "in"
+ },
+ {
+  "start": 116.64,
+  "end": 116.96,
+  "word": "March,"
+ },
+ {
+  "start": 117.06,
+  "end": 117.98,
+  "word": "2023,"
+ },
+ {
+  "start": 118.22,
+  "end": 118.54,
+  "word": "Andreessen"
+ },
+ {
+  "start": 118.54,
+  "end": 118.98,
+  "word": "Horowitz"
+ },
+ {
+  "start": 118.98,
+  "end": 119.22,
+  "word": "led"
+ },
+ {
+  "start": 119.22,
+  "end": 119.46,
+  "word": "a"
+ },
+ {
+  "start": 119.46,
+  "end": 120.22,
+  "word": "$150"
+ },
+ {
+  "start": 120.22,
+  "end": 120.94,
+  "word": "million"
+ },
+ {
+  "start": 120.94,
+  "end": 121.48,
+  "word": "round,"
+ },
+ {
+  "start": 121.8,
+  "end": 122.14,
+  "word": "valuing"
+ },
+ {
+  "start": 122.14,
+  "end": 122.44,
+  "word": "Character"
+ },
+ {
+  "start": 122.44,
+  "end": 123.0,
+  "word": ".ai"
+ },
+ {
+  "start": 123.0,
+  "end": 123.48,
+  "word": "at"
+ },
+ {
+  "start": 123.48,
+  "end": 123.9,
+  "word": "$1"
+ },
+ {
+  "start": 123.9,
+  "end": 124.3,
+  "word": "billion."
+ },
+ {
+  "start": 125.08,
+  "end": 125.24,
+  "word": "The"
+ },
+ {
+  "start": 125.24,
+  "end": 125.54,
+  "word": "company"
+ },
+ {
+  "start": 125.54,
+  "end": 125.84,
+  "word": "was"
+ },
+ {
+  "start": 125.84,
+  "end": 126.2,
+  "word": "barely"
+ },
+ {
+  "start": 126.2,
+  "end": 126.5,
+  "word": "two"
+ },
+ {
+  "start": 126.5,
+  "end": 126.8,
+  "word": "years"
+ },
+ {
+  "start": 126.8,
+  "end": 127.06,
+  "word": "old"
+ },
+ {
+  "start": 127.06,
+  "end": 127.4,
+  "word": "and"
+ },
+ {
+  "start": 127.4,
+  "end": 127.6,
+  "word": "it"
+ },
+ {
+  "start": 127.6,
+  "end": 127.78,
+  "word": "had"
+ },
+ {
+  "start": 127.78,
+  "end": 128.1,
+  "word": "almost"
+ },
+ {
+  "start": 128.1,
+  "end": 128.48,
+  "word": "no"
+ },
+ {
+  "start": 128.48,
+  "end": 128.92,
+  "word": "revenue."
+ },
+ {
+  "start": 129.34,
+  "end": 129.6,
+  "word": "Here's"
+ },
+ {
+  "start": 129.6,
+  "end": 129.78,
+  "word": "the"
+ },
+ {
+  "start": 129.78,
+  "end": 130.06,
+  "word": "problem"
+ },
+ {
+  "start": 130.06,
+  "end": 130.26,
+  "word": "with"
+ },
+ {
+  "start": 130.26,
+  "end": 130.58,
+  "word": "building"
+ },
+ {
+  "start": 130.58,
+  "end": 131.02,
+  "word": "AI."
+ },
+ {
+  "start": 131.38,
+  "end": 131.74,
+  "word": "It's"
+ },
+ {
+  "start": 131.74,
+  "end": 132.4,
+  "word": "incredibly"
+ },
+ {
+  "start": 132.4,
+  "end": 133.08,
+  "word": "expensive."
+ },
+ {
+  "start": 133.52,
+  "end": 133.86,
+  "word": "Every"
+ },
+ {
+  "start": 133.86,
+  "end": 134.28,
+  "word": "message"
+ },
+ {
+  "start": 134.28,
+  "end": 134.64,
+  "word": "costs"
+ },
+ {
+  "start": 134.64,
+  "end": 135.14,
+  "word": "computing"
+ },
+ {
+  "start": 135.14,
+  "end": 135.58,
+  "word": "power."
+ },
+ {
+  "start": 136.04,
+  "end": 136.36,
+  "word": "Millions"
+ },
+ {
+  "start": 136.36,
+  "end": 136.56,
+  "word": "of"
+ },
+ {
+  "start": 136.56,
+  "end": 136.84,
+  "word": "people"
+ },
+ {
+  "start": 136.84,
+  "end": 137.12,
+  "word": "chatting"
+ },
+ {
+  "start": 137.12,
+  "end": 137.4,
+  "word": "for"
+ },
+ {
+  "start": 137.4,
+  "end": 137.7,
+  "word": "hours"
+ },
+ {
+  "start": 137.7,
+  "end": 137.9,
+  "word": "a"
+ },
+ {
+  "start": 137.9,
+  "end": 138.14,
+  "word": "day"
+ },
+ {
+  "start": 138.14,
+  "end": 138.52,
+  "word": "costs"
+ },
+ {
+  "start": 138.52,
+  "end": 138.9,
+  "word": "a"
+ },
+ {
+  "start": 138.9,
+  "end": 139.26,
+  "word": "fortune."
+ },
+ {
+  "start": 139.66,
+  "end": 139.8,
+  "word": "To"
+ },
+ {
+  "start": 139.8,
+  "end": 140.02,
+  "word": "keep"
+ },
+ {
+  "start": 140.02,
+  "end": 140.2,
+  "word": "up"
+ },
+ {
+  "start": 140.2,
+  "end": 140.38,
+  "word": "with"
+ },
+ {
+  "start": 140.38,
+  "end": 140.94,
+  "word": "OpenAI"
+ },
+ {
+  "start": 140.94,
+  "end": 141.16,
+  "word": "and"
+ },
+ {
+  "start": 141.16,
+  "end": 141.6,
+  "word": "Google,"
+ },
+ {
+  "start": 141.6,
+  "end": 142.16,
+  "word": "Character"
+ },
+ {
+  "start": 142.16,
+  "end": 142.66,
+  "word": ".ai"
+ },
+ {
+  "start": 142.66,
+  "end": 142.94,
+  "word": "would"
+ },
+ {
+  "start": 142.94,
+  "end": 143.26,
+  "word": "need"
+ },
+ {
+  "start": 143.26,
+  "end": 143.74,
+  "word": "billions"
+ },
+ {
+  "start": 143.74,
+  "end": 144.22,
+  "word": "more."
+ },
+ {
+  "start": 144.46,
+  "end": 144.6,
+  "word": "And"
+ },
+ {
+  "start": 144.6,
+  "end": 144.8,
+  "word": "in"
+ },
+ {
+  "start": 144.8,
+  "end": 145.46,
+  "word": "2024,"
+ },
+ {
+  "start": 145.86,
+  "end": 145.98,
+  "word": "that"
+ },
+ {
+  "start": 145.98,
+  "end": 146.22,
+  "word": "money"
+ },
+ {
+  "start": 146.22,
+  "end": 146.42,
+  "word": "was"
+ },
+ {
+  "start": 146.42,
+  "end": 146.62,
+  "word": "getting"
+ },
+ {
+  "start": 146.62,
+  "end": 146.94,
+  "word": "hard"
+ },
+ {
+  "start": 146.94,
+  "end": 147.18,
+  "word": "to"
+ },
+ {
+  "start": 147.18,
+  "end": 147.42,
+  "word": "find."
+ },
+ {
+  "start": 147.88,
+  "end": 148.26,
+  "word": "Then"
+ },
+ {
+  "start": 148.26,
+  "end": 148.68,
+  "word": "Google"
+ },
+ {
+  "start": 148.68,
+  "end": 148.94,
+  "word": "came"
+ },
+ {
+  "start": 148.94,
+  "end": 149.38,
+  "word": "back."
+ },
+ {
+  "start": 149.8,
+  "end": 149.86,
+  "word": "In"
+ },
+ {
+  "start": 149.86,
+  "end": 150.24,
+  "word": "August,"
+ },
+ {
+  "start": 150.24,
+  "end": 151.1,
+  "word": "2024,"
+ },
+ {
+  "start": 151.48,
+  "end": 151.56,
+  "word": "Google"
+ },
+ {
+  "start": 151.56,
+  "end": 151.84,
+  "word": "signed"
+ },
+ {
+  "start": 151.84,
+  "end": 152.08,
+  "word": "a"
+ },
+ {
+  "start": 152.08,
+  "end": 152.28,
+  "word": "deal"
+ },
+ {
+  "start": 152.28,
+  "end": 152.68,
+  "word": "reported"
+ },
+ {
+  "start": 152.68,
+  "end": 152.94,
+  "word": "at"
+ },
+ {
+  "start": 152.94,
+  "end": 153.24,
+  "word": "around"
+ },
+ {
+  "start": 153.24,
+  "end": 153.58,
+  "word": "$2"
+ },
+ {
+  "start": 153.58,
+  "end": 154.24,
+  "word": ".7"
+ },
+ {
+  "start": 154.24,
+  "end": 154.7,
+  "word": "billion."
+ },
+ {
+  "start": 155.3,
+  "end": 155.64,
+  "word": "But"
+ },
+ {
+  "start": 155.64,
+  "end": 155.98,
+  "word": "read"
+ },
+ {
+  "start": 155.98,
+  "end": 156.26,
+  "word": "the"
+ },
+ {
+  "start": 156.26,
+  "end": 156.48,
+  "word": "fine"
+ },
+ {
+  "start": 156.48,
+  "end": 156.86,
+  "word": "print."
+ },
+ {
+  "start": 157.32,
+  "end": 157.64,
+  "word": "Google"
+ },
+ {
+  "start": 157.64,
+  "end": 157.84,
+  "word": "did"
+ },
+ {
+  "start": 157.84,
+  "end": 158.24,
+  "word": "not"
+ },
+ {
+  "start": 158.24,
+  "end": 158.54,
+  "word": "buy"
+ },
+ {
+  "start": 158.54,
+  "end": 158.96,
+  "word": "Character"
+ },
+ {
+  "start": 158.96,
+  "end": 159.58,
+  "word": ".ai."
+ },
+ {
+  "start": 160.1,
+  "end": 160.36,
+  "word": "Google"
+ },
+ {
+  "start": 160.36,
+  "end": 160.64,
+  "word": "got"
+ },
+ {
+  "start": 160.64,
+  "end": 160.92,
+  "word": "two"
+ },
+ {
+  "start": 160.92,
+  "end": 161.36,
+  "word": "things."
+ },
+ {
+  "start": 161.8,
+  "end": 162.24,
+  "word": "First,"
+ },
+ {
+  "start": 162.64,
+  "end": 162.78,
+  "word": "a"
+ },
+ {
+  "start": 162.78,
+  "end": 163.14,
+  "word": "license"
+ },
+ {
+  "start": 163.14,
+  "end": 163.4,
+  "word": "to"
+ },
+ {
+  "start": 163.4,
+  "end": 163.66,
+  "word": "use"
+ },
+ {
+  "start": 163.66,
+  "end": 164.12,
+  "word": "Character"
+ },
+ {
+  "start": 164.12,
+  "end": 164.88,
+  "word": ".ai's"
+ },
+ {
+  "start": 164.88,
+  "end": 165.44,
+  "word": "technology."
+ },
+ {
+  "start": 165.86,
+  "end": 166.04,
+  "word": "Not"
+ },
+ {
+  "start": 166.04,
+  "end": 166.66,
+  "word": "exclusive,"
+ },
+ {
+  "start": 167.2,
+  "end": 167.48,
+  "word": "Character"
+ },
+ {
+  "start": 167.48,
+  "end": 168.04,
+  "word": ".ai"
+ },
+ {
+  "start": 168.04,
+  "end": 168.3,
+  "word": "could"
+ },
+ {
+  "start": 168.3,
+  "end": 168.58,
+  "word": "still"
+ },
+ {
+  "start": 168.58,
+  "end": 168.82,
+  "word": "use"
+ },
+ {
+  "start": 168.82,
+  "end": 169.0,
+  "word": "it"
+ },
+ {
+  "start": 169.0,
+  "end": 169.26,
+  "word": "too."
+ },
+ {
+  "start": 169.26,
+  "end": 170.22,
+  "word": "Second,"
+ },
+ {
+  "start": 170.62,
+  "end": 170.94,
+  "word": "Google"
+ },
+ {
+  "start": 170.94,
+  "end": 171.36,
+  "word": "hired"
+ },
+ {
+  "start": 171.36,
+  "end": 171.82,
+  "word": "Gnome,"
+ },
+ {
+  "start": 172.14,
+  "end": 172.48,
+  "word": "Daniel,"
+ },
+ {
+  "start": 172.74,
+  "end": 172.84,
+  "word": "and"
+ },
+ {
+  "start": 172.84,
+  "end": 173.0,
+  "word": "a"
+ },
+ {
+  "start": 173.0,
+  "end": 173.12,
+  "word": "group"
+ },
+ {
+  "start": 173.12,
+  "end": 173.32,
+  "word": "of"
+ },
+ {
+  "start": 173.32,
+  "end": 173.56,
+  "word": "their"
+ },
+ {
+  "start": 173.56,
+  "end": 174.06,
+  "word": "researchers."
+ },
+ {
+  "start": 174.66,
+  "end": 174.82,
+  "word": "The"
+ },
+ {
+  "start": 174.82,
+  "end": 175.1,
+  "word": "founders"
+ },
+ {
+  "start": 175.1,
+  "end": 175.36,
+  "word": "went"
+ },
+ {
+  "start": 175.36,
+  "end": 175.62,
+  "word": "back"
+ },
+ {
+  "start": 175.62,
+  "end": 175.76,
+  "word": "to"
+ },
+ {
+  "start": 175.76,
+  "end": 175.9,
+  "word": "the"
+ },
+ {
+  "start": 175.9,
+  "end": 176.2,
+  "word": "company"
+ },
+ {
+  "start": 176.2,
+  "end": 176.54,
+  "word": "they'd"
+ },
+ {
+  "start": 176.54,
+  "end": 176.76,
+  "word": "left"
+ },
+ {
+  "start": 176.76,
+  "end": 177.12,
+  "word": "three"
+ },
+ {
+  "start": 177.12,
+  "end": 177.44,
+  "word": "years"
+ },
+ {
+  "start": 177.44,
+  "end": 177.96,
+  "word": "earlier."
+ },
+ {
+  "start": 178.5,
+  "end": 178.88,
+  "word": "Investors"
+ },
+ {
+  "start": 178.88,
+  "end": 179.1,
+  "word": "got"
+ },
+ {
+  "start": 179.1,
+  "end": 179.32,
+  "word": "paid"
+ },
+ {
+  "start": 179.32,
+  "end": 179.72,
+  "word": "out."
+ },
+ {
+  "start": 180.0,
+  "end": 180.24,
+  "word": "The"
+ },
+ {
+  "start": 180.24,
+  "end": 180.58,
+  "word": "founders"
+ },
+ {
+  "start": 180.58,
+  "end": 180.84,
+  "word": "went"
+ },
+ {
+  "start": 180.84,
+  "end": 181.12,
+  "word": "home"
+ },
+ {
+  "start": 181.12,
+  "end": 181.26,
+  "word": "to"
+ },
+ {
+  "start": 181.26,
+  "end": 181.66,
+  "word": "Google."
+ },
+ {
+  "start": 182.16,
+  "end": 182.34,
+  "word": "And"
+ },
+ {
+  "start": 182.34,
+  "end": 182.5,
+  "word": "the"
+ },
+ {
+  "start": 182.5,
+  "end": 182.76,
+  "word": "company"
+ },
+ {
+  "start": 182.76,
+  "end": 183.32,
+  "word": "itself?"
+ },
+ {
+  "start": 183.76,
+  "end": 183.98,
+  "word": "It"
+ },
+ {
+  "start": 183.98,
+  "end": 184.16,
+  "word": "kept"
+ },
+ {
+  "start": 184.16,
+  "end": 184.5,
+  "word": "running."
+ },
+ {
+  "start": 185.0,
+  "end": 185.12,
+  "word": "The"
+ },
+ {
+  "start": 185.12,
+  "end": 185.6,
+  "word": "company's"
+ },
+ {
+  "start": 185.6,
+  "end": 185.94,
+  "word": "lawyer,"
+ },
+ {
+  "start": 186.14,
+  "end": 186.36,
+  "word": "its"
+ },
+ {
+  "start": 186.36,
+  "end": 186.74,
+  "word": "general"
+ },
+ {
+  "start": 186.74,
+  "end": 187.24,
+  "word": "counsel,"
+ },
+ {
+  "start": 187.68,
+  "end": 187.84,
+  "word": "stepped"
+ },
+ {
+  "start": 187.84,
+  "end": 188.16,
+  "word": "in"
+ },
+ {
+  "start": 188.16,
+  "end": 188.44,
+  "word": "as"
+ },
+ {
+  "start": 188.44,
+  "end": 188.82,
+  "word": "interim"
+ },
+ {
+  "start": 188.82,
+  "end": 189.38,
+  "word": "CEO."
+ },
+ {
+  "start": 189.88,
+  "end": 190.1,
+  "word": "It"
+ },
+ {
+  "start": 190.1,
+  "end": 190.32,
+  "word": "still"
+ },
+ {
+  "start": 190.32,
+  "end": 190.5,
+  "word": "had"
+ },
+ {
+  "start": 190.5,
+  "end": 190.7,
+  "word": "the"
+ },
+ {
+  "start": 190.7,
+  "end": 190.94,
+  "word": "app"
+ },
+ {
+  "start": 190.94,
+  "end": 191.32,
+  "word": "and"
+ },
+ {
+  "start": 191.32,
+  "end": 191.76,
+  "word": "millions"
+ },
+ {
+  "start": 191.76,
+  "end": 192.04,
+  "word": "of"
+ },
+ {
+  "start": 192.04,
+  "end": 192.42,
+  "word": "users."
+ },
+ {
+  "start": 192.8,
+  "end": 193.02,
+  "word": "But"
+ },
+ {
+  "start": 193.02,
+  "end": 193.2,
+  "word": "it"
+ },
+ {
+  "start": 193.2,
+  "end": 193.42,
+  "word": "no"
+ },
+ {
+  "start": 193.42,
+  "end": 193.68,
+  "word": "longer"
+ },
+ {
+  "start": 193.68,
+  "end": 193.88,
+  "word": "had"
+ },
+ {
+  "start": 193.88,
+  "end": 194.14,
+  "word": "the"
+ },
+ {
+  "start": 194.14,
+  "end": 194.38,
+  "word": "people"
+ },
+ {
+  "start": 194.38,
+  "end": 194.66,
+  "word": "who"
+ },
+ {
+  "start": 194.66,
+  "end": 194.9,
+  "word": "built"
+ },
+ {
+  "start": 194.9,
+  "end": 195.3,
+  "word": "its"
+ },
+ {
+  "start": 195.3,
+  "end": 195.62,
+  "word": "brain."
+ },
+ {
+  "start": 196.2,
+  "end": 196.44,
+  "word": "This"
+ },
+ {
+  "start": 196.44,
+  "end": 196.66,
+  "word": "kind"
+ },
+ {
+  "start": 196.66,
+  "end": 196.84,
+  "word": "of"
+ },
+ {
+  "start": 196.84,
+  "end": 197.02,
+  "word": "deal"
+ },
+ {
+  "start": 197.02,
+  "end": 197.26,
+  "word": "has"
+ },
+ {
+  "start": 197.26,
+  "end": 197.42,
+  "word": "a"
+ },
+ {
+  "start": 197.42,
+  "end": 197.76,
+  "word": "nickname"
+ },
+ {
+  "start": 197.76,
+  "end": 198.02,
+  "word": "in"
+ },
+ {
+  "start": 198.02,
+  "end": 198.36,
+  "word": "Silicon"
+ },
+ {
+  "start": 198.36,
+  "end": 198.76,
+  "word": "Valley."
+ },
+ {
+  "start": 198.76,
+  "end": 199.32,
+  "word": "A"
+ },
+ {
+  "start": 199.32,
+  "end": 199.9,
+  "word": "reverse"
+ },
+ {
+  "start": 199.9,
+  "end": 200.98,
+  "word": "acquihire."
+ },
+ {
+  "start": 201.38,
+  "end": 201.44,
+  "word": "The"
+ },
+ {
+  "start": 201.44,
+  "end": 201.68,
+  "word": "same"
+ },
+ {
+  "start": 201.68,
+  "end": 202.1,
+  "word": "year,"
+ },
+ {
+  "start": 202.7,
+  "end": 202.7,
+  "word": "Microsoft"
+ },
+ {
+  "start": 202.7,
+  "end": 202.94,
+  "word": "did"
+ },
+ {
+  "start": 202.94,
+  "end": 203.32,
+  "word": "something"
+ },
+ {
+  "start": 203.32,
+  "end": 203.78,
+  "word": "similar"
+ },
+ {
+  "start": 203.78,
+  "end": 203.98,
+  "word": "with"
+ },
+ {
+  "start": 203.98,
+  "end": 204.18,
+  "word": "a"
+ },
+ {
+  "start": 204.18,
+  "end": 204.42,
+  "word": "startup"
+ },
+ {
+  "start": 204.42,
+  "end": 204.8,
+  "word": "called"
+ },
+ {
+  "start": 204.8,
+  "end": 205.4,
+  "word": "Inflection,"
+ },
+ {
+  "start": 205.92,
+  "end": 206.08,
+  "word": "and"
+ },
+ {
+  "start": 206.08,
+  "end": 206.42,
+  "word": "Amazon"
+ },
+ {
+  "start": 206.42,
+  "end": 206.64,
+  "word": "did"
+ },
+ {
+  "start": 206.64,
+  "end": 206.8,
+  "word": "it"
+ },
+ {
+  "start": 206.8,
+  "end": 206.96,
+  "word": "with"
+ },
+ {
+  "start": 206.96,
+  "end": 207.18,
+  "word": "one"
+ },
+ {
+  "start": 207.18,
+  "end": 207.54,
+  "word": "called"
+ },
+ {
+  "start": 207.54,
+  "end": 208.08,
+  "word": "Adept."
+ },
+ {
+  "start": 208.58,
+  "end": 208.88,
+  "word": "Hire"
+ },
+ {
+  "start": 208.88,
+  "end": 209.1,
+  "word": "the"
+ },
+ {
+  "start": 209.1,
+  "end": 209.42,
+  "word": "talent,"
+ },
+ {
+  "start": 209.78,
+  "end": 210.14,
+  "word": "license"
+ },
+ {
+  "start": 210.14,
+  "end": 210.4,
+  "word": "the"
+ },
+ {
+  "start": 210.4,
+  "end": 210.64,
+  "word": "tech,"
+ },
+ {
+  "start": 211.1,
+  "end": 211.3,
+  "word": "skip"
+ },
+ {
+  "start": 211.3,
+  "end": 211.58,
+  "word": "buying"
+ },
+ {
+  "start": 211.58,
+  "end": 211.78,
+  "word": "the"
+ },
+ {
+  "start": 211.78,
+  "end": 212.14,
+  "word": "company,"
+ },
+ {
+  "start": 212.52,
+  "end": 212.74,
+  "word": "and"
+ },
+ {
+  "start": 212.74,
+  "end": 212.92,
+  "word": "skip"
+ },
+ {
+  "start": 212.92,
+  "end": 213.26,
+  "word": "the"
+ },
+ {
+  "start": 213.26,
+  "end": 213.56,
+  "word": "long"
+ },
+ {
+  "start": 213.56,
+  "end": 214.2,
+  "word": "antitrust"
+ },
+ {
+  "start": 214.2,
+  "end": 214.5,
+  "word": "review"
+ },
+ {
+  "start": 214.5,
+  "end": 214.7,
+  "word": "that"
+ },
+ {
+  "start": 214.7,
+  "end": 214.92,
+  "word": "comes"
+ },
+ {
+  "start": 214.92,
+  "end": 215.2,
+  "word": "with"
+ },
+ {
+  "start": 215.2,
+  "end": 215.4,
+  "word": "buying"
+ },
+ {
+  "start": 215.4,
+  "end": 215.64,
+  "word": "it."
+ },
+ {
+  "start": 216.08,
+  "end": 216.5,
+  "word": "Totally"
+ },
+ {
+  "start": 216.5,
+  "end": 216.96,
+  "word": "legal."
+ },
+ {
+  "start": 217.42,
+  "end": 217.54,
+  "word": "And"
+ },
+ {
+  "start": 217.54,
+  "end": 217.7,
+  "word": "for"
+ },
+ {
+  "start": 217.7,
+  "end": 217.82,
+  "word": "the"
+ },
+ {
+  "start": 217.82,
+  "end": 218.0,
+  "word": "big"
+ },
+ {
+  "start": 218.0,
+  "end": 218.44,
+  "word": "company,"
+ },
+ {
+  "start": 218.9,
+  "end": 219.24,
+  "word": "very"
+ },
+ {
+  "start": 219.24,
+  "end": 219.7,
+  "word": "efficient."
+ },
+ {
+  "start": 220.5,
+  "end": 220.78,
+  "word": "After"
+ },
+ {
+  "start": 220.78,
+  "end": 221.04,
+  "word": "the"
+ },
+ {
+  "start": 221.04,
+  "end": 221.44,
+  "word": "deal,"
+ },
+ {
+  "start": 221.98,
+  "end": 222.16,
+  "word": "Character"
+ },
+ {
+  "start": 222.16,
+  "end": 222.8,
+  "word": ".ai"
+ },
+ {
+  "start": 222.8,
+  "end": 223.12,
+  "word": "made"
+ },
+ {
+  "start": 223.12,
+  "end": 223.42,
+  "word": "a"
+ },
+ {
+  "start": 223.42,
+  "end": 223.68,
+  "word": "big"
+ },
+ {
+  "start": 223.68,
+  "end": 224.16,
+  "word": "decision."
+ },
+ {
+  "start": 224.64,
+  "end": 224.94,
+  "word": "It"
+ },
+ {
+  "start": 224.94,
+  "end": 225.1,
+  "word": "stopped"
+ },
+ {
+  "start": 225.1,
+  "end": 225.38,
+  "word": "trying"
+ },
+ {
+  "start": 225.38,
+  "end": 225.62,
+  "word": "to"
+ },
+ {
+  "start": 225.62,
+  "end": 225.76,
+  "word": "build"
+ },
+ {
+  "start": 225.76,
+  "end": 226.06,
+  "word": "its"
+ },
+ {
+  "start": 226.06,
+  "end": 226.34,
+  "word": "own"
+ },
+ {
+  "start": 226.34,
+  "end": 226.6,
+  "word": "top"
+ },
+ {
+  "start": 226.6,
+  "end": 226.88,
+  "word": "AI"
+ },
+ {
+  "start": 226.88,
+  "end": 227.3,
+  "word": "models."
+ },
+ {
+  "start": 227.3,
+  "end": 228.32,
+  "word": "Instead,"
+ },
+ {
+  "start": 228.62,
+  "end": 228.76,
+  "word": "it"
+ },
+ {
+  "start": 228.76,
+  "end": 228.94,
+  "word": "would"
+ },
+ {
+  "start": 228.94,
+  "end": 229.2,
+  "word": "use"
+ },
+ {
+  "start": 229.2,
+  "end": 229.52,
+  "word": "other"
+ },
+ {
+  "start": 229.52,
+  "end": 229.86,
+  "word": "companies'"
+ },
+ {
+  "start": 230.32,
+  "end": 230.32,
+  "word": "models"
+ },
+ {
+  "start": 230.32,
+  "end": 230.64,
+  "word": "and"
+ },
+ {
+  "start": 230.64,
+  "end": 230.96,
+  "word": "focus"
+ },
+ {
+  "start": 230.96,
+  "end": 231.16,
+  "word": "on"
+ },
+ {
+  "start": 231.16,
+  "end": 231.32,
+  "word": "the"
+ },
+ {
+  "start": 231.32,
+  "end": 231.58,
+  "word": "app."
+ },
+ {
+  "start": 232.08,
+  "end": 232.32,
+  "word": "On"
+ },
+ {
+  "start": 232.32,
+  "end": 232.7,
+  "word": "paper,"
+ },
+ {
+  "start": 232.86,
+  "end": 233.08,
+  "word": "that"
+ },
+ {
+  "start": 233.08,
+  "end": 233.32,
+  "word": "saves"
+ },
+ {
+  "start": 233.32,
+  "end": 233.72,
+  "word": "money."
+ },
+ {
+  "start": 234.2,
+  "end": 234.4,
+  "word": "In"
+ },
+ {
+  "start": 234.4,
+  "end": 234.92,
+  "word": "reality,"
+ },
+ {
+  "start": 235.42,
+  "end": 235.52,
+  "word": "it"
+ },
+ {
+  "start": 235.52,
+  "end": 235.8,
+  "word": "turned"
+ },
+ {
+  "start": 235.8,
+  "end": 236.26,
+  "word": "Character"
+ },
+ {
+  "start": 236.26,
+  "end": 236.8,
+  "word": ".ai"
+ },
+ {
+  "start": 236.8,
+  "end": 237.2,
+  "word": "into"
+ },
+ {
+  "start": 237.2,
+  "end": 237.66,
+  "word": "something"
+ },
+ {
+  "start": 237.66,
+  "end": 238.2,
+  "word": "risky."
+ },
+ {
+  "start": 238.66,
+  "end": 238.86,
+  "word": "A"
+ },
+ {
+  "start": 238.86,
+  "end": 239.22,
+  "word": "company"
+ },
+ {
+  "start": 239.22,
+  "end": 239.56,
+  "word": "that"
+ },
+ {
+  "start": 239.56,
+  "end": 239.96,
+  "word": "rents"
+ },
+ {
+  "start": 239.96,
+  "end": 240.24,
+  "word": "its"
+ },
+ {
+  "start": 240.24,
+  "end": 240.56,
+  "word": "most"
+ },
+ {
+  "start": 240.56,
+  "end": 241.08,
+  "word": "important"
+ },
+ {
+  "start": 241.08,
+  "end": 241.66,
+  "word": "ingredient."
+ },
+ {
+  "start": 242.34,
+  "end": 242.54,
+  "word": "Think"
+ },
+ {
+  "start": 242.54,
+  "end": 242.66,
+  "word": "of"
+ },
+ {
+  "start": 242.66,
+  "end": 242.76,
+  "word": "a"
+ },
+ {
+  "start": 242.76,
+  "end": 243.2,
+  "word": "restaurant"
+ },
+ {
+  "start": 243.2,
+  "end": 243.46,
+  "word": "that"
+ },
+ {
+  "start": 243.46,
+  "end": 243.76,
+  "word": "fires"
+ },
+ {
+  "start": 243.76,
+  "end": 244.02,
+  "word": "its"
+ },
+ {
+  "start": 244.02,
+  "end": 244.32,
+  "word": "chef"
+ },
+ {
+  "start": 244.32,
+  "end": 244.56,
+  "word": "and"
+ },
+ {
+  "start": 244.56,
+  "end": 244.82,
+  "word": "starts"
+ },
+ {
+  "start": 244.82,
+  "end": 245.16,
+  "word": "buying"
+ },
+ {
+  "start": 245.16,
+  "end": 245.54,
+  "word": "frozen"
+ },
+ {
+  "start": 245.54,
+  "end": 245.92,
+  "word": "meals."
+ },
+ {
+  "start": 246.5,
+  "end": 246.76,
+  "word": "The"
+ },
+ {
+  "start": 246.76,
+  "end": 246.92,
+  "word": "tables"
+ },
+ {
+  "start": 246.92,
+  "end": 247.14,
+  "word": "are"
+ },
+ {
+  "start": 247.14,
+  "end": 247.34,
+  "word": "still"
+ },
+ {
+  "start": 247.34,
+  "end": 247.54,
+  "word": "full"
+ },
+ {
+  "start": 247.54,
+  "end": 247.78,
+  "word": "for"
+ },
+ {
+  "start": 247.78,
+  "end": 247.9,
+  "word": "a"
+ },
+ {
+  "start": 247.9,
+  "end": 248.18,
+  "word": "while."
+ },
+ {
+  "start": 248.54,
+  "end": 248.86,
+  "word": "But"
+ },
+ {
+  "start": 248.86,
+  "end": 249.14,
+  "word": "what"
+ },
+ {
+  "start": 249.14,
+  "end": 249.36,
+  "word": "makes"
+ },
+ {
+  "start": 249.36,
+  "end": 249.58,
+  "word": "you"
+ },
+ {
+  "start": 249.58,
+  "end": 249.92,
+  "word": "special"
+ },
+ {
+  "start": 249.92,
+  "end": 250.32,
+  "word": "now?"
+ },
+ {
+  "start": 250.68,
+  "end": 251.02,
+  "word": "Anyone"
+ },
+ {
+  "start": 251.02,
+  "end": 251.22,
+  "word": "can"
+ },
+ {
+  "start": 251.22,
+  "end": 251.38,
+  "word": "buy"
+ },
+ {
+  "start": 251.38,
+  "end": 251.62,
+  "word": "the"
+ },
+ {
+  "start": 251.62,
+  "end": 251.86,
+  "word": "same"
+ },
+ {
+  "start": 251.86,
+  "end": 252.2,
+  "word": "frozen"
+ },
+ {
+  "start": 252.2,
+  "end": 252.54,
+  "word": "meals."
+ },
+ {
+  "start": 253.24,
+  "end": 253.56,
+  "word": "In"
+ },
+ {
+  "start": 253.56,
+  "end": 253.9,
+  "word": "June,"
+ },
+ {
+  "start": 254.18,
+  "end": 254.98,
+  "word": "2025,"
+ },
+ {
+  "start": 255.32,
+  "end": 255.46,
+  "word": "Character"
+ },
+ {
+  "start": 255.46,
+  "end": 256.08,
+  "word": ".ai"
+ },
+ {
+  "start": 256.08,
+  "end": 256.42,
+  "word": "hired"
+ },
+ {
+  "start": 256.42,
+  "end": 256.54,
+  "word": "a"
+ },
+ {
+  "start": 256.54,
+  "end": 256.86,
+  "word": "new"
+ },
+ {
+  "start": 256.86,
+  "end": 257.48,
+  "word": "CEO,"
+ },
+ {
+  "start": 257.88,
+  "end": 258.36,
+  "word": "Karandeep"
+ },
+ {
+  "start": 258.36,
+  "end": 258.76,
+  "word": "Anand,"
+ },
+ {
+  "start": 259.12,
+  "end": 259.26,
+  "word": "a"
+ },
+ {
+  "start": 259.26,
+  "end": 259.5,
+  "word": "former"
+ },
+ {
+  "start": 259.5,
+  "end": 259.82,
+  "word": "vice"
+ },
+ {
+  "start": 259.82,
+  "end": 260.18,
+  "word": "president"
+ },
+ {
+  "start": 260.18,
+  "end": 260.46,
+  "word": "at"
+ },
+ {
+  "start": 260.46,
+  "end": 260.8,
+  "word": "Meta,"
+ },
+ {
+  "start": 260.98,
+  "end": 261.06,
+  "word": "to"
+ },
+ {
+  "start": 261.06,
+  "end": 261.28,
+  "word": "grow"
+ },
+ {
+  "start": 261.28,
+  "end": 261.42,
+  "word": "it"
+ },
+ {
+  "start": 261.42,
+  "end": 261.78,
+  "word": "into"
+ },
+ {
+  "start": 261.78,
+  "end": 261.84,
+  "word": "a"
+ },
+ {
+  "start": 261.84,
+  "end": 262.16,
+  "word": "real"
+ },
+ {
+  "start": 262.16,
+  "end": 262.7,
+  "word": "business."
+ },
+ {
+  "start": 263.4,
+  "end": 263.86,
+  "word": "Meanwhile,"
+ },
+ {
+  "start": 264.2,
+  "end": 264.36,
+  "word": "the"
+ },
+ {
+  "start": 264.36,
+  "end": 264.66,
+  "word": "costs"
+ },
+ {
+  "start": 264.66,
+  "end": 264.88,
+  "word": "didn't"
+ },
+ {
+  "start": 264.88,
+  "end": 265.18,
+  "word": "go"
+ },
+ {
+  "start": 265.18,
+  "end": 265.58,
+  "word": "away."
+ },
+ {
+  "start": 265.98,
+  "end": 266.42,
+  "word": "Millions"
+ },
+ {
+  "start": 266.42,
+  "end": 266.66,
+  "word": "of"
+ },
+ {
+  "start": 266.66,
+  "end": 266.98,
+  "word": "users"
+ },
+ {
+  "start": 266.98,
+  "end": 267.4,
+  "word": "still"
+ },
+ {
+  "start": 267.4,
+  "end": 267.72,
+  "word": "meant"
+ },
+ {
+  "start": 267.72,
+  "end": 268.18,
+  "word": "huge"
+ },
+ {
+  "start": 268.18,
+  "end": 268.56,
+  "word": "server"
+ },
+ {
+  "start": 268.56,
+  "end": 268.94,
+  "word": "bills,"
+ },
+ {
+  "start": 269.02,
+  "end": 269.62,
+  "word": "and"
+ },
+ {
+  "start": 269.62,
+  "end": 269.74,
+  "word": "there"
+ },
+ {
+  "start": 269.74,
+  "end": 269.96,
+  "word": "was"
+ },
+ {
+  "start": 269.96,
+  "end": 270.1,
+  "word": "a"
+ },
+ {
+  "start": 270.1,
+  "end": 270.32,
+  "word": "bigger"
+ },
+ {
+  "start": 270.32,
+  "end": 270.7,
+  "word": "problem"
+ },
+ {
+  "start": 270.7,
+  "end": 271.08,
+  "word": "coming."
+ },
+ {
+  "start": 271.68,
+  "end": 271.84,
+  "word": "When"
+ },
+ {
+  "start": 271.84,
+  "end": 272.16,
+  "word": "people"
+ },
+ {
+  "start": 272.16,
+  "end": 272.46,
+  "word": "spend"
+ },
+ {
+  "start": 272.46,
+  "end": 272.86,
+  "word": "hours"
+ },
+ {
+  "start": 272.86,
+  "end": 273.04,
+  "word": "a"
+ },
+ {
+  "start": 273.04,
+  "end": 273.22,
+  "word": "day"
+ },
+ {
+  "start": 273.22,
+  "end": 273.5,
+  "word": "talking"
+ },
+ {
+  "start": 273.5,
+  "end": 273.74,
+  "word": "to"
+ },
+ {
+  "start": 273.74,
+  "end": 274.0,
+  "word": "a"
+ },
+ {
+  "start": 274.0,
+  "end": 274.28,
+  "word": "character,"
+ },
+ {
+  "start": 274.84,
+  "end": 275.04,
+  "word": "some"
+ },
+ {
+  "start": 275.04,
+  "end": 275.12,
+  "word": "of"
+ },
+ {
+  "start": 275.12,
+  "end": 275.36,
+  "word": "those"
+ },
+ {
+  "start": 275.36,
+  "end": 275.68,
+  "word": "people"
+ },
+ {
+  "start": 275.68,
+  "end": 275.96,
+  "word": "are"
+ },
+ {
+  "start": 275.96,
+  "end": 276.64,
+  "word": "teenagers,"
+ },
+ {
+  "start": 277.0,
+  "end": 277.28,
+  "word": "and"
+ },
+ {
+  "start": 277.28,
+  "end": 277.54,
+  "word": "some"
+ },
+ {
+  "start": 277.54,
+  "end": 277.66,
+  "word": "of"
+ },
+ {
+  "start": 277.66,
+  "end": 277.84,
+  "word": "them"
+ },
+ {
+  "start": 277.84,
+  "end": 278.06,
+  "word": "are"
+ },
+ {
+  "start": 278.06,
+  "end": 278.2,
+  "word": "going"
+ },
+ {
+  "start": 278.2,
+  "end": 278.54,
+  "word": "through"
+ },
+ {
+  "start": 278.54,
+  "end": 278.96,
+  "word": "very"
+ },
+ {
+  "start": 278.96,
+  "end": 279.18,
+  "word": "hard"
+ },
+ {
+  "start": 279.18,
+  "end": 279.82,
+  "word": "times."
+ },
+ {
+  "start": 280.52,
+  "end": 280.88,
+  "word": "Starting"
+ },
+ {
+  "start": 280.88,
+  "end": 281.2,
+  "word": "in"
+ },
+ {
+  "start": 281.2,
+  "end": 281.94,
+  "word": "2024,"
+ },
+ {
+  "start": 282.54,
+  "end": 282.6,
+  "word": "families"
+ },
+ {
+  "start": 282.6,
+  "end": 282.98,
+  "word": "filed"
+ },
+ {
+  "start": 282.98,
+  "end": 283.54,
+  "word": "lawsuits"
+ },
+ {
+  "start": 283.54,
+  "end": 283.94,
+  "word": "claiming"
+ },
+ {
+  "start": 283.94,
+  "end": 284.14,
+  "word": "the"
+ },
+ {
+  "start": 284.14,
+  "end": 284.38,
+  "word": "app"
+ },
+ {
+  "start": 284.38,
+  "end": 284.72,
+  "word": "had"
+ },
+ {
+  "start": 284.72,
+  "end": 285.02,
+  "word": "harmed"
+ },
+ {
+  "start": 285.02,
+  "end": 285.6,
+  "word": "teens."
+ },
+ {
+  "start": 286.18,
+  "end": 286.62,
+  "word": "Regulators"
+ },
+ {
+  "start": 286.62,
+  "end": 286.98,
+  "word": "started"
+ },
+ {
+  "start": 286.98,
+  "end": 287.3,
+  "word": "asking"
+ },
+ {
+  "start": 287.3,
+  "end": 287.76,
+  "word": "questions"
+ },
+ {
+  "start": 287.76,
+  "end": 288.22,
+  "word": "too."
+ },
+ {
+  "start": 288.62,
+  "end": 288.72,
+  "word": "The"
+ },
+ {
+  "start": 288.72,
+  "end": 289.1,
+  "word": "Federal"
+ },
+ {
+  "start": 289.1,
+  "end": 289.38,
+  "word": "Trade"
+ },
+ {
+  "start": 289.38,
+  "end": 289.78,
+  "word": "Commission"
+ },
+ {
+  "start": 289.78,
+  "end": 290.12,
+  "word": "opened"
+ },
+ {
+  "start": 290.12,
+  "end": 290.38,
+  "word": "an"
+ },
+ {
+  "start": 290.38,
+  "end": 290.72,
+  "word": "inquiry"
+ },
+ {
+  "start": 290.72,
+  "end": 291.02,
+  "word": "into"
+ },
+ {
+  "start": 291.02,
+  "end": 291.36,
+  "word": "how"
+ },
+ {
+  "start": 291.36,
+  "end": 291.66,
+  "word": "AI"
+ },
+ {
+  "start": 291.66,
+  "end": 292.2,
+  "word": "chatbots"
+ },
+ {
+  "start": 292.2,
+  "end": 292.56,
+  "word": "affect"
+ },
+ {
+  "start": 292.56,
+  "end": 292.98,
+  "word": "kids,"
+ },
+ {
+  "start": 293.46,
+  "end": 293.68,
+  "word": "and"
+ },
+ {
+  "start": 293.68,
+  "end": 293.96,
+  "word": "Character"
+ },
+ {
+  "start": 293.96,
+  "end": 294.5,
+  "word": ".ai"
+ },
+ {
+  "start": 294.5,
+  "end": 294.86,
+  "word": "was"
+ },
+ {
+  "start": 294.86,
+  "end": 295.08,
+  "word": "one"
+ },
+ {
+  "start": 295.08,
+  "end": 295.2,
+  "word": "of"
+ },
+ {
+  "start": 295.2,
+  "end": 295.34,
+  "word": "the"
+ },
+ {
+  "start": 295.34,
+  "end": 295.66,
+  "word": "companies"
+ },
+ {
+  "start": 295.66,
+  "end": 295.86,
+  "word": "on"
+ },
+ {
+  "start": 295.86,
+  "end": 296.1,
+  "word": "its"
+ },
+ {
+  "start": 296.1,
+  "end": 296.44,
+  "word": "list."
+ },
+ {
+  "start": 297.06,
+  "end": 297.22,
+  "word": "In"
+ },
+ {
+  "start": 297.22,
+  "end": 297.48,
+  "word": "late"
+ },
+ {
+  "start": 297.48,
+  "end": 298.38,
+  "word": "2025,"
+ },
+ {
+  "start": 298.9,
+  "end": 299.02,
+  "word": "Character"
+ },
+ {
+  "start": 299.02,
+  "end": 299.6,
+  "word": ".ai"
+ },
+ {
+  "start": 299.6,
+  "end": 300.1,
+  "word": "banned"
+ },
+ {
+  "start": 300.1,
+  "end": 300.54,
+  "word": "users"
+ },
+ {
+  "start": 300.54,
+  "end": 300.86,
+  "word": "under"
+ },
+ {
+  "start": 300.86,
+  "end": 301.36,
+  "word": "18"
+ },
+ {
+  "start": 301.36,
+  "end": 301.66,
+  "word": "from"
+ },
+ {
+  "start": 301.66,
+  "end": 302.02,
+  "word": "open"
+ },
+ {
+  "start": 302.02,
+  "end": 302.28,
+  "word": "-ended"
+ },
+ {
+  "start": 302.28,
+  "end": 302.72,
+  "word": "chats."
+ },
+ {
+  "start": 303.22,
+  "end": 303.4,
+  "word": "In"
+ },
+ {
+  "start": 303.4,
+  "end": 303.84,
+  "word": "January,"
+ },
+ {
+  "start": 303.84,
+  "end": 304.8,
+  "word": "2026,"
+ },
+ {
+  "start": 305.28,
+  "end": 305.46,
+  "word": "Character"
+ },
+ {
+  "start": 305.46,
+  "end": 306.04,
+  "word": ".ai"
+ },
+ {
+  "start": 306.04,
+  "end": 306.22,
+  "word": "and"
+ },
+ {
+  "start": 306.22,
+  "end": 306.64,
+  "word": "Google"
+ },
+ {
+  "start": 306.64,
+  "end": 307.06,
+  "word": "settled"
+ },
+ {
+  "start": 307.06,
+  "end": 307.6,
+  "word": "lawsuits"
+ },
+ {
+  "start": 307.6,
+  "end": 307.9,
+  "word": "brought"
+ },
+ {
+  "start": 307.9,
+  "end": 308.12,
+  "word": "by"
+ },
+ {
+  "start": 308.12,
+  "end": 308.6,
+  "word": "families."
+ },
+ {
+  "start": 308.98,
+  "end": 309.26,
+  "word": "I'm"
+ },
+ {
+  "start": 309.26,
+  "end": 309.46,
+  "word": "not"
+ },
+ {
+  "start": 309.46,
+  "end": 309.62,
+  "word": "going"
+ },
+ {
+  "start": 309.62,
+  "end": 309.72,
+  "word": "to"
+ },
+ {
+  "start": 309.72,
+  "end": 309.84,
+  "word": "go"
+ },
+ {
+  "start": 309.84,
+  "end": 309.98,
+  "word": "into"
+ },
+ {
+  "start": 309.98,
+  "end": 310.26,
+  "word": "the"
+ },
+ {
+  "start": 310.26,
+  "end": 310.56,
+  "word": "details"
+ },
+ {
+  "start": 310.56,
+  "end": 310.74,
+  "word": "of"
+ },
+ {
+  "start": 310.74,
+  "end": 310.96,
+  "word": "those"
+ },
+ {
+  "start": 310.96,
+  "end": 311.42,
+  "word": "cases."
+ },
+ {
+  "start": 311.9,
+  "end": 311.98,
+  "word": "What"
+ },
+ {
+  "start": 311.98,
+  "end": 312.28,
+  "word": "matters"
+ },
+ {
+  "start": 312.28,
+  "end": 312.5,
+  "word": "for"
+ },
+ {
+  "start": 312.5,
+  "end": 312.76,
+  "word": "this"
+ },
+ {
+  "start": 312.76,
+  "end": 313.02,
+  "word": "story"
+ },
+ {
+  "start": 313.02,
+  "end": 313.3,
+  "word": "is"
+ },
+ {
+  "start": 313.3,
+  "end": 313.54,
+  "word": "the"
+ },
+ {
+  "start": 313.54,
+  "end": 313.92,
+  "word": "business"
+ },
+ {
+  "start": 313.92,
+  "end": 314.34,
+  "word": "side."
+ },
+ {
+  "start": 314.88,
+  "end": 315.44,
+  "word": "Lawsuits,"
+ },
+ {
+  "start": 315.74,
+  "end": 316.26,
+  "word": "investigations,"
+ },
+ {
+  "start": 316.54,
+  "end": 316.78,
+  "word": "and"
+ },
+ {
+  "start": 316.78,
+  "end": 317.1,
+  "word": "safety"
+ },
+ {
+  "start": 317.1,
+  "end": 317.32,
+  "word": "work"
+ },
+ {
+  "start": 317.32,
+  "end": 317.54,
+  "word": "are"
+ },
+ {
+  "start": 317.54,
+  "end": 318.3,
+  "word": "expensive,"
+ },
+ {
+  "start": 318.44,
+  "end": 318.94,
+  "word": "and"
+ },
+ {
+  "start": 318.94,
+  "end": 319.1,
+  "word": "the"
+ },
+ {
+  "start": 319.1,
+  "end": 319.6,
+  "word": "company's"
+ },
+ {
+  "start": 319.6,
+  "end": 319.74,
+  "word": "own"
+ },
+ {
+  "start": 319.74,
+  "end": 320.3,
+  "word": "bankruptcy"
+ },
+ {
+  "start": 320.3,
+  "end": 320.66,
+  "word": "filing"
+ },
+ {
+  "start": 320.66,
+  "end": 321.02,
+  "word": "names"
+ },
+ {
+  "start": 321.02,
+  "end": 321.38,
+  "word": "them"
+ },
+ {
+  "start": 321.38,
+  "end": 321.74,
+  "word": "next"
+ },
+ {
+  "start": 321.74,
+  "end": 321.88,
+  "word": "to"
+ },
+ {
+  "start": 321.88,
+  "end": 322.1,
+  "word": "its"
+ },
+ {
+  "start": 322.1,
+  "end": 322.44,
+  "word": "operating"
+ },
+ {
+  "start": 322.44,
+  "end": 322.96,
+  "word": "costs"
+ },
+ {
+  "start": 322.96,
+  "end": 323.46,
+  "word": "as"
+ },
+ {
+  "start": 323.46,
+  "end": 323.86,
+  "word": "reasons"
+ },
+ {
+  "start": 323.86,
+  "end": 324.14,
+  "word": "for"
+ },
+ {
+  "start": 324.14,
+  "end": 324.38,
+  "word": "running"
+ },
+ {
+  "start": 324.38,
+  "end": 324.62,
+  "word": "out"
+ },
+ {
+  "start": 324.62,
+  "end": 324.76,
+  "word": "of"
+ },
+ {
+  "start": 324.76,
+  "end": 325.06,
+  "word": "money."
+ },
+ {
+  "start": 325.88,
+  "end": 326.32,
+  "word": "Then"
+ },
+ {
+  "start": 326.32,
+  "end": 326.8,
+  "word": "Disney"
+ },
+ {
+  "start": 326.8,
+  "end": 327.08,
+  "word": "showed"
+ },
+ {
+  "start": 327.08,
+  "end": 327.6,
+  "word": "up,"
+ },
+ {
+  "start": 327.82,
+  "end": 328.02,
+  "word": "which"
+ },
+ {
+  "start": 328.02,
+  "end": 328.26,
+  "word": "is"
+ },
+ {
+  "start": 328.26,
+  "end": 328.54,
+  "word": "funny"
+ },
+ {
+  "start": 328.54,
+  "end": 328.92,
+  "word": "because"
+ },
+ {
+  "start": 328.92,
+  "end": 329.16,
+  "word": "a"
+ },
+ {
+  "start": 329.16,
+  "end": 329.34,
+  "word": "year"
+ },
+ {
+  "start": 329.34,
+  "end": 329.8,
+  "word": "earlier,"
+ },
+ {
+  "start": 329.9,
+  "end": 330.16,
+  "word": "in"
+ },
+ {
+  "start": 330.16,
+  "end": 330.94,
+  "word": "2025,"
+ },
+ {
+  "start": 331.34,
+  "end": 331.62,
+  "word": "Disney"
+ },
+ {
+  "start": 331.62,
+  "end": 331.88,
+  "word": "had"
+ },
+ {
+  "start": 331.88,
+  "end": 332.1,
+  "word": "sent"
+ },
+ {
+  "start": 332.1,
+  "end": 332.52,
+  "word": "Character"
+ },
+ {
+  "start": 332.52,
+  "end": 333.12,
+  "word": ".ai"
+ },
+ {
+  "start": 333.12,
+  "end": 333.5,
+  "word": "a"
+ },
+ {
+  "start": 333.5,
+  "end": 333.68,
+  "word": "cease"
+ },
+ {
+  "start": 333.68,
+  "end": 333.88,
+  "word": "and"
+ },
+ {
+  "start": 333.88,
+  "end": 334.2,
+  "word": "desist"
+ },
+ {
+  "start": 334.2,
+  "end": 334.5,
+  "word": "letter"
+ },
+ {
+  "start": 334.5,
+  "end": 334.86,
+  "word": "over"
+ },
+ {
+  "start": 334.86,
+  "end": 335.36,
+  "word": "chatbots"
+ },
+ {
+  "start": 335.36,
+  "end": 335.52,
+  "word": "of"
+ },
+ {
+  "start": 335.52,
+  "end": 335.8,
+  "word": "its"
+ },
+ {
+  "start": 335.8,
+  "end": 336.18,
+  "word": "characters."
+ },
+ {
+  "start": 336.5,
+  "end": 336.86,
+  "word": "In"
+ },
+ {
+  "start": 336.86,
+  "end": 337.34,
+  "word": "September,"
+ },
+ {
+  "start": 337.66,
+  "end": 338.38,
+  "word": "2026,"
+ },
+ {
+  "start": 338.72,
+  "end": 338.84,
+  "word": "Disney"
+ },
+ {
+  "start": 338.84,
+  "end": 339.24,
+  "word": "hired"
+ },
+ {
+  "start": 339.24,
+  "end": 339.72,
+  "word": "Character"
+ },
+ {
+  "start": 339.72,
+  "end": 340.5,
+  "word": ".ai's"
+ },
+ {
+  "start": 340.5,
+  "end": 341.08,
+  "word": "CEO,"
+ },
+ {
+  "start": 341.32,
+  "end": 341.72,
+  "word": "Karandeep"
+ },
+ {
+  "start": 341.72,
+  "end": 342.08,
+  "word": "Anand,"
+ },
+ {
+  "start": 342.36,
+  "end": 342.48,
+  "word": "as"
+ },
+ {
+  "start": 342.48,
+  "end": 342.76,
+  "word": "its"
+ },
+ {
+  "start": 342.76,
+  "end": 343.12,
+  "word": "first"
+ },
+ {
+  "start": 343.12,
+  "end": 343.48,
+  "word": "ever"
+ },
+ {
+  "start": 343.48,
+  "end": 343.74,
+  "word": "chief"
+ },
+ {
+  "start": 343.74,
+  "end": 344.34,
+  "word": "technology"
+ },
+ {
+  "start": 344.34,
+  "end": 344.84,
+  "word": "officer."
+ },
+ {
+  "start": 345.32,
+  "end": 345.46,
+  "word": "A"
+ },
+ {
+  "start": 345.46,
+  "end": 345.56,
+  "word": "few"
+ },
+ {
+  "start": 345.56,
+  "end": 345.76,
+  "word": "weeks"
+ },
+ {
+  "start": 345.76,
+  "end": 346.18,
+  "word": "later,"
+ },
+ {
+  "start": 346.34,
+  "end": 346.44,
+  "word": "in"
+ },
+ {
+  "start": 346.44,
+  "end": 346.6,
+  "word": "the"
+ },
+ {
+  "start": 346.6,
+  "end": 347.04,
+  "word": "bankruptcy,"
+ },
+ {
+  "start": 347.48,
+  "end": 347.78,
+  "word": "Disney"
+ },
+ {
+  "start": 347.78,
+  "end": 348.14,
+  "word": "agreed"
+ },
+ {
+  "start": 348.14,
+  "end": 348.4,
+  "word": "to"
+ },
+ {
+  "start": 348.4,
+  "end": 348.62,
+  "word": "offer"
+ },
+ {
+  "start": 348.62,
+  "end": 348.98,
+  "word": "jobs"
+ },
+ {
+  "start": 348.98,
+  "end": 349.22,
+  "word": "to"
+ },
+ {
+  "start": 349.22,
+  "end": 349.56,
+  "word": "most"
+ },
+ {
+  "start": 349.56,
+  "end": 349.7,
+  "word": "of"
+ },
+ {
+  "start": 349.7,
+  "end": 349.9,
+  "word": "the"
+ },
+ {
+  "start": 349.9,
+  "end": 350.18,
+  "word": "remaining"
+ },
+ {
+  "start": 350.18,
+  "end": 350.7,
+  "word": "staff."
+ },
+ {
+  "start": 351.44,
+  "end": 351.56,
+  "word": "On"
+ },
+ {
+  "start": 351.56,
+  "end": 351.98,
+  "word": "October"
+ },
+ {
+  "start": 351.98,
+  "end": 352.5,
+  "word": "12th,"
+ },
+ {
+  "start": 352.5,
+  "end": 353.28,
+  "word": "2026,"
+ },
+ {
+  "start": 353.86,
+  "end": 354.0,
+  "word": "Character"
+ },
+ {
+  "start": 354.0,
+  "end": 354.62,
+  "word": ".ai"
+ },
+ {
+  "start": 354.62,
+  "end": 355.02,
+  "word": "filed"
+ },
+ {
+  "start": 355.02,
+  "end": 355.3,
+  "word": "for"
+ },
+ {
+  "start": 355.3,
+  "end": 355.64,
+  "word": "Chapter"
+ },
+ {
+  "start": 355.64,
+  "end": 356.0,
+  "word": "11"
+ },
+ {
+  "start": 356.0,
+  "end": 356.56,
+  "word": "bankruptcy"
+ },
+ {
+  "start": 356.56,
+  "end": 356.74,
+  "word": "in"
+ },
+ {
+  "start": 356.74,
+  "end": 357.18,
+  "word": "Delaware."
+ },
+ {
+  "start": 357.72,
+  "end": 357.94,
+  "word": "Its"
+ },
+ {
+  "start": 357.94,
+  "end": 358.24,
+  "word": "filing"
+ },
+ {
+  "start": 358.24,
+  "end": 358.64,
+  "word": "listed"
+ },
+ {
+  "start": 358.64,
+  "end": 359.12,
+  "word": "assets"
+ },
+ {
+  "start": 359.12,
+  "end": 359.38,
+  "word": "and"
+ },
+ {
+  "start": 359.38,
+  "end": 359.58,
+  "word": "debts"
+ },
+ {
+  "start": 359.58,
+  "end": 359.98,
+  "word": "each"
+ },
+ {
+  "start": 359.98,
+  "end": 360.34,
+  "word": "somewhere"
+ },
+ {
+  "start": 360.34,
+  "end": 360.76,
+  "word": "between"
+ },
+ {
+  "start": 360.76,
+  "end": 361.24,
+  "word": "50"
+ },
+ {
+  "start": 361.24,
+  "end": 361.5,
+  "word": "and"
+ },
+ {
+  "start": 361.5,
+  "end": 362.12,
+  "word": "100"
+ },
+ {
+  "start": 362.12,
+  "end": 362.58,
+  "word": "million"
+ },
+ {
+  "start": 362.58,
+  "end": 363.12,
+  "word": "dollars."
+ },
+ {
+  "start": 363.12,
+  "end": 363.68,
+  "word": "The"
+ },
+ {
+  "start": 363.68,
+  "end": 364.06,
+  "word": "opening"
+ },
+ {
+  "start": 364.06,
+  "end": 364.34,
+  "word": "bid,"
+ },
+ {
+  "start": 364.6,
+  "end": 364.78,
+  "word": "what"
+ },
+ {
+  "start": 364.78,
+  "end": 365.1,
+  "word": "lawyers"
+ },
+ {
+  "start": 365.1,
+  "end": 365.44,
+  "word": "call"
+ },
+ {
+  "start": 365.44,
+  "end": 365.78,
+  "word": "a"
+ },
+ {
+  "start": 365.78,
+  "end": 366.14,
+  "word": "stocking"
+ },
+ {
+  "start": 366.14,
+  "end": 366.46,
+  "word": "horse,"
+ },
+ {
+  "start": 366.84,
+  "end": 366.94,
+  "word": "came"
+ },
+ {
+  "start": 366.94,
+  "end": 367.18,
+  "word": "from"
+ },
+ {
+  "start": 367.18,
+  "end": 367.62,
+  "word": "Disney."
+ },
+ {
+  "start": 368.12,
+  "end": 368.42,
+  "word": "20"
+ },
+ {
+  "start": 368.42,
+  "end": 368.78,
+  "word": "million"
+ },
+ {
+  "start": 368.78,
+  "end": 369.2,
+  "word": "dollars"
+ },
+ {
+  "start": 369.2,
+  "end": 369.4,
+  "word": "for"
+ },
+ {
+  "start": 369.4,
+  "end": 369.7,
+  "word": "a"
+ },
+ {
+  "start": 369.7,
+  "end": 370.04,
+  "word": "permanent,"
+ },
+ {
+  "start": 370.08,
+  "end": 370.44,
+  "word": "non"
+ },
+ {
+  "start": 370.44,
+  "end": 370.94,
+  "word": "-exclusive"
+ },
+ {
+  "start": 370.94,
+  "end": 371.38,
+  "word": "license"
+ },
+ {
+  "start": 371.38,
+  "end": 371.7,
+  "word": "to"
+ },
+ {
+  "start": 371.7,
+  "end": 371.9,
+  "word": "some"
+ },
+ {
+  "start": 371.9,
+  "end": 372.18,
+  "word": "of"
+ },
+ {
+  "start": 372.18,
+  "end": 372.42,
+  "word": "Character"
+ },
+ {
+  "start": 372.42,
+  "end": 373.16,
+  "word": ".ai's"
+ },
+ {
+  "start": 373.16,
+  "end": 373.66,
+  "word": "technology"
+ },
+ {
+  "start": 373.66,
+  "end": 373.96,
+  "word": "and"
+ },
+ {
+  "start": 373.96,
+  "end": 374.3,
+  "word": "claims."
+ },
+ {
+  "start": 374.76,
+  "end": 374.92,
+  "word": "Not"
+ },
+ {
+  "start": 374.92,
+  "end": 375.06,
+  "word": "the"
+ },
+ {
+  "start": 375.06,
+  "end": 375.24,
+  "word": "whole"
+ },
+ {
+  "start": 375.24,
+  "end": 375.68,
+  "word": "company,"
+ },
+ {
+  "start": 375.96,
+  "end": 376.24,
+  "word": "not"
+ },
+ {
+  "start": 376.24,
+  "end": 376.46,
+  "word": "the"
+ },
+ {
+  "start": 376.46,
+  "end": 376.7,
+  "word": "app,"
+ },
+ {
+  "start": 376.86,
+  "end": 377.06,
+  "word": "not"
+ },
+ {
+  "start": 377.06,
+  "end": 377.3,
+  "word": "the"
+ },
+ {
+  "start": 377.3,
+  "end": 377.7,
+  "word": "brand,"
+ },
+ {
+  "start": 377.94,
+  "end": 378.18,
+  "word": "not"
+ },
+ {
+  "start": 378.18,
+  "end": 378.36,
+  "word": "the"
+ },
+ {
+  "start": 378.36,
+  "end": 378.64,
+  "word": "user"
+ },
+ {
+  "start": 378.64,
+  "end": 379.02,
+  "word": "data,"
+ },
+ {
+  "start": 379.3,
+  "end": 379.54,
+  "word": "not"
+ },
+ {
+  "start": 379.54,
+  "end": 379.8,
+  "word": "even"
+ },
+ {
+  "start": 379.8,
+  "end": 380.02,
+  "word": "the"
+ },
+ {
+  "start": 380.02,
+  "end": 380.36,
+  "word": "finished"
+ },
+ {
+  "start": 380.36,
+  "end": 380.72,
+  "word": "AI"
+ },
+ {
+  "start": 380.72,
+  "end": 381.14,
+  "word": "models,"
+ },
+ {
+  "start": 381.52,
+  "end": 381.86,
+  "word": "just"
+ },
+ {
+  "start": 381.86,
+  "end": 382.24,
+  "word": "code"
+ },
+ {
+  "start": 382.24,
+  "end": 382.58,
+  "word": "behind"
+ },
+ {
+  "start": 382.58,
+  "end": 382.9,
+  "word": "its"
+ },
+ {
+  "start": 382.9,
+  "end": 383.28,
+  "word": "training,"
+ },
+ {
+  "start": 383.52,
+  "end": 383.9,
+  "word": "safety,"
+ },
+ {
+  "start": 384.04,
+  "end": 384.28,
+  "word": "and"
+ },
+ {
+  "start": 384.28,
+  "end": 384.54,
+  "word": "serving"
+ },
+ {
+  "start": 384.54,
+  "end": 385.06,
+  "word": "systems,"
+ },
+ {
+  "start": 385.4,
+  "end": 385.62,
+  "word": "plus"
+ },
+ {
+  "start": 385.62,
+  "end": 386.14,
+  "word": "nine"
+ },
+ {
+  "start": 386.14,
+  "end": 386.64,
+  "word": "patents."
+ },
+ {
+  "start": 387.1,
+  "end": 387.48,
+  "word": "Then"
+ },
+ {
+  "start": 387.48,
+  "end": 387.84,
+  "word": "the"
+ },
+ {
+  "start": 387.84,
+  "end": 388.04,
+  "word": "state"
+ },
+ {
+  "start": 388.04,
+  "end": 388.38,
+  "word": "stepped"
+ },
+ {
+  "start": 388.38,
+  "end": 388.84,
+  "word": "in."
+ },
+ {
+  "start": 388.96,
+  "end": 389.2,
+  "word": "A"
+ },
+ {
+  "start": 389.2,
+  "end": 389.64,
+  "word": "coalition"
+ },
+ {
+  "start": 389.64,
+  "end": 389.96,
+  "word": "of"
+ },
+ {
+  "start": 389.96,
+  "end": 390.46,
+  "word": "39"
+ },
+ {
+  "start": 390.46,
+  "end": 390.86,
+  "word": "state"
+ },
+ {
+  "start": 390.86,
+  "end": 391.22,
+  "word": "attorneys"
+ },
+ {
+  "start": 391.22,
+  "end": 391.7,
+  "word": "general,"
+ },
+ {
+  "start": 391.7,
+  "end": 392.02,
+  "word": "plus"
+ },
+ {
+  "start": 392.02,
+  "end": 392.56,
+  "word": "DC"
+ },
+ {
+  "start": 392.56,
+  "end": 393.06,
+  "word": "filed"
+ },
+ {
+  "start": 393.06,
+  "end": 393.26,
+  "word": "in"
+ },
+ {
+  "start": 393.26,
+  "end": 393.42,
+  "word": "the"
+ },
+ {
+  "start": 393.42,
+  "end": 393.76,
+  "word": "case,"
+ },
+ {
+  "start": 394.3,
+  "end": 394.4,
+  "word": "asking"
+ },
+ {
+  "start": 394.4,
+  "end": 394.7,
+  "word": "for"
+ },
+ {
+  "start": 394.7,
+  "end": 395.08,
+  "word": "protections"
+ },
+ {
+  "start": 395.08,
+  "end": 395.36,
+  "word": "for"
+ },
+ {
+  "start": 395.36,
+  "end": 395.7,
+  "word": "kids"
+ },
+ {
+  "start": 395.7,
+  "end": 396.08,
+  "word": "and"
+ },
+ {
+  "start": 396.08,
+  "end": 396.32,
+  "word": "for"
+ },
+ {
+  "start": 396.32,
+  "end": 396.62,
+  "word": "users'"
+ },
+ {
+  "start": 397.0,
+  "end": 397.1,
+  "word": "private"
+ },
+ {
+  "start": 397.1,
+  "end": 397.46,
+  "word": "chats."
+ },
+ {
+  "start": 397.9,
+  "end": 398.06,
+  "word": "In"
+ },
+ {
+  "start": 398.06,
+  "end": 398.52,
+  "word": "November,"
+ },
+ {
+  "start": 398.74,
+  "end": 398.96,
+  "word": "they"
+ },
+ {
+  "start": 398.96,
+  "end": 399.18,
+  "word": "asked"
+ },
+ {
+  "start": 399.18,
+  "end": 399.4,
+  "word": "the"
+ },
+ {
+  "start": 399.4,
+  "end": 399.54,
+  "word": "court"
+ },
+ {
+  "start": 399.54,
+  "end": 399.84,
+  "word": "to"
+ },
+ {
+  "start": 399.84,
+  "end": 400.16,
+  "word": "reject"
+ },
+ {
+  "start": 400.16,
+  "end": 400.32,
+  "word": "the"
+ },
+ {
+  "start": 400.32,
+  "end": 400.64,
+  "word": "Disney"
+ },
+ {
+  "start": 400.64,
+  "end": 400.94,
+  "word": "deal,"
+ },
+ {
+  "start": 401.32,
+  "end": 401.64,
+  "word": "arguing"
+ },
+ {
+  "start": 401.64,
+  "end": 401.9,
+  "word": "the"
+ },
+ {
+  "start": 401.9,
+  "end": 402.1,
+  "word": "bidding"
+ },
+ {
+  "start": 402.1,
+  "end": 402.4,
+  "word": "rules"
+ },
+ {
+  "start": 402.4,
+  "end": 402.7,
+  "word": "were"
+ },
+ {
+  "start": 402.7,
+  "end": 403.08,
+  "word": "tilted"
+ },
+ {
+  "start": 403.08,
+  "end": 403.36,
+  "word": "toward"
+ },
+ {
+  "start": 403.36,
+  "end": 403.84,
+  "word": "Disney."
+ },
+ {
+  "start": 404.08,
+  "end": 404.44,
+  "word": "Because"
+ },
+ {
+  "start": 404.44,
+  "end": 404.94,
+  "word": "here's"
+ },
+ {
+  "start": 404.94,
+  "end": 405.1,
+  "word": "a"
+ },
+ {
+  "start": 405.1,
+  "end": 405.46,
+  "word": "question"
+ },
+ {
+  "start": 405.46,
+  "end": 405.86,
+  "word": "nobody"
+ },
+ {
+  "start": 405.86,
+  "end": 406.12,
+  "word": "likes"
+ },
+ {
+  "start": 406.12,
+  "end": 406.44,
+  "word": "to"
+ },
+ {
+  "start": 406.44,
+  "end": 406.78,
+  "word": "ask."
+ },
+ {
+  "start": 407.18,
+  "end": 407.28,
+  "word": "When"
+ },
+ {
+  "start": 407.28,
+  "end": 407.56,
+  "word": "a"
+ },
+ {
+  "start": 407.56,
+  "end": 407.76,
+  "word": "chat"
+ },
+ {
+  "start": 407.76,
+  "end": 407.9,
+  "word": "bot"
+ },
+ {
+  "start": 407.9,
+  "end": 408.28,
+  "word": "company"
+ },
+ {
+  "start": 408.28,
+  "end": 408.58,
+  "word": "goes"
+ },
+ {
+  "start": 408.58,
+  "end": 409.16,
+  "word": "bankrupt,"
+ },
+ {
+  "start": 409.54,
+  "end": 409.74,
+  "word": "what"
+ },
+ {
+  "start": 409.74,
+  "end": 410.06,
+  "word": "happens"
+ },
+ {
+  "start": 410.06,
+  "end": 410.46,
+  "word": "to"
+ },
+ {
+  "start": 410.46,
+  "end": 410.84,
+  "word": "millions"
+ },
+ {
+  "start": 410.84,
+  "end": 411.14,
+  "word": "of"
+ },
+ {
+  "start": 411.14,
+  "end": 411.44,
+  "word": "private"
+ },
+ {
+  "start": 411.44,
+  "end": 412.12,
+  "word": "conversations?"
+ },
+ {
+  "start": 412.62,
+  "end": 412.84,
+  "word": "As"
+ },
+ {
+  "start": 412.84,
+  "end": 413.04,
+  "word": "I'm"
+ },
+ {
+  "start": 413.04,
+  "end": 413.24,
+  "word": "making"
+ },
+ {
+  "start": 413.24,
+  "end": 413.48,
+  "word": "this"
+ },
+ {
+  "start": 413.48,
+  "end": 413.86,
+  "word": "video,"
+ },
+ {
+  "start": 414.12,
+  "end": 414.34,
+  "word": "the"
+ },
+ {
+  "start": 414.34,
+  "end": 414.54,
+  "word": "sale"
+ },
+ {
+  "start": 414.54,
+  "end": 414.88,
+  "word": "is"
+ },
+ {
+  "start": 414.88,
+  "end": 415.08,
+  "word": "still"
+ },
+ {
+  "start": 415.08,
+  "end": 415.44,
+  "word": "open."
+ },
+ {
+  "start": 415.7,
+  "end": 416.1,
+  "word": "So"
+ },
+ {
+  "start": 416.1,
+  "end": 416.44,
+  "word": "let's"
+ },
+ {
+  "start": 416.44,
+  "end": 416.72,
+  "word": "count."
+ },
+ {
+  "start": 417.1,
+  "end": 417.32,
+  "word": "The"
+ },
+ {
+  "start": 417.32,
+  "end": 417.72,
+  "word": "investors"
+ },
+ {
+  "start": 417.72,
+  "end": 417.94,
+  "word": "got"
+ },
+ {
+  "start": 417.94,
+  "end": 418.22,
+  "word": "paid"
+ },
+ {
+  "start": 418.22,
+  "end": 418.5,
+  "word": "in"
+ },
+ {
+  "start": 418.5,
+  "end": 419.16,
+  "word": "2024."
+ },
+ {
+  "start": 419.16,
+  "end": 419.78,
+  "word": "The"
+ },
+ {
+  "start": 419.78,
+  "end": 420.24,
+  "word": "founders"
+ },
+ {
+  "start": 420.24,
+  "end": 420.5,
+  "word": "got"
+ },
+ {
+  "start": 420.5,
+  "end": 420.74,
+  "word": "a"
+ },
+ {
+  "start": 420.74,
+  "end": 421.04,
+  "word": "huge"
+ },
+ {
+  "start": 421.04,
+  "end": 421.36,
+  "word": "deal"
+ },
+ {
+  "start": 421.36,
+  "end": 421.52,
+  "word": "and"
+ },
+ {
+  "start": 421.52,
+  "end": 421.68,
+  "word": "went"
+ },
+ {
+  "start": 421.68,
+  "end": 421.92,
+  "word": "back"
+ },
+ {
+  "start": 421.92,
+  "end": 422.04,
+  "word": "to"
+ },
+ {
+  "start": 422.04,
+  "end": 422.4,
+  "word": "Google."
+ },
+ {
+  "start": 422.78,
+  "end": 422.92,
+  "word": "And"
+ },
+ {
+  "start": 422.92,
+  "end": 423.08,
+  "word": "in"
+ },
+ {
+  "start": 423.08,
+  "end": 423.38,
+  "word": "June,"
+ },
+ {
+  "start": 423.38,
+  "end": 424.48,
+  "word": "2026,"
+ },
+ {
+  "start": 424.88,
+  "end": 424.98,
+  "word": "Gnome"
+ },
+ {
+  "start": 424.98,
+  "end": 425.28,
+  "word": "left"
+ },
+ {
+  "start": 425.28,
+  "end": 425.64,
+  "word": "Google"
+ },
+ {
+  "start": 425.64,
+  "end": 426.08,
+  "word": "again,"
+ },
+ {
+  "start": 426.38,
+  "end": 426.66,
+  "word": "this"
+ },
+ {
+  "start": 426.66,
+  "end": 426.94,
+  "word": "time"
+ },
+ {
+  "start": 426.94,
+  "end": 427.22,
+  "word": "for"
+ },
+ {
+  "start": 427.22,
+  "end": 427.86,
+  "word": "OpenAI."
+ },
+ {
+  "start": 428.28,
+  "end": 428.58,
+  "word": "Google"
+ },
+ {
+  "start": 428.58,
+  "end": 428.82,
+  "word": "got"
+ },
+ {
+  "start": 428.82,
+  "end": 429.06,
+  "word": "the"
+ },
+ {
+  "start": 429.06,
+  "end": 429.58,
+  "word": "technology"
+ },
+ {
+  "start": 429.58,
+  "end": 429.98,
+  "word": "and"
+ },
+ {
+  "start": 429.98,
+  "end": 430.18,
+  "word": "the"
+ },
+ {
+  "start": 430.18,
+  "end": 430.56,
+  "word": "people"
+ },
+ {
+  "start": 430.56,
+  "end": 431.1,
+  "word": "without"
+ },
+ {
+  "start": 431.1,
+  "end": 431.38,
+  "word": "buying"
+ },
+ {
+  "start": 431.38,
+  "end": 431.62,
+  "word": "the"
+ },
+ {
+  "start": 431.62,
+  "end": 431.92,
+  "word": "company."
+ },
+ {
+  "start": 432.32,
+  "end": 432.62,
+  "word": "Disney"
+ },
+ {
+  "start": 432.62,
+  "end": 432.86,
+  "word": "may"
+ },
+ {
+  "start": 432.86,
+  "end": 433.02,
+  "word": "get"
+ },
+ {
+  "start": 433.02,
+  "end": 433.16,
+  "word": "a"
+ },
+ {
+  "start": 433.16,
+  "end": 433.54,
+  "word": "license"
+ },
+ {
+  "start": 433.54,
+  "end": 433.76,
+  "word": "and"
+ },
+ {
+  "start": 433.76,
+  "end": 433.98,
+  "word": "a"
+ },
+ {
+  "start": 433.98,
+  "end": 434.2,
+  "word": "team"
+ },
+ {
+  "start": 434.2,
+  "end": 434.58,
+  "word": "for"
+ },
+ {
+  "start": 434.58,
+  "end": 434.74,
+  "word": "a"
+ },
+ {
+  "start": 434.74,
+  "end": 435.0,
+  "word": "fraction"
+ },
+ {
+  "start": 435.0,
+  "end": 435.2,
+  "word": "of"
+ },
+ {
+  "start": 435.2,
+  "end": 435.32,
+  "word": "the"
+ },
+ {
+  "start": 435.32,
+  "end": 435.5,
+  "word": "old"
+ },
+ {
+  "start": 435.5,
+  "end": 435.94,
+  "word": "price."
+ },
+ {
+  "start": 436.4,
+  "end": 436.68,
+  "word": "And"
+ },
+ {
+  "start": 436.68,
+  "end": 436.98,
+  "word": "Character"
+ },
+ {
+  "start": 436.98,
+  "end": 437.5,
+  "word": ".ai,"
+ },
+ {
+  "start": 437.9,
+  "end": 438.1,
+  "word": "the"
+ },
+ {
+  "start": 438.1,
+  "end": 438.52,
+  "word": "company,"
+ },
+ {
+  "start": 438.8,
+  "end": 438.92,
+  "word": "the"
+ },
+ {
+  "start": 438.92,
+  "end": 439.22,
+  "word": "app"
+ },
+ {
+  "start": 439.22,
+  "end": 439.68,
+  "word": "millions"
+ },
+ {
+  "start": 439.68,
+  "end": 439.92,
+  "word": "of"
+ },
+ {
+  "start": 439.92,
+  "end": 440.22,
+  "word": "people"
+ },
+ {
+  "start": 440.22,
+  "end": 440.46,
+  "word": "talk"
+ },
+ {
+  "start": 440.46,
+  "end": 440.82,
+  "word": "to"
+ },
+ {
+  "start": 440.82,
+  "end": 441.22,
+  "word": "every"
+ },
+ {
+  "start": 441.22,
+  "end": 441.6,
+  "word": "day"
+ },
+ {
+  "start": 441.6,
+  "end": 441.96,
+  "word": "is"
+ },
+ {
+  "start": 441.96,
+  "end": 442.16,
+  "word": "the"
+ },
+ {
+  "start": 442.16,
+  "end": 442.36,
+  "word": "one"
+ },
+ {
+  "start": 442.36,
+  "end": 442.66,
+  "word": "left"
+ },
+ {
+  "start": 442.66,
+  "end": 442.96,
+  "word": "holding"
+ },
+ {
+  "start": 442.96,
+  "end": 443.2,
+  "word": "the"
+ },
+ {
+  "start": 443.2,
+  "end": 443.48,
+  "word": "bill."
+ },
+ {
+  "start": 443.98,
+  "end": 444.3,
+  "word": "Character"
+ },
+ {
+  "start": 444.3,
+  "end": 444.86,
+  "word": ".ai"
+ },
+ {
+  "start": 444.86,
+  "end": 445.14,
+  "word": "isn't"
+ },
+ {
+  "start": 445.14,
+  "end": 445.38,
+  "word": "the"
+ },
+ {
+  "start": 445.38,
+  "end": 445.58,
+  "word": "only"
+ },
+ {
+  "start": 445.58,
+  "end": 445.76,
+  "word": "one"
+ },
+ {
+  "start": 445.76,
+  "end": 446.16,
+  "word": "either."
+ },
+ {
+  "start": 446.52,
+  "end": 446.88,
+  "word": "Bloomberg"
+ },
+ {
+  "start": 446.88,
+  "end": 447.36,
+  "word": "reported"
+ },
+ {
+  "start": 447.36,
+  "end": 447.7,
+  "word": "on"
+ },
+ {
+  "start": 447.7,
+  "end": 448.0,
+  "word": "startups"
+ },
+ {
+  "start": 448.0,
+  "end": 448.28,
+  "word": "left"
+ },
+ {
+  "start": 448.28,
+  "end": 448.84,
+  "word": "struggling"
+ },
+ {
+  "start": 448.84,
+  "end": 449.22,
+  "word": "after"
+ },
+ {
+  "start": 449.22,
+  "end": 449.48,
+  "word": "these"
+ },
+ {
+  "start": 449.48,
+  "end": 449.84,
+  "word": "deals."
+ },
+ {
+  "start": 450.28,
+  "end": 450.5,
+  "word": "The"
+ },
+ {
+  "start": 450.5,
+  "end": 450.86,
+  "word": "founders"
+ },
+ {
+  "start": 450.86,
+  "end": 451.2,
+  "word": "jumped"
+ },
+ {
+  "start": 451.2,
+  "end": 451.44,
+  "word": "to"
+ },
+ {
+  "start": 451.44,
+  "end": 451.68,
+  "word": "Big"
+ },
+ {
+  "start": 451.68,
+  "end": 451.92,
+  "word": "Tech"
+ },
+ {
+  "start": 451.92,
+  "end": 452.3,
+  "word": "and"
+ },
+ {
+  "start": 452.3,
+  "end": 452.58,
+  "word": "the"
+ },
+ {
+  "start": 452.58,
+  "end": 452.82,
+  "word": "colleagues"
+ },
+ {
+  "start": 452.82,
+  "end": 453.08,
+  "word": "they"
+ },
+ {
+  "start": 453.08,
+  "end": 453.22,
+  "word": "leave"
+ },
+ {
+  "start": 453.22,
+  "end": 453.74,
+  "word": "behind"
+ },
+ {
+  "start": 453.74,
+  "end": 454.18,
+  "word": "are"
+ },
+ {
+  "start": 454.18,
+  "end": 454.52,
+  "word": "stranded."
+ },
+ {
+  "start": 455.02,
+  "end": 455.4,
+  "word": "That's"
+ },
+ {
+  "start": 455.4,
+  "end": 455.62,
+  "word": "the"
+ },
+ {
+  "start": 455.62,
+  "end": 455.82,
+  "word": "real"
+ },
+ {
+  "start": 455.82,
+  "end": 456.14,
+  "word": "lesson"
+ },
+ {
+  "start": 456.14,
+  "end": 456.3,
+  "word": "of"
+ },
+ {
+  "start": 456.3,
+  "end": 456.54,
+  "word": "this"
+ },
+ {
+  "start": 456.54,
+  "end": 456.84,
+  "word": "story."
+ },
+ {
+  "start": 457.22,
+  "end": 457.44,
+  "word": "In"
+ },
+ {
+  "start": 457.44,
+  "end": 457.8,
+  "word": "AI"
+ },
+ {
+  "start": 457.8,
+  "end": 458.08,
+  "word": "right"
+ },
+ {
+  "start": 458.08,
+  "end": 458.4,
+  "word": "now,"
+ },
+ {
+  "start": 458.58,
+  "end": 458.78,
+  "word": "the"
+ },
+ {
+  "start": 458.78,
+  "end": 459.12,
+  "word": "value"
+ },
+ {
+  "start": 459.12,
+  "end": 459.48,
+  "word": "isn't"
+ },
+ {
+  "start": 459.48,
+  "end": 459.68,
+  "word": "in"
+ },
+ {
+  "start": 459.68,
+  "end": 459.84,
+  "word": "the"
+ },
+ {
+  "start": 459.84,
+  "end": 460.08,
+  "word": "app."
+ },
+ {
+  "start": 460.32,
+  "end": 460.54,
+  "word": "It's"
+ },
+ {
+  "start": 460.54,
+  "end": 460.7,
+  "word": "in"
+ },
+ {
+  "start": 460.7,
+  "end": 460.9,
+  "word": "the"
+ },
+ {
+  "start": 460.9,
+  "end": 461.24,
+  "word": "people"
+ },
+ {
+  "start": 461.24,
+  "end": 461.48,
+  "word": "and"
+ },
+ {
+  "start": 461.48,
+  "end": 461.74,
+  "word": "the"
+ },
+ {
+  "start": 461.74,
+  "end": 462.04,
+  "word": "models."
+ },
+ {
+  "start": 462.44,
+  "end": 462.64,
+  "word": "And"
+ },
+ {
+  "start": 462.64,
+  "end": 462.88,
+  "word": "the"
+ },
+ {
+  "start": 462.88,
+  "end": 463.12,
+  "word": "biggest"
+ },
+ {
+  "start": 463.12,
+  "end": 463.58,
+  "word": "companies"
+ },
+ {
+  "start": 463.58,
+  "end": 463.82,
+  "word": "have"
+ },
+ {
+  "start": 463.82,
+  "end": 464.04,
+  "word": "found"
+ },
+ {
+  "start": 464.04,
+  "end": 464.18,
+  "word": "a"
+ },
+ {
+  "start": 464.18,
+  "end": 464.26,
+  "word": "way"
+ },
+ {
+  "start": 464.26,
+  "end": 464.5,
+  "word": "to"
+ },
+ {
+  "start": 464.5,
+  "end": 464.72,
+  "word": "take"
+ },
+ {
+  "start": 464.72,
+  "end": 465.1,
+  "word": "both"
+ },
+ {
+  "start": 465.1,
+  "end": 465.58,
+  "word": "without"
+ },
+ {
+  "start": 465.58,
+  "end": 465.94,
+  "word": "buying"
+ },
+ {
+  "start": 465.94,
+  "end": 466.42,
+  "word": "anything"
+ },
+ {
+  "start": 466.42,
+  "end": 466.64,
+  "word": "at"
+ },
+ {
+  "start": 466.64,
+  "end": 466.98,
+  "word": "all."
+ },
+ {
+  "start": 467.3,
+  "end": 467.5,
+  "word": "$2"
+ },
+ {
+  "start": 467.5,
+  "end": 468.16,
+  "word": ".7"
+ },
+ {
+  "start": 468.16,
+  "end": 468.62,
+  "word": "billion"
+ },
+ {
+  "start": 468.62,
+  "end": 469.34,
+  "word": "didn't"
+ },
+ {
+  "start": 469.34,
+  "end": 469.94,
+  "word": "disappear."
+ },
+ {
+  "start": 470.26,
+  "end": 470.52,
+  "word": "It"
+ },
+ {
+  "start": 470.52,
+  "end": 470.84,
+  "word": "just"
+ },
+ {
+  "start": 470.84,
+  "end": 471.16,
+  "word": "never"
+ },
+ {
+  "start": 471.16,
+  "end": 471.4,
+  "word": "stayed"
+ },
+ {
+  "start": 471.4,
+  "end": 471.56,
+  "word": "in"
+ },
+ {
+  "start": 471.56,
+  "end": 471.76,
+  "word": "the"
+ },
+ {
+  "start": 471.76,
+  "end": 472.06,
+  "word": "company."
+ },
+ {
+  "start": 472.5,
+  "end": 472.8,
+  "word": "I'm"
+ },
+ {
+  "start": 472.8,
+  "end": 473.38,
+  "word": "Chavs."
+ },
+ {
+  "start": 473.48,
+  "end": 473.64,
+  "word": "If"
+ },
+ {
+  "start": 473.64,
+  "end": 473.8,
+  "word": "you"
+ },
+ {
+  "start": 473.8,
+  "end": 473.94,
+  "word": "want"
+ },
+ {
+  "start": 473.94,
+  "end": 474.24,
+  "word": "more"
+ },
+ {
+  "start": 474.24,
+  "end": 474.54,
+  "word": "stories"
+ },
+ {
+  "start": 474.54,
+  "end": 474.84,
+  "word": "like"
+ },
+ {
+  "start": 474.84,
+  "end": 475.18,
+  "word": "this,"
+ },
+ {
+  "start": 475.18,
+  "end": 475.52,
+  "word": "how"
+ },
+ {
+  "start": 475.52,
+  "end": 475.88,
+  "word": "tech"
+ },
+ {
+  "start": 475.88,
+  "end": 476.12,
+  "word": "money"
+ },
+ {
+  "start": 476.12,
+  "end": 476.54,
+  "word": "really"
+ },
+ {
+  "start": 476.54,
+  "end": 476.94,
+  "word": "moves,"
+ },
+ {
+  "start": 477.34,
+  "end": 477.74,
+  "word": "subscribe."
+ },
+ {
+  "start": 478.2,
+  "end": 478.46,
+  "word": "Next"
+ },
+ {
+  "start": 478.46,
+  "end": 478.74,
+  "word": "time,"
+ },
+ {
+  "start": 478.96,
+  "end": 479.16,
+  "word": "we'll"
+ },
+ {
+  "start": 479.16,
+  "end": 479.32,
+  "word": "open"
+ },
+ {
+  "start": 479.32,
+  "end": 479.64,
+  "word": "another"
+ },
+ {
+  "start": 479.64,
+  "end": 479.94,
+  "word": "file."
+ }
+]

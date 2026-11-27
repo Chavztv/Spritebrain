@@ -1,0 +1,16 @@
+{
+ "scale": 0.36906019007391766,
+ "offset": [
+  3.177402323125648,
+  12.095036958817317
+ ],
+ "frame": [
+  840,
+  1440
+ ],
+ "swap_y0": 130,
+ "master": "character/master-outfit.png",
+ "outfit_source": "F:/dante/CLAUDE/herk-edit-kit/Outfitchoices/NY Nicks.png",
+ "head_from": "F:/dante/CLAUDE/herk-edit-kit/video-projects/_chavz-kit/character/chavz-fullbody-master.png",
+ "built_by": "character/build_outfit_kit.py"
+}

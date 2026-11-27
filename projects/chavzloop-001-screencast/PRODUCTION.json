@@ -1,0 +1,44 @@
+{
+ "video": "chavzloop 001 - Lahat ng reel ko, gawa ni Claude",
+ "source": "https://www.facebook.com/share/r/19rcBAjyu4/ (Marktalksai, 59 s)",
+ "platform": "Facebook Reel 9:16",
+ "style": "Living Screencast (Lemo-Opuscar)",
+ "mascot": "Teng real sprite Chavz replacing the v1 mascot one-to-one at the mascot size (pose kits point/cheer/shh); v2 presenter layout and grade rejected",
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "xQBcWvYBG6iJ8RZdy3Jj",
+  "model": "eleven_v4",
+  "flow_id": "AQxFlCBtvAg81aX07auA",
+  "generation_id": "WnJr4KLplVGcpkEZSuY1"
+ },
+ "elevenlabs_credits": {
+  "before": 80644,
+  "source": "tracked",
+  "after": 79814
+ },
+ "paid": [
+  {
+   "step": "voice take 1",
+   "amount": "830 credits",
+   "usd": 0.14
+  },
+  {
+   "step": "4 sprite poses (Magnific Nano Banana 2.1)",
+   "amount": "260 Magnific credits",
+   "usd": null
+  }
+ ],
+ "output": {
+  "file": "chavzloop-001.mp4",
+  "duration_s": 57.05,
+  "size": "1080x1920",
+  "fps": 30,
+  "loudness_lufs": -14,
+  "true_peak_db": -1.5,
+  "loop_check_mean_diff": 0.52,
+  "black_frames": 0,
+  "version": 5,
+  "graded": false
+ },
+ "status": "APPROVED by Teng 2026-11-11 (v5)"
+}

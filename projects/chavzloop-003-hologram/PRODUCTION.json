@@ -1,0 +1,11 @@
+{
+ "video": "chavzloop-003-hologram",
+ "script": "I:/SPRITEBRAIN/next-videos/003-hologram-skill-scan/SCRIPT.md (APPROVED by Teng 2026-11-11)",
+ "style": "Sci-fi Hologram HUD (Lemo-Opuscar hologram-hud), Chavz brand colours: violet hue, gold = locked values / hero borders",
+ "tests": "3/3 passed 2026-11-23, proof/ (skill name+description, references+scripts folders, fresh agent picked chavzscript on 'gawa ka ng script')",
+ "voice": {"provider": "ElevenLabs", "voice_id": "xQBcWvYBG6iJ8RZdy3Jj", "model": "eleven_v4", "flow_id": "STfrcCckNoj0r0bW1a10", "generation_id": "HAraWXT9DcBHAMHQuDj7", "length_s": 50.88, "padded_start_s": 0.3},
+ "elevenlabs_credits": {"before": 75073, "after": 74352, "note": "running file balance; the YT-001 voice (~7,340) may not be subtracted there yet"},
+ "paid": [{"what": "Chavz voice, one take", "credits": 721, "usd": 0.12, "date": "2026-11-23"}],
+ "film": {"dur_s": 51.6, "bars": 26, "size": "1080x1920", "fps": 30},
+ "status": "HQ made 2026-11-23 (chavzloop-003-HQ.mp4, loopcheck PASS 0.46, -14.0 LUFS); cover-F.png, upload-pack.md, CREDITS, .srt done; in the phone gallery Inbox; waits for Teng approval. NOT posted, not in upload queue yet."
+}

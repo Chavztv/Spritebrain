@@ -1,0 +1,17 @@
+# language: tl (0.99)  model: medium
+[  0.00 -   3.34] Bawat reel ko, galing sa iisang utak.
+[  3.52 -   4.34] Part dalawa to.
+[  4.86 -   7.52] Sa part isa, si Claude ang gumawa ng video.
+[  8.02 -  11.02] Ngayon, kung paano niya na aalala lahat.
+[ 11.28 -  12.80] Gumawa ako ng isang folder.
+[ 13.22 -  14.96] Tinawag ko siyang sprite brain.
+[ 15.56 -  21.86] Nandito ang character ko, ang bosses ko, ang brand ko, at bawat video na natapos namin.
+[ 22.02 -  26.14] Tapos may isang file sa loob, Claude.md.
+[ 26.38 -  28.02] Dito nakasulat ang rules ko.
+[ 28.02 -  32.18] Walang pixelated na character, laging HD ang upload.
+[ 32.64 -  36.08] Pag binuksan ko si Claude sa folder na yan, binabasa niya agad yan.
+[ 36.54 -  38.74] Kaya hindi ko na inuulit ang instructions ko.
+[ 39.16 -  43.28] Pag may binago kami, isang double click lang, naka-save na ulit lahat.
+[ 43.64 -  46.98] Bawat bagong video, may bagong lesson na nasa-save dito.
+[ 47.42 -  50.98] Kaya kahit ilang reels pa ang gawin namin, pareho pa rin ang quality.
+[ 51.32 -  51.82] Kasi...

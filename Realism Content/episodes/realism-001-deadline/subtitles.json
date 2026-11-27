@@ -1,0 +1,15 @@
+{"run": "edit", "events": [
+ {"start": 7.567, "end": 8.604, "text": "Dante!", "who": "heidi"},
+ {"start": 8.687, "end": 9.344, "text": "Tulungan mo ako...", "who": "heidi"},
+ {"start": 9.427, "end": 11.634, "text": "Nawala 'yung buong video ko!", "who": "heidi"},
+ {"start": 11.717, "end": 12.704, "text": "Kailan deadline?", "who": "dante"},
+ {"start": 12.787, "end": 14.087, "text": "...Bukas ng umaga.", "who": "heidi"},
+ {"start": 15.648, "end": 16.485, "text": "Upo ka.", "who": "dante"},
+ {"start": 16.568, "end": 17.698, "text": "Gagawa tayo ng bago.", "who": "dante"},
+ {"start": 24.228, "end": 25.725, "text": "Ano 'yan...?", "who": "heidi"},
+ {"start": 25.808, "end": 27.188, "text": "Ang secret weapon ko.", "who": "dante"},
+ {"start": 32.178, "end": 33.165, "text": "Paano mo...", "who": "heidi"},
+ {"start": 33.248, "end": 34.248, "text": "nagawa 'to?", "who": "heidi"},
+ {"start": 37.013, "end": 38.43, "text": "Walang imposible...", "who": "dante"},
+ {"start": 38.513, "end": 39.583, "text": "Basta may AI.", "who": "dante"}
+]}

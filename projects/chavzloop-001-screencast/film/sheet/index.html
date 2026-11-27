@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1600px;height:520px;background:#F0EEE6;font:600 18px sans-serif;color:#555}
+.px{position:absolute;image-rendering:pixelated}.lb{position:absolute;top:470px;width:200px;text-align:center}
+</style></head><body><div id="s"></div><script type="module">
+import * as C from './chavz.js';
+const poses=[['neutral',{}],['happy talk',{eyes:'happy',mouth:'open'}],['wide',{eyes:'wide',brows:'up',mouth:'round'}],['thinking',{eyes:'u',brows:'think',mouth:'small'}],['shh',{eyes:'n',brows:'sly',mouth:'shh',finger:true}],['wink + wave',{eyes:'wink',mouth:'smile',arms:'wave'}],['cheer',{eyes:'happy',mouth:'wide',arms:'up'}],['point / walk',{eyes:'r',mouth:'smile',arms:'point',legs:'walkA'}]];
+let h='';poses.forEach(([n,p],i)=>{h+=C.sprite({x:100+i*200,y:440,px:12,...p});h+=`<div class="lb" style="left:${i*200}px">${n}</div>`});
+document.getElementById('s').innerHTML=h;window.DUR=1;window.render=()=>{};window.READY=true;
+</script></body></html>

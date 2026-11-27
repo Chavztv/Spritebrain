@@ -1,0 +1,71 @@
+1
+00:00:00,180 --> 00:00:02,220
+SKILL.md.
+
+2
+00:00:02,339 --> 00:00:04,500
+'Yan ang puso ng bawat Claude skill.
+
+3
+00:00:05,019 --> 00:00:06,139
+I-scan natin.
+
+4
+00:00:06,320 --> 00:00:08,560
+Sa labas, isang folder lang siya.
+
+5
+00:00:08,779 --> 00:00:10,980
+Sa taas ng file, dalawang bagay.
+
+6
+00:00:11,140 --> 00:00:13,980
+Ang pangalan at kung kailan siya gagamitin.
+
+7
+00:00:14,220 --> 00:00:17,960
+'Yan ang binabasa ni Claude para malaman kung kailan niya bubuksan ang skill.
+
+8
+00:00:18,600 --> 00:00:20,339
+Sa ilalim, ang steps.
+
+9
+00:00:20,839 --> 00:00:23,679
+Parang recipe na sinusunod niya bawat beses.
+
+10
+00:00:23,839 --> 00:00:26,679
+May references folder para sa mahahabang notes.
+
+11
+00:00:27,100 --> 00:00:28,519
+Binubuksan lang pag kailangan.
+
+12
+00:00:28,519 --> 00:00:30,359
+May scripts folder din.
+
+13
+00:00:30,579 --> 00:00:32,500
+Mga tool na pwede niyang i-run.
+
+14
+00:00:32,899 --> 00:00:34,359
+Ako, may tatlong skills.
+
+15
+00:00:34,859 --> 00:00:38,039
+Isa sa script, isa sa video, isa sa pag-post.
+
+16
+00:00:38,520 --> 00:00:41,719
+Isang salita ko lang, alam na niya ang buong proseso.
+
+17
+00:00:41,939 --> 00:00:46,600
+Pag may bago akong gawain, gagawa lang ako ng bagong folder at susulat ng steps.
+
+18
+00:00:47,060 --> 00:00:51,159
+Kaya pag tinawag ko siya, ang una niyang binabasa… ang—

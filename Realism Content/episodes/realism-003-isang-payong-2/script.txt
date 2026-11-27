@@ -1,0 +1,26 @@
+ISANG PAYONG 2 — "Ibabalik Ko Lang" (Realism Content, K-drama Taglish, 9:16, ~40 s)
+Status: script + voice test only (2026-11-27). Not filmed yet.
+
+SCENE 1 — Same convenience store, next morning. Sunny, wet ground drying.
+Heidi waits by the door holding his black umbrella (folded) and two bottles of banana milk. Dante walks up.
+
+HEIDI   (shy, a little unsure)        Uy... ikaw 'yung kagabi, 'di ba?
+DANTE   (surprised, warm smile)       Ako nga. Ang aga mo ah.
+HEIDI   (bit nervous, sweet)          Ibabalik ko lang 'yung payong mo. Tsaka... thank you.
+        (hands him a banana milk)     Para sa'yo.
+DANTE   (amused, touched)             Banana milk? Ang sweet mo naman.
+        (pushes the umbrella back to her)
+DANTE   (easy, a little flirty)       Sa'yo na 'yang payong. Para may dahilan ka bumalik.
+HEIDI   (laughing softly)             Ang korni mo talaga.
+
+-- thunder. Sudden heavy rain. Dante has no umbrella. --
+
+HEIDI   (teasing, opening the umbrella over both of them)
+                                      O, ikaw naman ngayon ang walang payong.
+DANTE   (hopeful, soft)               ...Sabay na tayo?
+HEIDI   (small smile)                 Tara.
+
+Freeze frame — "Itutuloy…"
+
+ElevenLabs test (eleven_v4, 1 take each, flow ecfKyEk06fR1SuN8Uq67): Heidi = Starla (349 credits), Dante = Chavz (220 credits).
+Spelling used: "moh", "ahng" (Heidi lines).

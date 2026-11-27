@@ -1,0 +1,24 @@
+Test 1 — a brand-new Claude Code session opened by Teng in I:\SPRITEBRAIN, asked "what are our video rules?"
+Date: 2026-11-11. Result: ✅ PASS — it answered with the rules from SPRITEBRAIN.md without being told, and the
+session-start upload report appeared first (that also passes 004's test 1).
+
+Answer as pasted by Teng:
+
+Upload report (2026-11-11)
+🟠 chavzloop-001-screencast, "Lahat ng reel ko, gawa ni Claude" (chavzloop-001-HQ.mp4, account CHAVZ)
+* ✅ FACEBOOK PAGE (2026-11-11): https://www.facebook.com/reel/3007737222925336/
+* ❌ INSTAGRAM
+* ❌ TIKTOK
+* ❌ YOUTUBE
+This one needs your OK before it goes up on Instagram, TikTok and YouTube, either today or on a schedule. Nothing gets posted until you say so.
+
+Our video rules (from SPRITEBRAIN.md):
+1. Save everything in SPRITEBRAIN and keep it current. After every video, approval or change, run sync.cmd (or copy the files by hand), update the notes and commit. SPRITEBRAIN is the source of truth.
+2. The character is your real sprite (character/). Never pixelate it and never redraw it as a different mascot.
+3. In every Lemo-Opuscar style, our sprite replaces the style's character. It makes the same moves, in the same spots, at the same size, with real lip-sync and blinking. The recipe is in lemo/LEMO-CHARACTER-RULE.md.
+4. The approved 001 v5 look is the default for loop reels. It lives in projects/chavzloop-001-screencast/ and in the chavzvideo skill's loop mode.
+5. The lineup is next-videos/LINEUP.md. You pick the next video. Nothing gets made or paid for until you do.
+6. Video names follow <skill>-<NNN>-<style>, for example chavzloop-002-pixel.
+7. We have 3 skills: /chavzscript (ideas and scripts), then /chavzvideo (loop, reel or showcase), then /chavzmanager (lineup, uploads, posting, numbers).
+8. Plain words only. I give you exact paths, ask before spending more than about $1, and never post without your go-ahead.
+There's also an output quality rule: every video gets an HQ master (NNN-HQ.mp4, about 12 Mbps), and that's the file we post.

@@ -1,0 +1,29 @@
+{
+  "video": "yt-002-ai-graveyard",
+  "title": "Who Killed the AI Apps of 2026?",
+  "account": "CHAVZ",
+  "file": "yt002-ai-graveyard-HQ.mp4",
+  "review": "approved",
+  "post_plan": "today",
+  "added": "2026-11-24",
+  "platforms": {
+    "FBPAGE": {
+      "status": "skipped",
+      "date": "2026-11-25"
+    },
+    "INSTAGRAM": {
+      "status": "skipped",
+      "date": "2026-11-25"
+    },
+    "TIKTOK": {
+      "status": "skipped",
+      "date": "2026-11-25"
+    },
+    "YOUTUBE": {
+      "status": "uploaded",
+      "date": "2026-11-25",
+      "link": "https://youtu.be/T3TvZ8dXbCo"
+    }
+  },
+  "approved_on": "2026-11-25"
+}

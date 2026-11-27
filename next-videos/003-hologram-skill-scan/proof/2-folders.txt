@@ -1,0 +1,25 @@
+references:
+total 40
+drwxr-xr-x 1 owner 197121    0 Nov 13 00:21 .
+drwxr-xr-x 1 owner 197121    0 Nov 19 13:50 ..
+-rw-r--r-- 1 owner 197121 3434 Nov 13 00:57 gallery.md
+drwxr-xr-x 1 owner 197121    0 Nov 11 12:15 loop
+-rw-r--r-- 1 owner 197121 6248 Nov 12 09:54 loop.md
+drwxr-xr-x 1 owner 197121    0 Nov 11 21:46 reel
+-rw-r--r-- 1 owner 197121 4496 Nov 11 21:46 reel.md
+drwxr-xr-x 1 owner 197121    0 Nov 11 21:46 showcase
+-rw-r--r-- 1 owner 197121 3481 Nov 11 21:46 showcase.md
+
+scripts:
+total 60
+drwxr-xr-x 1 owner 197121    0 Nov 11 12:15 .
+drwxr-xr-x 1 owner 197121    0 Nov 19 13:50 ..
+-rw-r--r-- 1 owner 197121 5926 Nov 11 12:15 build_pose_kit.py
+-rw-r--r-- 1 owner 197121 1794 Nov 11 12:15 build_swaps.py
+-rw-r--r-- 1 owner 197121 6992 Nov 11 12:15 check_lipsync.py
+-rw-r--r-- 1 owner 197121 1054 Nov 11 12:15 loopcheck.py
+-rw-r--r-- 1 owner 197121 4740 Nov 11 12:15 make_talk.py
+-rw-r--r-- 1 owner 197121 1639 Nov 11 12:15 tighten_voice.py
+-rw-r--r-- 1 owner 197121 1789 Nov 11 12:15 transcribe.py
+-rw-r--r-- 1 owner 197121 2876 Nov 11 12:15 video_summary.py
+-rw-r--r-- 1 owner 197121 5673 Nov 11 12:15 word_visemes.py

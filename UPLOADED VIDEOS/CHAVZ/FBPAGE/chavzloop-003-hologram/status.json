@@ -1,0 +1,31 @@
+{
+  "video": "chavzloop-003-hologram",
+  "title": "Ano ba talaga ang laman ng isang Claude skill?",
+  "account": "CHAVZ",
+  "file": "chavzloop-003-HQ.mp4",
+  "review": "approved",
+  "post_plan": "today",
+  "added": "2026-11-23",
+  "platforms": {
+    "FBPAGE": {
+      "status": "uploaded",
+      "date": "2026-11-23",
+      "link": "https://www.facebook.com/reel/1296549022645574/"
+    },
+    "INSTAGRAM": {
+      "status": "uploaded",
+      "date": "2026-11-23",
+      "link": "https://www.instagram.com/reel/DgGB8ebyXTg/"
+    },
+    "TIKTOK": {
+      "status": "uploaded",
+      "date": "2026-11-23",
+      "link": "https://www.tiktok.com/@chavz.ai/video/7711438623731928328"
+    },
+    "YOUTUBE": {
+      "status": "skipped",
+      "date": "2026-11-23"
+    }
+  },
+  "approved_on": "2026-11-23"
+}

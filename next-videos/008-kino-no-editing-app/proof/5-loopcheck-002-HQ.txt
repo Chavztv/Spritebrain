@@ -1,0 +1,1 @@
+LOOP PASS: first vs last frame mean difference 0.51 / 255 (limit 1.0)

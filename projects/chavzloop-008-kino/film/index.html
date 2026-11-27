@@ -1,0 +1,531 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>chavzloop 008 · kino-montage · Wala akong editing app</title>
+<style>
+@font-face{font-family:Osw;src:url('fonts/Oswald[wght].ttf') format('truetype');font-weight:200 700}
+@font-face{font-family:Mono;src:url(fonts/SpaceMono-Bold.ttf) format('truetype');font-weight:700}
+@font-face{font-family:Pop;src:url(fonts/Poppins-ExtraBold.ttf) format('truetype');font-weight:800}
+html,body{margin:0;background:#111;overflow:hidden}
+canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { clamp, lerp, seg, eo, eio, ss, hash, mulberry } from '/core/lib.js';
+
+// ============================================================ grid, palette, timeline
+// Voice is padded 0.3 s (voice/words.json is already shifted), so "Pero ang totoo—" breathes into "Wala akong Premiere".
+const DUR = 52.4, BARS = 26, BEAT = DUR / (BARS * 4);           // 119.1 BPM; the film is 26 whole bars
+const snap = t => Math.round(t / BEAT) * BEAT;
+// Chavz brand (brand/BRAND-STYLE.md): light violet replaces the style's red; black / white; gold hero borders
+const ACC = '#9A8BF2', INK = '#111111', PAPER = '#FFFFFF', GOLD = '#FFD23F';
+const W = 1080, H = 1920, TH = -18 * Math.PI / 180;
+const T = { s2: 6.0, s3: 9.1, s4: 14.2, s5: 21.2, s6: 26.3, s7: 32.3, s7b: 37.2, s8: 38.8, acc: 40.6, kw: 45.4, s9: 46.5, back: 51.1 };
+const SQ0 = snap(14.3), SQ1 = snap(24.2);                       // square head on / off, both on a beat
+const cv = document.getElementById('c'), cx = cv.getContext('2d', { willReadFrequently: true });
+
+// ============================================================ assets
+const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { console.warn('missing ' + src); r(null); }; i.src = src; });
+const WORDS = await (await fetch('voice/words.json')).json();
+const CUES = (await (await fetch('voice/mouth.json')).json()).mouthCues;   // tools/taglish_lipsync.py (v8)
+const A = { raw: {}, talk: {}, pose: {} };
+const jobs = [];
+for (const k of ['r001', 'r002', 'm_pink', 'm_violet', 'm_kino', 's_green', 's_sat', 'before', 'after']) jobs.push(img(`assets/${k}.jpg`).then(x => A.raw[k] = x));
+jobs.push(img('frame0.jpg').then(x => A.raw.frame0 = x));
+const LIBF = await (await fetch('chavz2/frames.json')).json();
+const RMOUTH = ['rest', 'mbp', 'small', 'ee', 'ah', 'oh', 'oo', 'fv', 'l', 'mid'];
+for (const m of RMOUTH) for (const e of ['open', 'blink']) jobs.push(img(`chavz2/talk/${m}_${e}.png`).then(x => A.talk[m + e] = x));
+for (const n of Object.keys(LIBF.poses)) jobs.push(img(`chavz2/poses/${n}.png`).then(x => A.pose[n] = x));
+await Promise.all(jobs);
+for (const w of ['700', '600', '500']) await document.fonts.load(`${w} 100px Osw`);
+await document.fonts.load('700 20px Mono'); await document.fonts.load('800 58px Pop');
+
+// the print grade: luminance → percentile stretch → S-curve → ink…paper (neutral black → white, brand rule)
+function grade(im, s = .32) {
+  if (!im) return null;
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height), p = d.data, n = p.length / 4, L = new Float32Array(n), hist = new Uint32Array(256);
+  for (let i = 0; i < n; i++) { const l = (.2126 * p[i * 4] + .7152 * p[i * 4 + 1] + .0722 * p[i * 4 + 2]) / 255; L[i] = l; hist[Math.min(255, l * 255 | 0)]++; }
+  const pct = q => { let acc = 0; for (let k = 0; k < 256; k++) { acc += hist[k]; if (acc >= q * n) return k / 255; } return 1; };
+  const lo = pct(.008), hi = Math.max(lo + .05, pct(.994));
+  for (let i = 0; i < n; i++) {
+    let x = clamp((L[i] - lo) / (hi - lo)); x = clamp(x + s * (x - .5) * (1 - Math.abs(2 * x - 1)) * 2);
+    const v = 17 + (255 - 17) * x; p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = v;
+  }
+  g.putImageData(d, 0, 0); return c;
+}
+const G = {}; for (const [k, v] of Object.entries(A.raw)) G[k] = k === 'frame0' ? v : grade(v);
+
+// the sprite as a photomontage cut-out: a white border dilated around the real art
+const BP = 18;
+function bordered(im, rad = 16) {
+  const c = document.createElement('canvas'); c.width = im.width + BP * 2; c.height = im.height + BP * 2; const g = c.getContext('2d');
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; g.drawImage(im, BP + Math.cos(a) * rad, BP + Math.sin(a) * rad); }
+  g.globalCompositeOperation = 'source-in'; g.fillStyle = PAPER; g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = 'source-over'; g.drawImage(im, BP, BP); return c;
+}
+const CUT = {};
+for (const k of Object.keys(A.talk)) CUT['t:' + k] = bordered(A.talk[k]);
+for (const k of Object.keys(A.pose)) CUT['p:' + k] = bordered(A.pose[k]);
+
+// paper fibre
+const fibre = document.createElement('canvas'); fibre.width = W; fibre.height = H;
+{ const f = fibre.getContext('2d'), d = f.createImageData(W, H), r = mulberry(2008);
+  for (let i = 0; i < W * H; i++) { const v = 238 + r() * 17 - (r() < .002 ? 50 : 0); d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; }
+  f.putImageData(d, 0, 0); }
+
+// ============================================================ helpers
+const fno = t => Math.floor(t * 30 + 1e-6);
+function cover(im, x, y, w, h, fx = .5, fy = .5, zoom = 1, src = null) {
+  if (!im) { cx.fillStyle = '#555'; cx.fillRect(x, y, w, h); return; }
+  const [sx, sy, sw, sh] = src || [0, 0, im.width, im.height];
+  const s = Math.max(w / sw, h / sh) * zoom, dw = sw * s, dh = sh * s;
+  const ox = clamp(x + w / 2 - fx * dw, x + w - dw, x), oy = clamp(y + h / 2 - fy * dh, y + h - dh, y);
+  cx.drawImage(im, sx, sy, sw, sh, ox, oy, dw, dh);
+}
+function poly(pts) { cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath(); }
+function withClip(pts, fn) { cx.save(); poly(pts); cx.clip(); fn(); cx.restore(); }
+function band(x, y, L, T_, a, fill) { cx.save(); cx.translate(x, y); cx.rotate(a); cx.fillStyle = fill; cx.fillRect(-L / 2, -T_ / 2, L, T_); cx.restore(); }
+const slam = (t, t0, d = .12) => 1 - eo(seg(t, t0, t0 + d));
+const on = (t, t0) => t >= t0;
+function rectRot(x, y, w, h, a) { const c = Math.cos(a), s = Math.sin(a), hw = w / 2, hh = h / 2; return [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [x + u * c - v * s, y + u * s + v * c]); }
+function frameWin(pts, col = INK, lw = 6) { cx.save(); poly(pts); cx.lineWidth = lw; cx.strokeStyle = col; cx.stroke(); cx.restore(); }
+function flicker(t, x, y, w, h, k = .05) { const f = hash(fno(t) * 3.1) - .5; cx.fillStyle = f > 0 ? `rgba(255,255,255,${f * k})` : `rgba(17,17,17,${-f * k})`; cx.fillRect(x, y, w, h); }
+function txt(s, x, y, o = {}) {
+  const size = o.size || 60, font = o.font || 'Osw', wt = o.wt || 700;
+  cx.save(); cx.translate(x, y); cx.rotate(o.ang || 0); if (o.alpha != null) cx.globalAlpha = o.alpha;
+  cx.font = `${wt} ${size}px ${font}`; cx.textBaseline = 'alphabetic'; cx.letterSpacing = (o.ls || 0) + 'px';
+  const tw = cx.measureText(s).width, asc = size * .8, desc = size * .04;
+  const ax = o.align === 'right' ? -tw : o.align === 'center' ? -tw / 2 : 0, pad = o.pad ?? 0, fc = o.fill || INK;
+  if (o.bg) { cx.fillStyle = o.bg; cx.fillRect(ax - pad, -asc - pad, tw + pad * 2, asc + desc + pad * 2); }
+  if (o.halo) {   // brand hero word: thin gap (opposite of the letter colour), then a thin gold line
+    const g = Math.max(4, size * .035), l = Math.max(3, size * .022); cx.lineJoin = 'round';
+    cx.lineWidth = (g + l) * 2; cx.strokeStyle = GOLD; cx.strokeText(s, ax, 0);
+    cx.lineWidth = g * 2; cx.strokeStyle = fc === PAPER ? INK : PAPER; cx.strokeText(s, ax, 0);
+  }
+  cx.fillStyle = fc; cx.fillText(s, ax, 0);
+  cx.restore();
+  return { x0: x + ax - pad, x1: x + ax + tw + pad, w: tw };
+}
+const measure = (s, size, wt = 700, font = 'Osw', ls = 0) => { cx.save(); cx.font = `${wt} ${size}px ${font}`; cx.letterSpacing = ls + 'px'; const w = cx.measureText(s).width; cx.restore(); return w; };
+function tag(s, x, y, o = {}) { txt(s, x, y, { font: 'Mono', size: o.size || 22, fill: o.fill || PAPER, bg: o.bg || INK, pad: 7, ang: o.ang || 0, ls: 1, align: o.align }); }
+function marker(x0, x1, y, h, k) { if (k <= 0) return; cx.save(); cx.globalCompositeOperation = 'multiply'; cx.globalAlpha = .9; cx.fillStyle = ACC; cx.fillRect(x0, y - h / 2, (x1 - x0) * k, h); cx.restore(); }
+function ellipse(x, y, rx, ry, k, lw = 8, col = ACC) {
+  if (k <= 0) return; cx.save(); cx.translate(x, y); cx.rotate(-.08); cx.strokeStyle = col; cx.lineWidth = lw; cx.lineCap = 'round';
+  cx.beginPath(); const a0 = -2.2, a1 = a0 + (Math.PI * 2 + .35) * k;
+  for (let a = a0; a <= a1; a += .04) { const w = 1 + .04 * Math.sin(a * 3), px = Math.cos(a) * rx * w, py = Math.sin(a) * ry * w; a === a0 ? cx.moveTo(px, py) : cx.lineTo(px, py); }
+  cx.stroke(); cx.restore();
+}
+function slash(x0, y0, x1, y1, k, th = 26) { if (k <= 0) return; cx.save(); cx.strokeStyle = ACC; cx.lineWidth = th; cx.lineCap = 'butt'; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(lerp(x0, x1, k), lerp(y0, y1, k)); cx.stroke(); cx.restore(); }
+// a printed photograph: white border, slight tilt, the graded picture inside
+function print(im, x, y, w, h, a, src, fx = .5, fy = .5) {
+  cx.fillStyle = 'rgba(17,17,17,.3)'; poly(rectRot(x + w / 2 + 8, y + h / 2 + 12, w + 28, h + 28, a)); cx.fill();
+  cx.fillStyle = PAPER; poly(rectRot(x + w / 2, y + h / 2, w + 28, h + 28, a)); cx.fill();
+  const win = rectRot(x + w / 2, y + h / 2, w, h, a);
+  withClip(win, () => cover(im, x - 10, y - 10, w + 20, h + 20, fx, fy, 1, src));
+  return win;
+}
+const HITS = [];
+function shake(t) { let x = 0, y = 0; for (const [th, amp] of HITS) { const d = t - th; if (d < 0 || d > .35) continue; const e = Math.exp(-d * 14) * amp; x += Math.sin(d * 90) * e; y += Math.cos(d * 77) * e * .7; } return [x, y]; }
+
+// ============================================================ Chavz (Teng's real sprite), Taglish lip-sync v8
+function mouthAt(t) {
+  if (t < .06 || t > DUR - .06) return 'rest';
+  let lo = 0, hi = CUES.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (CUES[mid].start <= t) lo = mid; else hi = mid - 1; }
+  const c = CUES[lo]; if (!c || t >= c.end) return 'rest';
+  return RMOUTH.includes(c.value) ? c.value : 'rest';
+}
+// short gestures on key words (no laugh / big-grin poses: Teng's rule)
+const GEST = [[1.0, 1.6, 'shrug'], [2.4, 3.0, 'arms-crossed'], [5.18, 5.85, 'point-you'], [8.3, 8.9, 'shrug'], [12.62, 13.4, 'present-left'],
+  [22.96, 23.5, 'explain'], [25.42, 26.0, 'point-up'], [29.02, 29.7, 'present-left'], [33.44, 34.3, 'point-up'], [34.82, 35.5, 'thinking'],
+  [37.34, 37.9, 'shrug'], [39.22, 39.9, 'explain'], [45.48, 46.2, 'present-left'], [48.16, 48.8, 'point-you'], [49.62, 50.3, 'wave']];
+const gestAt = t => { for (const [a, b, n] of GEST) if (t >= a && t < b) return n; return null; };
+const blinkAt = t => t > .5 && t < DUR - .5 && (t % 3.37) < .12;
+const qAt = t => ss(seg(t, SQ0, SQ0 + .45)) * (1 - ss(seg(t, SQ1 - .45, SQ1)));
+// x, y = feet; h = display height of a standing Chavz
+function chavz(t, x, y, h, o = {}) {
+  const pose = o.pose || gestAt(t) || 'default', flip = o.flip ? -1 : 1, q = o.q || 0, sq = o.sq || 0, m = mouthAt(t), eyes = blinkAt(t) ? 'blink' : 'open';
+  cx.save();
+  const bodyOp = 1 - ss(clamp(q / .45)), sink = h * .35 * ss(clamp(q / .6));
+  if (bodyOp > .001) {
+    cx.save(); cx.globalAlpha = bodyOp; cx.translate(x, y + sink);
+    const im = pose === 'default' ? CUT['t:' + m + eyes] : CUT['p:' + pose] || CUT['t:' + m + eyes];
+    const k = h / 1000; cx.scale(flip * k * (1 + sq * .7), k * (1 - sq));
+    cx.fillStyle = 'rgba(17,17,17,.28)'; cx.beginPath(); cx.ellipse(0, -2, 170, 20, 0, 0, Math.PI * 2); cx.fill();
+    cx.drawImage(im, -im.width / 2, -im.height + BP);
+    cx.restore();
+  }
+  if (q > 0) {   // the square head: accent border, real talking face inside
+    const hs = h / 2, e = ss(q), s2 = lerp(hs, hs * 1.25, e), pad = s2 * .07, S = s2 + pad * 2, r = s2 * .22;
+    const qx = x, qy = lerp(y - h * .72, y - S / 2 - 3, e), fo = ss(clamp(q * 1.7));
+    cx.save(); cx.translate(qx, qy);
+    const rr = (w, hgt, rad) => { cx.beginPath(); cx.roundRect(-w / 2, -hgt / 2, w, hgt, rad); };
+    cx.globalAlpha = fo; cx.fillStyle = 'rgba(17,17,17,.35)'; cx.save(); cx.translate(6, 10); rr(S, S, r + pad); cx.fill(); cx.restore();
+    cx.fillStyle = PAPER; rr(S, S, r + pad); cx.fill();
+    cx.lineWidth = Math.max(4, s2 * .045); cx.strokeStyle = ACC; rr(S - pad * .7, S - pad * .7, r + pad * .7); cx.stroke();
+    cx.globalAlpha = 1; cx.save(); rr(s2, s2, r); cx.clip(); cx.fillStyle = `rgba(250,236,222,${fo})`; cx.fillRect(-s2 / 2, -s2 / 2, s2, s2);
+    const T2 = A.talk[m + eyes], hk = s2 / (LIBF.talk.head.chin * .92);
+    cx.drawImage(T2, -T2.width / 2 * hk, -s2 / 2 - LIBF.talk.head.chin * .04 * hk, T2.width * hk, T2.height * hk);
+    cx.restore(); cx.restore();
+  }
+  cx.restore();
+}
+function hop(t, t0, d, p0, p1, hgt = 160) {
+  if (t < t0) return { x: p0[0], y: p0[1], h: p0[2], sq: 0 };
+  const k = seg(t, t0, t0 + d), e = eio(k);
+  if (k < 1) return { x: lerp(p0[0], p1[0], e), y: lerp(p0[1], p1[1], e) - Math.sin(Math.PI * k) * hgt, h: lerp(p0[2], p1[2], e), sq: -.08 * Math.sin(Math.PI * k) };
+  const l = t - (t0 + d); return { x: p1[0], y: p1[1], h: p1[2], sq: l < .18 ? .16 * Math.sin(Math.PI * l / .18) : 0 };
+}
+const BIG = [745, 1330, 760];        // frame 0: Chavz big in the empty space, feet above the caption
+const RIGHT = [850, 1325, 300];      // the small spot, right column above the caption
+
+// ============================================================ S1 0–6.0 (and the loop's last frame): no editing app
+const BANDY = 565;
+function S1(t, noSpr = false, tv = t) {
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  band(540, BANDY, 2400, 190, TH, ACC);
+  band(600, BANDY + 132, 2400, 22, TH, INK);
+  txt('WALANG', 96, 445, { size: 96, fill: PAPER, bg: INK, pad: 12, ang: TH, ls: 4 });
+  txt('EDITING APP', 120, 735, { size: 124, fill: PAPER, ang: TH, ls: 4, halo: true });
+  // Premiere, CapCut: stamped, then struck out
+  const out = t >= 3.4 ? eio(seg(t, 3.4, 3.7)) * -700 : 0;
+  if (on(t, .84)) { const o = slam(t, .84, .1) * -800 + out; txt('PREMIERE', 96 + o, 1000, { size: 96, fill: INK, ls: 3 }); slash(80 + o, 1020, 560 + o, 920, eo(seg(t, 1.3, 1.5))); }
+  if (on(t, 2.32)) { const o = slam(t, 2.32, .1) * -800 + out; txt('CAPCUT', 96 + o, 1140, { size: 96, fill: INK, ls: 3 }); slash(80 + o, 1160, 460 + o, 1060, eo(seg(t, 2.85, 3.05))); }
+  // "Pero may reel ako… ito mismo": our real reel, printed, in a window
+  if (on(t, 3.92)) {
+    const o = slam(t, 3.92, .14) * 900, x = 96, y = 820 - o, w = 380, h = 480;
+    const win = rectRot(x + w / 2, y + h / 2, w, h, .03);
+    withClip(win, () => { cover(G.r002, x - 10, y - 10, w + 20, h + 20, .5, .35); flicker(t, x, y, w, h); });
+    frameWin(win, INK, 7);
+    tag('REEL KO', x + 4, y - 18, { ang: .03, bg: ACC, fill: INK });
+  }
+  if (on(t, 5.18)) {   // "ito mismo": this very video — a violet frame around the whole screen
+    const k = eo(seg(t, 5.18, 5.32)); cx.save(); cx.globalAlpha = 1 - .6 * seg(t, 5.6, 6.0); cx.lineWidth = 26 * k; cx.strokeStyle = ACC; cx.strokeRect(13, 13, W - 26, H - 26); cx.restore();
+    txt('ITO MISMO', 104, 1290, { size: 70, fill: PAPER, bg: INK, pad: 10, ls: 3, alpha: k });
+  }
+  if (!noSpr) chavz(tv, BIG[0], BIG[1], BIG[2]);
+}
+
+// ============================================================ S2 6.0–9.1: no timeline, no dragging clips
+const CLIPS = [[0, 60, 330, ACC], [0, 360, 610, ACC], [0, 640, 900, ACC], [1, 60, 240, PAPER], [1, 280, 520, PAPER], [1, 560, 860, PAPER],
+  [2, 60, 470, '#6F6F6F'], [2, 500, 900, '#6F6F6F'], [3, 120, 380, '#6F6F6F'], [3, 420, 760, '#6F6F6F']];
+function S2(t) {
+  cx.fillStyle = INK; cx.fillRect(0, 0, W, H);
+  if (on(t, 6.16)) { const o = slam(t, 6.16, .1) * 900; txt('WALANG', 96 - o, 360, { size: 96, fill: PAPER, ls: 4 }); }
+  if (on(t, 6.4)) { const o = slam(t, 6.4, .12) * 1100; txt('TIMELINE', 96 + o, 540, { size: 170, fill: PAPER, ls: 4, halo: true }); }
+  const bx = 90, by = 700, bw = 900;
+  cx.strokeStyle = PAPER; cx.lineWidth = 3; cx.strokeRect(bx, by, bw, 400);
+  for (let i = 0; i <= 18; i++) { cx.fillStyle = PAPER; cx.fillRect(bx + 20 + i * 48, by + 12, 2, i % 3 ? 10 : 20); }
+  const drag = t > 7.58 && t < 8.3 ? Math.sin((t - 7.58) * 14) * 50 : 0, fall = t > 8.36 ? (t - 8.36) ** 2 * 2600 : 0;
+  CLIPS.forEach(([tr, a, b, col], i) => {
+    const y = by + 60 + tr * 82 + fall * (.6 + hash(i) * .8), x = bx + a + (i % 3 === 1 ? drag : 0);
+    if (y > H) return; cx.fillStyle = col; cx.fillRect(x, y, b - a - 6, 66);
+    cx.fillStyle = 'rgba(17,17,17,.35)'; cx.fillRect(x, y + 50, b - a - 6, 16);
+  });
+  tag('V1', bx + 6, by + 104, { size: 18 }); tag('V2', bx + 6, by + 186, { size: 18 }); tag('A1', bx + 6, by + 268, { size: 18 }); tag('A2', bx + 6, by + 350, { size: 18 });
+  const ph = bx + 60 + ((t - 6) / 3.1) * 800; cx.fillStyle = GOLD; cx.fillRect(ph, by + 30, 4, 360);
+  if (on(t, 8.3)) band(540, 900, 1800, 120 * eo(seg(t, 8.3, 8.42)), TH, ACC);
+  if (on(t, 7.34)) { const o = slam(t, 7.34, .1) * 900; txt('WALANG HILA-HILA', 96 + o, 1210, { font: 'Mono', size: 40, fill: INK, bg: PAPER, pad: 8 }); }
+  chavz(t, 895, 700, 290, { pose: t < 7.34 ? 'arms-crossed' : undefined });
+}
+
+// ============================================================ S3 9.1–14.2: the whole edit is one file; Claude writes it
+const CODE = [
+  "// ═ 3. make the folder, name it SPRITEBRAIN",
+  "cam(T.g - .2, .55, [1580, 560, 1.8], 'whip', true);",
+  "M.jump(T.g - .2, T.g + .4, hero, at('xv', 1, 0, 260));",
+  "T.newClick = W('ako') + .05;",
+  "T.mfClick = W('folder') + .02;",
+  "CUR.show(T.g + .45, W('Tinawag') + .6)",
+  "  .click(T.newClick).click(T.mfClick);",
+  "TY.nf = typing(W('sprite') - .15, 'SPRITEBRAIN');",
+  "M.stand(T.g + .4, W('Tinawag') - .02, at('xv'),",
+  "  { eyes: t => t > T.newClick ? 'l' : 'n' });",
+  "M.jump(W('Tinawag') - .02, W('Tinawag') + .42);"];
+function codeWin(t, x, y, w, h, lines, t0, t1, cps = 1e9) {
+  cx.fillStyle = INK; cx.fillRect(x, y, w, h);
+  tag('film.js', x + 14, y + 34, { bg: ACC, fill: INK, size: 20 });
+  const total = lines.reduce((a, s) => a + s.length, 0); let left = Math.floor(total * clamp((t - t0) / (t1 - t0)));
+  cx.save(); cx.font = '700 23px Mono'; cx.textBaseline = 'alphabetic';
+  lines.forEach((s, i) => {
+    const show = s.slice(0, Math.max(0, left)); left -= s.length; const yy = y + 92 + i * 40;
+    cx.fillStyle = '#5E5E5E'; cx.fillText(String(152 + i).padStart(3), x + 14, yy);
+    cx.fillStyle = s.trim().startsWith('//') ? '#8C8C8C' : PAPER; cx.fillText(show, x + 74, yy);
+  });
+  cx.restore();
+}
+function S3(t) {
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  if (on(t, 10.28)) { const o = slam(t, 10.28, .1) * 900; txt('ISANG', 96 - o, 380, { size: 100, fill: INK, ls: 4 }); }
+  if (on(t, 10.66)) { const o = slam(t, 10.66, .12) * 900, w0 = measure('ISANG', 100, 700, 'Osw', 4); txt('FILE', 96 + w0 + 28 + o, 380, { size: 150, fill: INK, ls: 4, halo: true }); }
+  codeWin(t, 90, 560, 900, 560, CODE, 9.26, 11.4);
+  if (on(t, 11.62)) { const o = slam(t, 11.62, .12) * 1400; txt('CODE', 300 + o, 980, { size: 210, fill: PAPER, bg: ACC, pad: 18, ang: TH, ls: 8, halo: true }); }
+  if (on(t, 12.62)) { const o = slam(t, 12.62, .1) * 900; txt('SI CLAUDE ANG NAGSUSULAT', 96 + o, 1210, { font: 'Mono', size: 36, fill: PAPER, bg: INK, pad: 9 }); }
+  chavz(t, 850, 560, 300, { flip: true });
+}
+
+// ============================================================ S4 14.2–21.2: mouth, captions, cuts — all lines of code (square head)
+const SQSPOT = [840, 1320, 430];
+function S4(t) {
+  cx.fillStyle = INK; cx.fillRect(0, 0, W, H);
+  const fold = t >= 19.2 ? eio(seg(t, 19.2, 19.6)) : 0;
+  const rows = [[14.36, 'BIBIG', 300], [16.94, 'CAPTIONS', 570], [17.98, 'CUTS', 840]];
+  rows.forEach(([t0, word, y], k) => {
+    if (t < t0) return;
+    const o = slam(t, t0, .12) * 900 + fold * -1100, x = 90 + o, w = 560, h = 230;
+    cx.fillStyle = PAPER; cx.fillRect(x - 10, y - 10, w + 20, h + 20);
+    cx.save(); cx.beginPath(); cx.rect(x, y, w, h); cx.clip();
+    if (k === 0) {   // the six real mouth frames; the one he is saying right now is boxed
+      cx.fillStyle = '#F3F0EA'; cx.fillRect(x, y, w, h);
+      const ms = ['rest', 'mbp', 'small', 'mid', 'oh', 'oo'], cur = mouthAt(t);
+      ms.forEach((m, i) => { const cxp = x + 12 + i * 91, im = A.talk[m + 'open'], hk = 88 / (LIBF.talk.head.chin * .6);
+        cx.save(); cx.beginPath(); cx.rect(cxp, y + 40, 86, 150); cx.clip();
+        cx.drawImage(im, cxp + 43 - LIBF.talk.head.x * hk, y + 40 - LIBF.talk.head.chin * .35 * hk, im.width * hk, im.height * hk); cx.restore();
+        if (m === cur) { cx.strokeStyle = ACC; cx.lineWidth = 6; cx.strokeRect(cxp, y + 40, 86, 150); } });
+    } else if (k === 1) {
+      cover(G.r002, x, y, w, h, .5, .5, 1, [0, 1320, 1080, 420]); flicker(t, x, y, w, h);
+    } else {          // the beat: bars pulse, a violet cut lands on every beat
+      cx.fillStyle = INK; cx.fillRect(x, y, w, h);
+      const ph = (t % BEAT) / BEAT;
+      for (let i = 0; i < 22; i++) { const v = .25 + .75 * Math.abs(Math.sin(i * 1.7 + Math.floor(t / BEAT) * .9)) * (1 - ph * .6); cx.fillStyle = PAPER; cx.fillRect(x + 14 + i * 25, y + h - 20 - v * 170, 16, v * 170); }
+      for (let b = 0; b < 4; b++) { const xx = x + 14 + ((b + ph) / 4) * (w - 28); cx.fillStyle = ACC; cx.fillRect(xx, y + 10, 6, h - 20); }
+    }
+    cx.restore();
+    txt(word, x + w + 34, y + h / 2 + 30, { size: word === 'CAPTIONS' ? 58 : 76, fill: PAPER, ls: 3 });
+  });
+  if (fold > 0) {
+    txt("LAHAT 'YAN,", 96, 520, { font: 'Mono', size: 44, fill: INK, bg: PAPER, pad: 9, alpha: fold });
+    if (on(t, 19.78)) { const o = slam(t, 19.78, .1) * 900; txt('LINYA SA', 96 + o, 700, { size: 120, fill: PAPER, ls: 4 }); }
+    if (on(t, 20.56)) { const o = slam(t, 20.56, .12) * 1200; txt('CODE', 96 - o, 960, { size: 250, fill: PAPER, bg: ACC, pad: 18, ls: 8, halo: true }); }
+  }
+  chavz(t, SQSPOT[0], SQSPOT[1], SQSPOT[2], { q: qAt(t) });
+}
+
+// ============================================================ S5 21.2–26.3: I just say it ("make him bigger", "move the title up")
+function S5(t) {
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  const up = eio(seg(t, 25.5, 25.85)) * -110;
+  if (on(t, 21.4)) { const o = slam(t, 21.4, .1) * 900; txt('PAG MAY GUSTONG BAGUHIN', 96 + o, 300 + up, { font: 'Mono', size: 34, fill: PAPER, bg: INK, pad: 8 }); }
+  if (on(t, 22.96)) { const o = slam(t, 22.96, .12) * 1100; txt('SABIHIN', 96 - o, 470 + up, { size: 170, fill: INK, ls: 4, halo: true }); txt('MO LANG', 104 - o, 540 + up, { font: 'Mono', size: 42, fill: INK }); }
+  // the chat: Teng's words, typed
+  const px = 90, py = 640, pw = 560;
+  cx.fillStyle = INK; cx.fillRect(px, py, pw, 520);
+  tag('CLAUDE', px + 14, py + 36, { bg: ACC, fill: INK, size: 20 });
+  const bub = (t0, s, y) => { if (t < t0 - .3) return; const n = Math.ceil(s.length * clamp((t - (t0 - .3)) / .45));
+    cx.save(); cx.font = '800 38px Pop'; const w = cx.measureText(s).width + 48; cx.fillStyle = ACC; cx.beginPath(); cx.roundRect(px + pw - 20 - w, y, w, 76, 26); cx.fill();
+    cx.fillStyle = INK; cx.fillText(s.slice(0, n), px + pw - 20 - w + 24, y + 52); cx.restore(); };
+  bub(24.18, 'palakihin mo siya', 720); bub(25.42, 'itaas mo yung title', 830);
+  if (on(t, 22.66)) { cx.fillStyle = '#6F6F6F'; cx.fillRect(px + 20, py + 440, pw - 40, 56); txt('▍', px + 34, py + 482, { font: 'Mono', size: 30, fill: PAPER, alpha: Math.floor(t * 3) % 2 }); }
+  // square head until SQ1, then "palakihin mo siya": he grows
+  const g = eio(seg(t, 24.3, 24.75)), h = lerp(SQSPOT[2], 620, g);
+  chavz(t, lerp(SQSPOT[0], 830, g), 1325, h, { q: qAt(t), flip: true });
+}
+
+// ============================================================ S6 26.3–32.3: Claude changes the code, then shows a picture first
+function S6(t) {
+  cx.fillStyle = INK; cx.fillRect(0, 0, W, H);
+  if (on(t, 26.42)) { const o = slam(t, 26.42, .1) * 900; txt('BABAGUHIN NI CLAUDE', 96 + o, 300, { font: 'Mono', size: 40, fill: INK, bg: PAPER, pad: 9 }); }
+  const x = 90, y = 360, w = 900, h = 400;
+  cx.fillStyle = '#1C1C1C'; cx.fillRect(x, y, w, h); cx.strokeStyle = PAPER; cx.lineWidth = 3; cx.strokeRect(x, y, w, h);
+  tag('film.js', x + 14, y + 34, { bg: ACC, fill: INK, size: 20 });
+  const L = [["158", "TY.nf = typing(W('sprite') - .15, ...);"], ["159", "M.stand(T.g + .4, W('Tinawag') - .02,"], ["", "  at('xv', 1, 0, 260), {"], ["", "    eyes: t => t > T.newClick ? 'l' : 'n' });"], ["160", "M.jump(W('Tinawag') - .02, ...);"]];
+  cx.save(); cx.font = '700 25px Mono';
+  L.forEach(([n, s], i) => { const yy = y + 100 + i * 58; cx.fillStyle = '#5E5E5E'; cx.fillText(n.padStart(3), x + 14, yy); cx.fillStyle = PAPER; cx.fillText(s, x + 78, yy); });
+  cx.restore();
+  marker(x + 70, x + 860, y + 158 + 58, 52, eo(seg(t, 26.9, 27.5)));
+  if (on(t, 27.88)) {   // the real edit: px: 8 typed into the line
+    const ins = 'px: 8, ', n = Math.ceil(ins.length * clamp((t - 27.88) / .35));
+    cx.save(); cx.font = '700 25px Mono'; const x0 = x + 78 + cx.measureText("  at('xv', 1, 0, 260), { ").width;
+    cx.fillStyle = INK; cx.fillRect(x0 - 4, y + 158 + 58 - 30, cx.measureText(ins).width + 8, 40);
+    cx.fillStyle = GOLD; cx.fillText(ins.slice(0, n), x0, y + 158 + 58 + 6); cx.restore();
+    tag('+1 LINYA', x + w - 150, y + h - 20, { bg: GOLD, fill: INK, size: 20 });
+  }
+  if (on(t, 29.02)) {   // the still: before, then after (Claude's picture)
+    const o = slam(t, 29.02, .16) * 900, im = t >= 29.86 ? G.after : G.before;
+    print(im, 110, 850 + o, 470, 420, -.04, [0, 80, 1080, 960], .5, .5);
+    if (t >= 29.86 && t < 29.86 + 2 / 30) { cx.fillStyle = 'rgba(255,255,255,.7)'; cx.fillRect(96, 830, 500, 460); }
+    ellipse(410, 990, 150, 150, eo(seg(t, 31.08, 31.5)));
+    txt('PICTURE', 620, 990, { size: 104, fill: PAPER, ls: 3, halo: true }); txt('MUNA', 626, 1050, { font: 'Mono', size: 40, fill: PAPER });
+  }
+  chavz(t, RIGHT[0], RIGHT[1], RIGHT[2], { flip: true });
+}
+
+// ============================================================ S7 32.3–38.8: OK → render. Not OK → fix the picture. No wasted export.
+function S7(t) {
+  if (t >= T.s7b) return S7b(t);
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  print(G.before, 110, 300, 450, 400, -.04, [0, 80, 1080, 960]);
+  if (on(t, 32.48)) { const o = slam(t, 32.48, .1) * 900; txt('OK?', 620 + o, 520, { size: 150, fill: INK, ls: 4 }); }
+  if (on(t, 33.44)) { txt('SAKA LANG', 626, 590, { font: 'Mono', size: 36, fill: INK }); }
+  if (on(t, 34.0)) {
+    const k = eo(seg(t, 34.0, 34.7)); cx.fillStyle = INK; cx.fillRect(110, 770, 860, 50); cx.fillStyle = ACC; cx.fillRect(116, 776, 848 * k, 38);
+    txt('RENDER', 620, 720 + slam(t, 34.0, .1) * 300, { size: 92, fill: PAPER, bg: ACC, pad: 10, ls: 4, halo: true });
+  }
+  if (on(t, 34.82)) {
+    const o = slam(t, 34.82, .14) * 900;
+    const win = print(G.after, 110, 900 + o, 450, 400, .04, [0, 80, 1080, 960]);
+    ellipse(345, 990 + o, 120, 95, eo(seg(t, 35.3, 35.7)));
+    txt('HINDI?', 620, 1000 + o, { size: 120, fill: INK, ls: 3 });
+    if (on(t, 35.6)) txt('AYUSIN ULIT', 626, 1060 + o, { font: 'Mono', size: 34, fill: PAPER, bg: INK, pad: 7 });
+  }
+  chavz(t, 860, 1325, 230);
+}
+function S7b(t) {
+  cx.fillStyle = INK; cx.fillRect(0, 0, W, H);
+  txt('WALANG SAYANG NA', 96, 380, { font: 'Mono', size: 44, fill: INK, bg: PAPER, pad: 9 });
+  const o = slam(t, T.s7b, .12) * 900;
+  txt('0', 90 - o, 1000, { size: 560, fill: ACC, halo: true });
+  if (on(t, 38.24)) { const o2 = slam(t, 38.24, .1) * 900; txt('EXPORT', 430 + o2, 860, { size: 150, fill: PAPER, ls: 4 }); }
+  chavz(t, RIGHT[0], RIGHT[1], RIGHT[2]);
+}
+
+// ============================================================ S8 38.8–46.5: same script, another style — the acceleration
+const ACCS = []; for (let t0 = T.acc; t0 < T.kw - .01; t0 += BEAT) ACCS.push(t0);
+const STY = ['m_pink', 's_green', 'm_violet', 's_sat', 'm_kino', 'r001', 'r002'];
+function S8(t) {
+  if (t < T.acc) {   // the script itself, a document marked in violet
+    cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+    if (on(t, 39.22)) { const o = slam(t, 39.22, .1) * 900; txt('SAME', 96 - o, 380, { size: 150, fill: INK, ls: 4 }); }
+    if (on(t, 39.4)) { const o = slam(t, 39.4, .1) * 900; txt('SCRIPT', 96 + o, 560, { size: 170, fill: INK, ls: 4, halo: true }); }
+    const sh = rectRot(380, 930, 560, 560, -.05); cx.fillStyle = 'rgba(17,17,17,.25)'; poly(rectRot(390, 942, 560, 560, -.05)); cx.fill();
+    cx.fillStyle = '#F4F2EE'; poly(sh); cx.fill(); frameWin(sh, INK, 3);
+    const lines = ['SCRIPT — "Wala akong editing app"', '1  Wala akong Premiere.', '2  Walang timeline.', '3  Ang buong edit, isang file.', '4  ...lahat \'yan, linya sa code.', '5  Sinasabi ko lang.', '6  Picture muna.', '7  Saka lang mag-render.', '8  Same script, ibang style?'];
+    cx.save(); cx.translate(120, 700); cx.rotate(-.05); cx.font = '700 24px Mono';
+    lines.forEach((s, i) => { cx.fillStyle = i ? INK : '#6F6F6F'; cx.fillText(s, 0, i * 52); });
+    cx.restore();
+    cx.save(); cx.translate(120, 700); cx.rotate(-.05); marker(0, 470, 8 * 52 - 8, 34, eo(seg(t, 39.9, 40.4))); cx.restore();
+    return chavz(t, 860, 1325, 260);
+  }
+  if (t >= T.kw) {   // "parehong kwento": three looks of the same Mahal script, side by side
+    cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+    ['m_pink', 'm_violet', 'm_kino'].forEach((k, i) => { const x = 90 + i * 305, y = 560, w = 290, h = 400, o = slam(t, T.kw + i * .12, .1) * 900;
+      cx.fillStyle = INK; cx.fillRect(x - 6, y - 6 - o, w + 12, h + 12); cx.save(); cx.beginPath(); cx.rect(x, y - o, w, h); cx.clip(); cover(G[k], x, y - o, w, h, .25, .5); cx.restore(); });
+    const o = slam(t, 45.48, .12) * 900; txt('PAREHONG', 96 - o, 360, { size: 120, fill: INK, ls: 4 });
+    if (on(t, 45.94)) { const o2 = slam(t, 45.94, .12) * 900; txt('KWENTO', 96 + o2, 520, { size: 150, fill: PAPER, bg: ACC, pad: 12, ls: 4, halo: true }); }
+    return chavz(t, 860, 1325, 260);
+  }
+  // the cut on every beat: one of our real videos per beat, the ground alternating violet / black
+  let i = 0; for (let k = 0; k < ACCS.length; k++) if (t >= ACCS[k]) i = k;
+  cx.fillStyle = i % 2 ? INK : ACC; cx.fillRect(0, 0, W, H);
+  const k = STY[i % STY.length], tall = k[0] !== 'm', x = tall ? 230 : 90, w = tall ? 620 : 900, y = 360, h = tall ? 760 : 700;
+  const win = rectRot(x + w / 2, y + h / 2, w, h, (i % 3 - 1) * .03);
+  withClip(win, () => { cover(G[k], x - 10, y - 10, w + 20, h + 20, .3, .45, 1 + (t - ACCS[i]) * .06); flicker(t, x, y, w, h); });
+  frameWin(win, i % 2 ? PAPER : INK, 8);
+  txt('IBANG STYLE?', 96, 300, { font: 'Mono', size: 46, fill: i % 2 ? INK : PAPER, bg: i % 2 ? PAPER : INK, pad: 9 });
+  if (on(t, 43.68)) txt('PIXEL GAME', 120, 1230, { size: 130, fill: PAPER, bg: INK, pad: 12, ang: TH * .5, ls: 4, alpha: t < 44.62 ? 1 : .25 });
+  if (on(t, 44.62)) txt('CHALKBOARD', 120, 1090, { size: 130, fill: INK, bg: PAPER, pad: 12, ang: TH * .5, ls: 4 });
+  chavz(t, 880, 1325, 240, { flip: i % 2 === 1 });
+}
+
+// ============================================================ S9 46.5–51.1: the last frame = the first frame
+const FWIN = [[110, 460, 400, 711], [570, 460, 400, 711]];
+function S9(t) {
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  FWIN.forEach(([x, y, w, h], i) => {
+    const t0 = i ? 47.44 : 47.14; if (t < t0) return; const o = slam(t, t0, .12) * 900 * (i ? 1 : -1);
+    cx.fillStyle = INK; cx.fillRect(x - 8 + o, y - 8, w + 16, h + 16); cover(G.frame0, x + o, y, w, h); flicker(t, x + o, y, w, h, .03);
+    tag(i ? 'HULING FRAME' : 'UNANG FRAME', x + o, y - 24, { bg: i ? ACC : INK, fill: i ? INK : PAPER });
+  });
+  if (on(t, 48.16)) { const k = eo(seg(t, 48.16, 48.3)); cx.fillStyle = ACC; cx.fillRect(540 - 60 * k, 770, 120 * k, 26); cx.fillRect(540 - 60 * k, 830, 120 * k, 26); }
+  if (on(t, 48.72)) txt('= KAPAREHO', 110, 1312, { size: 96, fill: INK, ls: 3, halo: true });
+  if (on(t, 49.62)) {   // the loop arrow round both frames
+    const k = eo(seg(t, 49.62, 50.3)); cx.save(); cx.strokeStyle = ACC; cx.lineWidth = 12; cx.lineCap = 'round';
+    cx.beginPath(); cx.ellipse(540, 815, 500, 395, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 1.85 * k); cx.stroke(); cx.restore();
+  }
+  if (t >= 50.2 && t < T.back) tag('Follow para sa Part 2', 540, 362, { align: 'center', bg: ACC, fill: INK, size: 26 });
+  chavz(t, S9SPOT[0], S9SPOT[1], S9SPOT[2], { pose: t < 47.6 ? 'point-up' : undefined });
+}
+const S9SPOT = [880, 452, 230];
+
+// ============================================================ S10 51.1–end: back into frame 0 (the loop)
+function S10(t) {
+  S1(0, true);
+  // he drops down the right edge (never across the title), then slides into his frame-0 spot
+  const k = seg(t, T.back + .05, T.back + .55), land = t - (T.back + .55);
+  const x = lerp(S9SPOT[0], BIG[0], ss(seg(k, .55, 1))), y = lerp(S9SPOT[1], BIG[1], k * k), h = lerp(S9SPOT[2], BIG[2], eio(k));
+  const sq = k < 1 ? -.06 * Math.sin(Math.PI * k) : land < .18 ? .14 * Math.sin(Math.PI * land / .18) : 0;
+  chavz(t, x, y, h, { sq, pose: t < T.back + .55 ? 'point-up' : 'default' });
+}
+
+// ============================================================ captions (brand: violet pill, Poppins, yellow chip on the spoken word)
+const FIX = { rila: 'reel', karakter: 'character', hilahila: 'hila-hila', sakalang: 'saka lang', ok: 'okay', yan: "'yan", 'totoo...': 'totoo—', premiere: 'Premiere,' };
+const CW_ = (() => {
+  const w = WORDS.map(x => ({ ...x, d: x.word.trim() })), out = [];
+  for (let i = 0; i < w.length; i++) {
+    const x = w[i], key = x.d.toLowerCase().replace(/[,.?!]/g, '');
+    if (x.d.startsWith('-') && out.length) { const p = out[out.length - 1]; p.d += x.d; p.end = x.end; continue; }   // mag + -render, tuloy + -tuloy
+    if (key === 'cap' && w[i + 1]) { out.push({ ...x, d: 'CapCut.', end: w[i + 1].end }); i++; continue; }
+    if (key === 'ko' && out.length && out[out.length - 1].d === 'reel') { out.push({ ...x, d: 'ako…' }); continue; }
+    if (key === 'sa' && w[i + 1] && /^akin/.test(w[i + 1].d)) { out.push({ ...x, d: "sa'kin?", end: w[i + 1].end }); i++; continue; }
+    if (FIX[key] || FIX[x.d.toLowerCase()]) x.d = FIX[x.d.toLowerCase()] || FIX[key];
+    if (key === 'claude') x.d = x.d.replace('claude', 'Claude');
+    out.push(x);
+  }
+  return out;
+})();
+const CHUNKS = (() => {
+  const ch = []; let cur = [];
+  CW_.forEach((x, i) => { cur.push(x); const nx = CW_[i + 1], len = cur.map(c => c.d).join(' ').length;
+    if (!nx || /[.,?!…—:]$/.test(x.d) || nx.start - x.end > .25 || cur.length >= 3 || len > 16) { ch.push(cur); cur = []; } });
+  return ch.map((c, i) => ({ w: c, t0: c[0].start - .05, t1: ch[i + 1] ? ch[i + 1][0].start - .05 : Math.min(c[c.length - 1].end + .05, DUR - .12) }));
+})();
+const capTxt = d => d.toLowerCase().replace(/[.,!:…"“”—]/g, '');
+const CAPY = 1400, CS = 66;
+function subtitles(t) {
+  const c = CHUNKS.find(c => t >= c.t0 && t < c.t1); if (!c) return;
+  const k = eo(seg(t, c.t0, c.t0 + .1)), sc = .92 + .08 * k;
+  cx.save(); cx.font = `800 ${CS}px Pop`; cx.textBaseline = 'alphabetic';
+  const ws = c.w.map(x => capTxt(x.d)), sp = cx.measureText(' ').width + 22, wd = ws.map(x => cx.measureText(x).width);
+  const tw = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1), padX = 30, padY = 18, bh = CS + padY * 2;
+  cx.translate(W / 2, CAPY); cx.scale(sc, sc); cx.globalAlpha = k;
+  cx.fillStyle = 'rgba(140,124,240,.9)'; cx.beginPath(); cx.roundRect(-tw / 2 - padX, -bh / 2, tw + padX * 2, bh, 22); cx.fill();
+  let x = -tw / 2; const base = CS * .36;
+  ws.forEach((s, i) => { const w = c.w[i], live = t >= w.start - .03 && t < (c.w[i + 1] ? c.w[i + 1].start - .03 : c.t1);
+    if (live) { cx.fillStyle = GOLD; cx.beginPath(); cx.roundRect(x - 12, -CS * .62, wd[i] + 24, CS * 1.2, 12); cx.fill(); }
+    cx.fillStyle = live ? INK : PAPER; cx.fillText(s, x, base); x += wd[i] + sp; });
+  cx.restore();
+}
+const SUBS = CHUNKS.map(c => ({ t0: c.t0, t1: c.t1, text: c.w.map(x => x.d).join(' ') }));
+
+// ============================================================ timeline
+const SHOTS = [[0, T.s2, S1], [T.s2, T.s3, S2], [T.s3, T.s4, S3], [T.s4, T.s5, S4], [T.s5, T.s6, S5], [T.s6, T.s7, S6], [T.s7, T.s8, S7],
+  [T.s8, T.s9, S8], [T.s9, T.back, S9], [T.back, DUR + 1, S10]];
+const shotAt = t => SHOTS.find(s => t >= s[0] && t < s[1]) || SHOTS[SHOTS.length - 1];
+HITS.push([.84, 5], [2.32, 5], [3.92, 7], [5.18, 6], [6.16, 5], [6.4, 9], [8.3, 9], [10.66, 6], [11.62, 12], [14.36, 6], [16.94, 6], [17.98, 6],
+  [20.56, 12], [22.96, 8], [24.3, 5], [29.02, 8], [32.48, 5], [34.0, 6], [34.82, 7], [T.s7b, 12], [38.24, 6], [39.4, 7], [43.68, 6], [44.62, 6],
+  [45.48, 7], [45.94, 9], [47.14, 5], [47.44, 5], [48.16, 6]);
+for (const a of ACCS) HITS.push([a, 3]);
+
+const SOLO = new URLSearchParams(location.search).has('solo');   // lip-sync test: only Chavz talking, big, plain background
+function render(t) {
+  t = clamp(t, 0, DUR);
+  if (SOLO) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#E9E9E9'; cx.fillRect(0, 0, W, H); chavz(t, W / 2, 1500, 1200, { pose: 'default' }); return; }
+  const [sx, sy] = (t < .02 || t > DUR - .3) ? [0, 0] : shake(t);
+  cx.setTransform(1, 0, 0, 1, sx, sy);
+  shotAt(t)[2](t);
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  subtitles(t);
+  cx.globalCompositeOperation = 'multiply'; cx.globalAlpha = .45; cx.drawImage(fibre, 0, 0); cx.globalAlpha = 1;
+  cx.globalCompositeOperation = 'source-over';
+}
+
+// ============================================================ events (sound cues)
+const EV = []; const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(4), type, ...o });
+ev(.84, 'stamp', { g: .7 }); ev(1.3, 'marker', { d: .2 }); ev(2.32, 'stamp', { g: .7 }); ev(2.85, 'marker', { d: .2 }); ev(3.4, 'wipe'); ev(3.92, 'slam', { g: .8 }); ev(5.18, 'stamp', { g: .8 });
+ev(T.s2, 'cut'); ev(6.16, 'stamp', { g: .6 }); ev(6.4, 'slam', { g: .9 }); ev(7.34, 'type', { g: .5 }); ev(8.3, 'slam', { g: 1 }); ev(8.4, 'paper');
+ev(T.s3, 'cut'); ev(9.3, 'type'); ev(10.28, 'stamp', { g: .6 }); ev(10.66, 'slam', { g: .8 }); ev(11.62, 'slam', { g: 1 }); ev(12.62, 'type', { g: .5 });
+ev(T.s4, 'cut'); ev(14.36, 'slam', { g: .8 }); ev(SQ0, 'morph'); ev(16.94, 'slam', { g: .8 }); ev(17.98, 'slam', { g: .8 }); ev(19.2, 'wipe'); ev(19.78, 'stamp', { g: .7 }); ev(20.56, 'slam', { g: 1 });
+ev(T.s5, 'cut'); ev(21.4, 'type', { g: .5 }); ev(22.96, 'slam', { g: .9 }); ev(23.9, 'type', { g: .4 }); ev(SQ1 - .45, 'morph'); ev(24.3, 'grow'); ev(25.12, 'type', { g: .4 }); ev(25.5, 'whip');
+ev(T.s6, 'cut'); ev(26.42, 'stamp', { g: .6 }); ev(26.9, 'marker', { d: .6 }); ev(27.88, 'type', { g: .5 }); ev(29.02, 'paper'); ev(29.02, 'slam', { g: .7 }); ev(29.86, 'shutter'); ev(31.08, 'marker', { d: .4 });
+ev(T.s7, 'cut'); ev(32.48, 'stamp', { g: .7 }); ev(34.0, 'slam', { g: .8 }); ev(34.02, 'render', { d: .7 }); ev(34.82, 'paper'); ev(34.82, 'stamp', { g: .8 }); ev(35.3, 'marker', { d: .4 });
+ev(T.s7b, 'slam', { g: 1 }); ev(38.24, 'stamp', { g: .8 });
+ev(T.s8, 'cut'); ev(39.22, 'stamp', { g: .7 }); ev(39.4, 'slam', { g: .8 }); ev(39.9, 'marker', { d: .5 });
+ACCS.forEach((a, i) => ev(a, 'stripcut', { k: i })); ev(43.68, 'stamp', { g: .8 }); ev(44.62, 'stamp', { g: .8 }); ev(T.kw, 'cut'); ev(45.48, 'slam', { g: .8 }); ev(45.94, 'slam', { g: 1 });
+ev(T.s9, 'cut'); ev(47.14, 'stamp', { g: .6 }); ev(47.44, 'stamp', { g: .6 }); ev(48.16, 'slam', { g: .8 }); ev(49.62, 'whip'); ev(50.2, 'ding');
+ev(T.back, 'cut'); ev(T.back + .05, 'hop'); ev(T.back + .5, 'land');
+
+window.DUR = DUR; window.EV = EV; window.SUBS = SUBS; window.BEAT = BEAT; window.SQ = [SQ0, SQ1];
+window.render = render;
+window.TEXTS = t => { render(t); return []; };
+window.READY = true;
+render(+(new URLSearchParams(location.search).get('t') || 0));
+</script></body></html>

@@ -1,0 +1,732 @@
+[
+ {
+  "start": 0.0,
+  "end": 0.42,
+  "word": "Lahat"
+ },
+ {
+  "start": 0.42,
+  "end": 0.6,
+  "word": "ng"
+ },
+ {
+  "start": 0.6,
+  "end": 0.84,
+  "word": "reel"
+ },
+ {
+  "start": 0.84,
+  "end": 1.36,
+  "word": "ko"
+ },
+ {
+  "start": 1.36,
+  "end": 1.66,
+  "word": "gawa"
+ },
+ {
+  "start": 1.66,
+  "end": 1.86,
+  "word": "ni"
+ },
+ {
+  "start": 1.86,
+  "end": 2.56,
+  "word": "Claude."
+ },
+ {
+  "start": 2.78,
+  "end": 3.26,
+  "word": "Ipatakita"
+ },
+ {
+  "start": 3.26,
+  "end": 3.42,
+  "word": "ko"
+ },
+ {
+  "start": 3.42,
+  "end": 3.54,
+  "word": "sa"
+ },
+ {
+  "start": 3.54,
+  "end": 3.64,
+  "word": "'yo"
+ },
+ {
+  "start": 3.64,
+  "end": 3.84,
+  "word": "kung"
+ },
+ {
+  "start": 3.84,
+  "end": 4.34,
+  "word": "paano,"
+ },
+ {
+  "start": 4.68,
+  "end": 4.88,
+  "word": "step"
+ },
+ {
+  "start": 4.88,
+  "end": 5.14,
+  "word": "by"
+ },
+ {
+  "start": 5.14,
+  "end": 5.56,
+  "word": "step."
+ },
+ {
+  "start": 6.0,
+  "end": 6.26,
+  "word": "Una,"
+ },
+ {
+  "start": 6.78,
+  "end": 6.86,
+  "word": "i"
+ },
+ {
+  "start": 6.86,
+  "end": 7.28,
+  "word": "-download"
+ },
+ {
+  "start": 7.28,
+  "end": 7.52,
+  "word": "mo"
+ },
+ {
+  "start": 7.52,
+  "end": 7.72,
+  "word": "ang"
+ },
+ {
+  "start": 7.72,
+  "end": 8.12,
+  "word": "Claude"
+ },
+ {
+  "start": 8.12,
+  "end": 8.6,
+  "word": "Desktop"
+ },
+ {
+  "start": 8.6,
+  "end": 9.12,
+  "word": "App,"
+ },
+ {
+  "start": 9.4,
+  "end": 9.52,
+  "word": "hindi"
+ },
+ {
+  "start": 9.52,
+  "end": 9.68,
+  "word": "yung"
+ },
+ {
+  "start": 9.68,
+  "end": 10.2,
+  "word": "browser."
+ },
+ {
+  "start": 10.62,
+  "end": 11.24,
+  "word": "Pangalawa,"
+ },
+ {
+  "start": 11.52,
+  "end": 11.84,
+  "word": "gumawa"
+ },
+ {
+  "start": 11.84,
+  "end": 11.98,
+  "word": "ka"
+ },
+ {
+  "start": 11.98,
+  "end": 12.1,
+  "word": "ng"
+ },
+ {
+  "start": 12.1,
+  "end": 12.54,
+  "word": "folder"
+ },
+ {
+  "start": 12.54,
+  "end": 12.68,
+  "word": "sa"
+ },
+ {
+  "start": 12.68,
+  "end": 13.18,
+  "word": "computer"
+ },
+ {
+  "start": 13.18,
+  "end": 13.5,
+  "word": "mo."
+ },
+ {
+  "start": 13.86,
+  "end": 14.14,
+  "word": "Dito"
+ },
+ {
+  "start": 14.14,
+  "end": 14.58,
+  "word": "titira"
+ },
+ {
+  "start": 14.58,
+  "end": 15.06,
+  "word": "lahat"
+ },
+ {
+  "start": 15.06,
+  "end": 15.2,
+  "word": "ng"
+ },
+ {
+  "start": 15.2,
+  "end": 15.54,
+  "word": "reels"
+ },
+ {
+  "start": 15.54,
+  "end": 15.8,
+  "word": "mo."
+ },
+ {
+  "start": 16.18,
+  "end": 16.82,
+  "word": "Pangatlo,"
+ },
+ {
+  "start": 17.08,
+  "end": 17.44,
+  "word": "buksan"
+ },
+ {
+  "start": 17.44,
+  "end": 17.54,
+  "word": "mo"
+ },
+ {
+  "start": 17.54,
+  "end": 17.68,
+  "word": "si"
+ },
+ {
+  "start": 17.68,
+  "end": 18.2,
+  "word": "Claude,"
+ },
+ {
+  "start": 18.54,
+  "end": 18.78,
+  "word": "piliin"
+ },
+ {
+  "start": 18.78,
+  "end": 18.86,
+  "word": "ang"
+ },
+ {
+  "start": 18.86,
+  "end": 19.44,
+  "word": "folder"
+ },
+ {
+  "start": 19.44,
+  "end": 19.98,
+  "word": "at"
+ },
+ {
+  "start": 19.98,
+  "end": 20.28,
+  "word": "kaya"
+ },
+ {
+  "start": 20.28,
+  "end": 20.42,
+  "word": "na"
+ },
+ {
+  "start": 20.42,
+  "end": 20.54,
+  "word": "niyang"
+ },
+ {
+  "start": 20.54,
+  "end": 21.06,
+  "word": "magbasa"
+ },
+ {
+  "start": 21.06,
+  "end": 21.26,
+  "word": "at"
+ },
+ {
+  "start": 21.26,
+  "end": 21.72,
+  "word": "magsulat"
+ },
+ {
+  "start": 21.72,
+  "end": 21.86,
+  "word": "ng"
+ },
+ {
+  "start": 21.86,
+  "end": 22.22,
+  "word": "files"
+ },
+ {
+  "start": 22.22,
+  "end": 22.52,
+  "word": "mo."
+ },
+ {
+  "start": 22.84,
+  "end": 23.1,
+  "word": "Pero"
+ },
+ {
+  "start": 23.1,
+  "end": 23.5,
+  "word": "eto"
+ },
+ {
+  "start": 23.5,
+  "end": 23.64,
+  "word": "ang"
+ },
+ {
+  "start": 23.64,
+  "end": 24.24,
+  "word": "sekreto,"
+ },
+ {
+  "start": 24.56,
+  "end": 24.8,
+  "word": "may"
+ },
+ {
+  "start": 24.8,
+  "end": 25.34,
+  "word": "library"
+ },
+ {
+  "start": 25.34,
+  "end": 25.58,
+  "word": "na"
+ },
+ {
+  "start": 25.58,
+  "end": 26.08,
+  "word": "Lemmo"
+ },
+ {
+  "start": 26.08,
+  "end": 26.74,
+  "word": "Opuskar."
+ },
+ {
+  "start": 26.74,
+  "end": 27.66,
+  "word": "66"
+ },
+ {
+  "start": 27.66,
+  "end": 28.02,
+  "word": "na"
+ },
+ {
+  "start": 28.02,
+  "end": 28.28,
+  "word": "video"
+ },
+ {
+  "start": 28.28,
+  "end": 28.8,
+  "word": "styles."
+ },
+ {
+  "start": 29.4,
+  "end": 30.0,
+  "word": "Watercolor,"
+ },
+ {
+  "start": 30.24,
+  "end": 30.64,
+  "word": "pixel"
+ },
+ {
+  "start": 30.64,
+  "end": 30.98,
+  "word": "game,"
+ },
+ {
+  "start": 31.24,
+  "end": 31.84,
+  "word": "hologram,"
+ },
+ {
+  "start": 32.1,
+  "end": 32.38,
+  "word": "kahit"
+ },
+ {
+  "start": 32.38,
+  "end": 32.56,
+  "word": "ano."
+ },
+ {
+  "start": 33.04,
+  "end": 33.52,
+  "word": "Ibibigay"
+ },
+ {
+  "start": 33.52,
+  "end": 33.66,
+  "word": "ko"
+ },
+ {
+  "start": 33.66,
+  "end": 33.76,
+  "word": "lang"
+ },
+ {
+  "start": 33.76,
+  "end": 33.88,
+  "word": "ang"
+ },
+ {
+  "start": 33.88,
+  "end": 34.16,
+  "word": "link"
+ },
+ {
+  "start": 34.16,
+  "end": 34.32,
+  "word": "ng"
+ },
+ {
+  "start": 34.32,
+  "end": 34.7,
+  "word": "video"
+ },
+ {
+  "start": 34.7,
+  "end": 34.82,
+  "word": "na"
+ },
+ {
+  "start": 34.82,
+  "end": 35.08,
+  "word": "gusto"
+ },
+ {
+  "start": 35.08,
+  "end": 35.22,
+  "word": "kong"
+ },
+ {
+  "start": 35.22,
+  "end": 35.48,
+  "word": "pag"
+ },
+ {
+  "start": 35.48,
+  "end": 35.88,
+  "word": "-aralan."
+ },
+ {
+  "start": 36.32,
+  "end": 36.8,
+  "word": "Babasahin"
+ },
+ {
+  "start": 36.8,
+  "end": 36.96,
+  "word": "ni"
+ },
+ {
+  "start": 36.96,
+  "end": 37.18,
+  "word": "Claude"
+ },
+ {
+  "start": 37.18,
+  "end": 37.38,
+  "word": "ang"
+ },
+ {
+  "start": 37.38,
+  "end": 37.62,
+  "word": "buong"
+ },
+ {
+  "start": 37.62,
+  "end": 38.18,
+  "word": "script,"
+ },
+ {
+  "start": 38.6,
+  "end": 38.9,
+  "word": "gagawa"
+ },
+ {
+  "start": 38.9,
+  "end": 39.08,
+  "word": "kami"
+ },
+ {
+  "start": 39.08,
+  "end": 39.24,
+  "word": "ng"
+ },
+ {
+  "start": 39.24,
+  "end": 39.66,
+  "word": "sariling"
+ },
+ {
+  "start": 39.66,
+  "end": 40.34,
+  "word": "versyon,"
+ },
+ {
+  "start": 40.54,
+  "end": 40.66,
+  "word": "at"
+ },
+ {
+  "start": 40.66,
+  "end": 40.84,
+  "word": "siya"
+ },
+ {
+  "start": 40.84,
+  "end": 40.94,
+  "word": "na"
+ },
+ {
+  "start": 40.94,
+  "end": 41.12,
+  "word": "ang"
+ },
+ {
+  "start": 41.12,
+  "end": 41.58,
+  "word": "pipili"
+ },
+ {
+  "start": 41.58,
+  "end": 41.8,
+  "word": "ng"
+ },
+ {
+  "start": 41.8,
+  "end": 42.14,
+  "word": "bagay"
+ },
+ {
+  "start": 42.14,
+  "end": 42.32,
+  "word": "na"
+ },
+ {
+  "start": 42.32,
+  "end": 42.64,
+  "word": "style."
+ },
+ {
+  "start": 43.12,
+  "end": 43.2,
+  "word": "Siya"
+ },
+ {
+  "start": 43.2,
+  "end": 43.38,
+  "word": "na"
+ },
+ {
+  "start": 43.38,
+  "end": 43.48,
+  "word": "rin"
+ },
+ {
+  "start": 43.48,
+  "end": 43.64,
+  "word": "ang"
+ },
+ {
+  "start": 43.64,
+  "end": 44.18,
+  "word": "boses,"
+ },
+ {
+  "start": 44.46,
+  "end": 44.98,
+  "word": "animation"
+ },
+ {
+  "start": 44.98,
+  "end": 45.36,
+  "word": "at"
+ },
+ {
+  "start": 45.36,
+  "end": 45.84,
+  "word": "captions"
+ },
+ {
+  "start": 45.84,
+  "end": 46.14,
+  "word": "na"
+ },
+ {
+  "start": 46.14,
+  "end": 46.48,
+  "word": "sabay"
+ },
+ {
+  "start": 46.48,
+  "end": 46.64,
+  "word": "sa"
+ },
+ {
+  "start": 46.64,
+  "end": 46.92,
+  "word": "bawat"
+ },
+ {
+  "start": 46.92,
+  "end": 47.36,
+  "word": "salita."
+ },
+ {
+  "start": 47.78,
+  "end": 47.92,
+  "word": "At"
+ },
+ {
+  "start": 47.92,
+  "end": 48.06,
+  "word": "ang"
+ },
+ {
+  "start": 48.06,
+  "end": 48.38,
+  "word": "huling"
+ },
+ {
+  "start": 48.38,
+  "end": 48.86,
+  "word": "trick,"
+ },
+ {
+  "start": 49.2,
+  "end": 49.72,
+  "word": "ginagawa"
+ },
+ {
+  "start": 49.72,
+  "end": 49.92,
+  "word": "niyang"
+ },
+ {
+  "start": 49.92,
+  "end": 50.36,
+  "word": "loop."
+ },
+ {
+  "start": 50.72,
+  "end": 50.86,
+  "word": "Yung"
+ },
+ {
+  "start": 50.86,
+  "end": 51.2,
+  "word": "huling"
+ },
+ {
+  "start": 51.2,
+  "end": 51.58,
+  "word": "frame,"
+ },
+ {
+  "start": 51.86,
+  "end": 52.32,
+  "word": "kapareho"
+ },
+ {
+  "start": 52.32,
+  "end": 52.42,
+  "word": "ng"
+ },
+ {
+  "start": 52.42,
+  "end": 52.8,
+  "word": "unang"
+ },
+ {
+  "start": 52.8,
+  "end": 53.28,
+  "word": "frame."
+ },
+ {
+  "start": 53.5,
+  "end": 53.68,
+  "word": "Kaya"
+ },
+ {
+  "start": 53.68,
+  "end": 53.94,
+  "word": "hindi"
+ },
+ {
+  "start": 53.94,
+  "end": 54.08,
+  "word": "mo"
+ },
+ {
+  "start": 54.08,
+  "end": 54.76,
+  "word": "napapansin"
+ },
+ {
+  "start": 54.76,
+  "end": 55.08,
+  "word": "na"
+ },
+ {
+  "start": 55.08,
+  "end": 55.64,
+  "word": "umulit"
+ },
+ {
+  "start": 55.64,
+  "end": 55.82,
+  "word": "na"
+ },
+ {
+  "start": 55.82,
+  "end": 56.18,
+  "word": "pala."
+ },
+ {
+  "start": 56.18,
+  "end": 56.9,
+  "word": "Kasi."
+ }
+]

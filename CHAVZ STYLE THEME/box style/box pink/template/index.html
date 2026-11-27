@@ -1,0 +1,762 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mahal · box pink</title>
+<style>
+@font-face{font-family:Osw;src:url('fonts/Oswald[wght].ttf') format('truetype');font-weight:200 700}
+@font-face{font-family:Mono;src:url(fonts/SpaceMono-Bold.ttf) format('truetype');font-weight:700}
+@font-face{font-family:Pop;src:url(fonts/Poppins-ExtraBold.ttf) format('truetype');font-weight:800}
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf) format('truetype');font-weight:400}
+@font-face{font-family:Bebas;src:url(fonts/BebasNeue-Regular.ttf) format('truetype');font-weight:400}
+@font-face{font-family:BigS;src:url(fonts/BigShoulders.ttf) format('truetype');font-weight:100 900}
+@font-face{font-family:PlayI;src:url(fonts/PlayfairItalic.ttf) format('truetype');font-weight:400 900}
+@font-face{font-family:Play;src:url(fonts/Playfair.ttf) format('truetype');font-weight:400 900}
+@font-face{font-family:BarI;src:url(fonts/BarlowCond-XBI.ttf) format('truetype');font-weight:800}
+@font-face{font-family:Hand;src:url('fonts/Caveat[wght].ttf') format('truetype');font-weight:400 700}
+html,body{margin:0;background:#141210;overflow:hidden}
+canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { clamp, lerp, seg, eo, ei, eio, ss, back, hash, mulberry } from '/core/lib.js';
+
+// ============================================================ grid, palette, timeline
+const DUR = 55.6, BARS = 23, BEAT = DUR / (BARS * 4);          // 97.53 BPM, beat 0.6152 s; the film is 23 whole bars
+const snap = t => Math.round(t / BEAT) * BEAT;
+// colour themes: accent (bands, blocks), dark, light, pop (hero-word border, caption chip). ?theme=<name>; default = box violet
+const THEMES = { violet: ['#9A8BF2', '#111111', '#FFFFFF', '#FFD23F'], teal: ['#1FB5A5', '#111111', '#FFFFFF', '#FF7A59'],
+  pink: ['#FF7EB6', '#111111', '#FFFFFF', '#D6FF3A'], sky: ['#4FA8FF', '#111111', '#FFFFFF', '#FFA51F'],
+  emerald: ['#1E9E6A', '#14110D', '#F7F1E3', '#FFC83D'], navy: ['#4A63FF', '#0E1433', '#FFFFFF', '#FFE04A'],
+  // variations of the original kino look (warm printed footage = 5th field 'warm')
+  kclassic: ['#D52B1E', '#141210', '#EDE4D0', '#FFD23F', 'warm'], knoir: ['#C8102E', '#0A0A0A', '#F4F1EA', '#F2C14E'],
+  ksepia: ['#C4622D', '#2B1E14', '#F1E3C6', '#FFD23F', 'warm'], kredviolet: ['#D52B1E', '#141210', '#EDE4D0', '#B9AEFF', 'warm'],
+  kmustard: ['#E0A526', '#141210', '#EDE4D0', '#FF5A36', 'warm'] };
+// design systems (?design=name): palette, display font, hero-word effect and captions all change together
+const DESIGNS = {
+  poster:     { pal: ['#2B4BF2', '#111111', '#F3EFE6', '#FF5C39'], font: 'Anton', wt: 400, k: .98, hero: 'offset',
+    cap: { font: 'Anton', wt: 400, size: 62, bg: '#111111', fg: '#F3EFE6', act: 'color', ac: '#FF5C39', upper: true, tick: '#2B4BF2' } },
+  cinema:     { pal: ['#D98B0B', '#0D0D0D', '#F5F1E8', '#FFB938', 'warm'], font: 'Bebas', wt: 400, k: 1.08, hero: 'glow',
+    cap: { font: 'Bebas', wt: 400, size: 70, fg: '#FFFFFF', act: 'underline', ac: '#FFB938', upper: true, shadow: true } },
+  industrial: { pal: ['#FF6B1A', '#1A1A1A', '#E6E3DC', '#FF6B1A'], font: 'BigS', wt: 900, k: 1.0, hero: 'hollow',
+    cap: { font: 'BigS', wt: 900, size: 68, bg: '#FF6B1A', fg: '#1A1A1A', act: 'invert', ac: '#1A1A1A', upper: true, rot: -.015 } },
+  editorial:  { pal: ['#B3001B', '#161616', '#FAF7F0', '#B3001B', 'warm'], font: 'PlayI', wt: 900, k: .78, hero: 'swash',
+    cap: { font: 'Play', wt: 700, size: 52, bg: '#FAF7F0', fg: '#161616', act: 'color', ac: '#B3001B', rule: '#B3001B', keep: true } },
+  sport:      { pal: ['#FF2E88', '#0B0B0B', '#FFFFFF', '#C6FF00'], font: 'BarI', wt: 800, k: 1.05, hero: 'offset', edge: true,
+    cap: { font: 'BarI', wt: 800, size: 70, bg: '#0B0B0B', fg: '#FFFFFF', act: 'color', ac: '#C6FF00', upper: true, skew: -.22 } },
+};
+const DS = DESIGNS[new URLSearchParams(location.search).get('design') || 'sport'] || null;   // box pink template: sport design by default (?design=none for the plain look)
+const _TH = DS ? DS.pal : THEMES[new URLSearchParams(location.search).get('theme')] || THEMES.violet;
+const [RED, INK, PAPER, YEL] = _TH, AS = _TH[4] === 'warm' ? 'assets-warm' : 'assets';
+const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
+const TH = -18 * Math.PI / 180;
+const W = 1920, H = 1080, CFPS = 24;
+const T = { mahal: 5.06, strips: 8.86, deep: 11.44, grid: 13.74, pera: 18.36, oras: 19.82, pas: 20.9, pag: 22.36,
+  bahay: 24.92, kain: 28.12, acc: 31.32, tower: 37.34, ako: 43.52, three: 46.30, silence: 50.24, result: 50.54, back: 55.30 };
+const SQ0 = snap(38.3), SQ1 = snap(44.3);                     // square head: on, off (both on a beat)
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+
+// ============================================================ assets
+const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { console.warn('missing ' + src); r(null); }; i.src = src; });
+const CLIPS = await (await fetch(`${AS}/clips.json`)).json();
+const WORDS = await (await fetch('voice/words.json')).json();
+const A = { clip: {}, ph: {}, spr: {}, mouth: {} };
+const jobs = [];
+for (const [k, m] of Object.entries(CLIPS)) { A.clip[k] = new Array(m.n); for (let i = 0; i < m.n; i++) jobs.push(img(`${AS}/${k}/${String(i).padStart(3, '0')}.jpg`).then(x => A.clip[k][i] = x)); }
+for (const k of ['jeep1', 'jeep2', 'terraces', 'sinigang', 'skyline', 'tricycle', 'sarisari']) jobs.push(img(`${AS}/ph_${k}.jpg`).then(x => A.ph[k] = x));
+const POSES = ['default', 'point', 'cheer', 'shh', 'thumbs'], MOUTHS = ['closed', 'small', 'open', 'wide', 'round'];
+for (const p of POSES) for (const b of ['base', 'blink']) jobs.push(img(`chavz/${p}/${b}_s.png`).then(x => A.spr[p + b] = x));
+for (const m of MOUTHS) jobs.push(img(`chavz/swaps/${m}_s.png`).then(x => A.mouth[m] = x));
+// Chavz library (SPRITEBRAIN character/library → tools/build_talk_frames.py): one scale, a standing Chavz = 1000 px
+const LIBF = await (await fetch('chavz2/frames.json')).json();
+const RMOUTH = ['rest', 'mbp', 'small', 'ee', 'ah', 'oh', 'oo', 'fv', 'l', 'mid'];
+A.talk = {}; A.pose = {};
+for (const m of RMOUTH) for (const e of ['open', 'blink']) jobs.push(img(`chavz2/talk/${m}_${e}.png`).then(x => A.talk[m + e] = x));
+for (const n of Object.keys(LIBF.poses)) jobs.push(img(`chavz2/poses/${n}.png`).then(x => A.pose[n] = x));
+const CUES = (await (await fetch('voice/mouth-taglish-v3.json')).json()).mouthCues;   // Taglish letter-by-letter lip-sync (tools/taglish_lipsync.py); Rhubarb kept in mouth-cues.json
+await Promise.all(jobs);
+for (const w of ['700', '600', '500', '300']) await document.fonts.load(`${w} 100px Osw`);
+await document.fonts.load('700 20px Mono'); await document.fonts.load('800 58px Pop'); await document.fonts.load('600 60px Hand');
+for (const f of ['400 80px Anton', '400 80px Bebas', '900 80px BigS', '900 80px PlayI', '700 50px Play', '800 80px BarI']) await document.fonts.load(f);
+
+// the sprite as a photomontage cut-out: a paper border dilated around the real art (drawn once per pose)
+const BP = 18;
+function bordered(im, rad = 12) {
+  const c = document.createElement('canvas'); c.width = im.width + BP * 2; c.height = im.height + BP * 2; const g = c.getContext('2d');
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; g.drawImage(im, BP + Math.cos(a) * rad, BP + Math.sin(a) * rad); }
+  g.globalCompositeOperation = 'source-in'; g.fillStyle = PAPER; g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = 'source-over'; g.drawImage(im, BP, BP); return c;
+}
+const CUT = {}; for (const k of Object.keys(A.spr)) CUT[k] = bordered(A.spr[k]);
+const CUT2 = {};   // library frames with the same white cut-out border (radius scaled to the 1000-px frames)
+for (const k of Object.keys(A.talk)) CUT2['t:' + k] = bordered(A.talk[k], 16);
+for (const k of Object.keys(A.pose)) CUT2['p:' + k] = bordered(A.pose[k], 16);
+
+// paper fibre
+const fibre = document.createElement('canvas'); fibre.width = W; fibre.height = H;
+{ const f = fibre.getContext('2d'), d = f.createImageData(W, H), r = mulberry(1954);
+  for (let i = 0; i < W * H; i++) { const v = 235 + r() * 20 - (r() < .002 ? 60 : 0); d.data[i * 4] = v; d.data[i * 4 + 1] = v; d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; }
+  f.putImageData(d, 0, 0); }
+
+// ============================================================ helpers
+const fno = t => Math.floor(t * 30 + 1e-6);
+// usable range of each clip (s), so no shot crosses a cut in the source
+const RANGE = { fiesta: [0, 1.85], bottling: [0, 1.25], bedside: [.85, 3], arrive: [0, 1.55], table: [.65, 3], rice: [0, .8], tired: [.95, 2.5] };
+function clip(name, lt, speed = 1) {
+  const fr = A.clip[name]; if (!fr) return null; const n = fr.length;
+  const [a, b] = RANGE[name] || [0, n / CFPS], i0 = Math.floor(a * CFPS), i1 = Math.max(i0 + 1, Math.floor(b * CFPS) - 1);
+  const p = (i1 - i0) * 2; let i = Math.floor(Math.max(0, lt) * speed * CFPS + 1e-6) % p; if (i > i1 - i0) i = p - i;
+  return fr[clamp(i0 + i, 0, n - 1)];
+}
+function cover(im, x, y, w, h, fx = .5, fy = .5, zoom = 1) {
+  if (!im) { cx.fillStyle = '#555'; cx.fillRect(x, y, w, h); return; }
+  const s = Math.max(w / im.width, h / im.height) * zoom, dw = im.width * s, dh = im.height * s;
+  const ox = clamp(x + w / 2 - fx * dw, x + w - dw, x), oy = clamp(y + h / 2 - fy * dh, y + h - dh, y);
+  cx.drawImage(im, ox, oy, dw, dh);
+}
+function poly(pts) { cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath(); }
+function withClip(pts, fn) { cx.save(); poly(pts); cx.clip(); fn(); cx.restore(); }
+function band(x, y, L, T_, a, fill) { cx.save(); cx.translate(x, y); cx.rotate(a); cx.fillStyle = fill; cx.fillRect(-L / 2, -T_ / 2, L, T_); cx.restore(); }
+const slam = (t, t0, d = .12) => 1 - eo(seg(t, t0, t0 + d));
+const on = (t, t0) => t >= t0;
+function txt(s, x, y, o = {}) {
+  let size = o.size || 60, font = o.font || 'Osw', wt = o.wt || 700;
+  if (DS && font === 'Osw') { font = DS.font; wt = DS.wt; size *= DS.k; }
+  cx.save(); cx.translate(x, y); cx.rotate(o.ang || 0); if (o.alpha != null) cx.globalAlpha = o.alpha;
+  cx.font = `${wt} ${size}px ${font}`; cx.textBaseline = 'alphabetic'; cx.letterSpacing = (o.ls || 0) + 'px';
+  const tw = cx.measureText(s).width, asc = size * (font === 'Hand' ? .7 : .8), desc = size * (font === 'Hand' ? .25 : .04);
+  const ax = o.align === 'right' ? -tw : o.align === 'center' ? -tw / 2 : 0, pad = o.pad ?? 0;
+  if (o.bg) { cx.fillStyle = o.bg; cx.fillRect(ax - pad, -asc - pad, tw + pad * 2, asc + desc + pad * 2); }
+  const hero = o.halo && DS ? DS.hero : o.halo ? 'halo' : null, fc = o.fill || INK;
+  const light = c => c === PAPER || c === YEL || c === '#FFFFFF', edge = (c, dx = 0, dy = 0) => { if (DS && DS.edge && light(c) && !(o.bg && !light(o.bg)) && !darkBehind(ax + dx, dy, tw, size)) { cx.lineJoin = 'round'; cx.lineWidth = Math.max(5, size * .075); cx.strokeStyle = INK; cx.strokeText(s, ax + dx, dy); } };   // bold black edge on light words (Teng 2026-11-12: make it obvious)
+  if (hero === 'offset') { edge(YEL, size * .05, size * .05); cx.fillStyle = YEL; cx.fillText(s, ax + size * .05, size * .05); }
+  if (hero === 'hollow') { cx.fillStyle = YEL; cx.fillText(s, ax + size * .045, size * .045); }
+  if (hero === 'glow') { cx.save(); cx.shadowColor = YEL; cx.shadowBlur = size * .22; cx.fillStyle = fc; cx.fillText(s, ax, 0); cx.fillText(s, ax, 0); cx.restore(); }
+  if (hero === 'halo') { const g = Math.max(4, size * .035), l = Math.max(3, size * .022); cx.lineJoin = 'round';
+    cx.lineWidth = (g + l) * 2; cx.strokeStyle = YEL; cx.strokeText(s, ax, 0); cx.lineWidth = g * 2; cx.strokeStyle = (o.fill || INK) === PAPER ? INK : PAPER; cx.strokeText(s, ax, 0); }
+  if (hero === 'hollow') { cx.lineWidth = Math.max(3, size * .03); cx.strokeStyle = fc; cx.lineJoin = 'round'; cx.strokeText(s, ax, 0); }
+  else {
+    if ((hero === 'swash' || hero === 'glow') && fc === PAPER) { cx.lineJoin = 'round'; cx.lineWidth = Math.max(4, size * .05); cx.strokeStyle = INK; cx.strokeText(s, ax, 0); }   // light word stays readable on a light band
+    edge(fc); cx.fillStyle = fc; cx.fillText(s, ax, 0);
+  }
+  if (hero === 'swash') { cx.strokeStyle = YEL; cx.lineWidth = Math.max(5, size * .045); cx.lineCap = 'round'; cx.beginPath();
+    cx.moveTo(ax - size * .05, size * .16); cx.quadraticCurveTo(ax + tw * .5, size * .30, ax + tw * 1.03, size * .06); cx.stroke(); }
+  cx.restore();
+  return { x0: x + ax - pad, x1: x + ax + tw + pad, y0: y - asc - pad, y1: y + desc + pad, w: tw };
+}
+function darkBehind(x0, y, w, size) {   // samples 5 points under the word, in the current (rotated) text space
+  const m = cx.getTransform(), pts = [[.1, -.4], [.5, -.4], [.9, -.4], [.3, -.15], [.7, -.65]];
+  let L = 0;
+  for (const [u, v] of pts) { const px = m.a * (x0 + u * w) + m.c * (v * size) + m.e, py = m.b * (x0 + u * w) + m.d * (v * size) + m.f;
+    const d = cx.getImageData(clamp(Math.round(px), 0, W - 1), clamp(Math.round(py), 0, H - 1), 1, 1).data; L += (.2126 * d[0] + .7152 * d[1] + .0722 * d[2]) / 255; }
+  return L / pts.length < .22;
+}
+const measure = (s, size, wt = 700, font = 'Osw', ls = 0) => { if (DS && font === 'Osw') { font = DS.font; wt = DS.wt; size *= DS.k; } cx.save(); cx.font = `${wt} ${size}px ${font}`; cx.letterSpacing = ls + 'px'; const w = cx.measureText(s).width; cx.restore(); return w; };
+function tag(s, x, y, o = {}) { if (/^(PHOTO|PHOTOS|FILM|FILMS|B-ROLL)/.test(s)) return;   // no source names on screen (Teng 2026-11-12); credits live in CREDITS / the post caption
+  txt(s, x, y, { font: 'Mono', wt: 700, size: o.size || 17, fill: o.fill || PAPER, bg: o.bg || INK, pad: 6, ang: o.ang || 0, ls: 1, align: o.align }); }
+function flicker(t, x, y, w, h, k = .05) { const f = hash(fno(t) * 3.1) - .5; cx.fillStyle = f > 0 ? `rgba(237,228,208,${f * k})` : `rgba(20,18,16,${-f * k})`; cx.fillRect(x, y, w, h); }
+function flash(t, t0, x = 0, y = 0, w = W, h = H, a = .6) { if (t >= t0 && t < t0 + 1.5 / 30) { cx.fillStyle = `rgba(237,228,208,${a})`; cx.fillRect(x, y, w, h); } }
+function slant(x0, x1, yTop, yBot, a = TH) { const k = Math.tan(a); return [[x0, yTop + k * (x0 - x1)], [x1, yTop], [x1, yBot], [x0, yBot + k * (x0 - x1)]]; }
+function rectRot(x, y, w, h, a) { const c = Math.cos(a), s = Math.sin(a), hw = w / 2, hh = h / 2; return [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [x + u * c - v * s, y + u * s + v * c]); }
+function frameWin(pts, fill = INK, lw = 6) { cx.save(); poly(pts); cx.lineWidth = lw; cx.strokeStyle = fill; cx.stroke(); cx.restore(); }
+function marker(x0, x1, y, h, k, ang = 0) {        // red highlighter in multiply over a line of text
+  if (k <= 0) return; cx.save(); cx.translate(x0, y); cx.rotate(ang); cx.globalCompositeOperation = 'multiply'; cx.globalAlpha = .85;
+  cx.fillStyle = RED; cx.fillRect(0, -h / 2, (x1 - x0) * k, h); cx.restore();
+}
+function ellipse(x, y, rx, ry, k, ang = -.08, lw = 7) {   // a hand-drawn red ellipse, drawn over k
+  if (k <= 0) return; cx.save(); cx.translate(x, y); cx.rotate(ang); cx.strokeStyle = RED; cx.lineWidth = lw; cx.lineCap = 'round';
+  cx.beginPath(); const a0 = -2.2, a1 = a0 + (Math.PI * 2 + .35) * k;
+  for (let a = a0; a <= a1; a += .04) { const w = 1 + .04 * Math.sin(a * 3); const px = Math.cos(a) * rx * w, py = Math.sin(a) * ry * w; a === a0 ? cx.moveTo(px, py) : cx.lineTo(px, py); }
+  cx.stroke(); cx.restore();
+}
+const HITS = [];
+function shake(t) { let x = 0, y = 0; for (const [th, amp] of HITS) { const d = t - th; if (d < 0 || d > .35) continue; const e = Math.exp(-d * 14) * amp; x += Math.sin(d * 90) * e; y += Math.cos(d * 77) * e * .7; } return [x, y]; }
+const WIPES = [T.mahal, T.kain, T.back];
+function wipeAt(t) { for (const w0 of WIPES) if (t >= w0 - .25 && t < w0) return [w0, (t - (w0 - .25)) / .25]; return null; }
+const WIPE_A = 72 * Math.PI / 180, wipeFront = p => lerp(-700, W + 700, eio(p));
+function wipeRegion(xc) { const dx = Math.cos(WIPE_A) / Math.sin(WIPE_A) * H / 2; return [[xc + dx, 0], [W + 2000, 0], [W + 2000, H], [xc - dx, H]]; }
+
+// ============================================================ Chavz (Teng's real sprite), lip-sync from the voice
+function viseme(t) {
+  if (t < .06 || t > DUR - .05) return null;
+  for (const w of WORDS) {
+    if (t < w.start - .02 || t > w.end + .02) continue;
+    const k = (t - w.start) / Math.max(.08, w.end - w.start), s = w.word.toLowerCase().replace(/[^a-z]/g, '');
+    if (!s) return 'small'; const ch = s[Math.min(s.length - 1, Math.floor(k * s.length))];
+    if ('mbp'.includes(ch)) return 'closed'; if ('ou'.includes(ch)) return 'round'; if ('ie'.includes(ch)) return 'wide'; if (ch === 'a') return 'open';
+    return k % .25 < .12 ? 'small' : 'open';
+  }
+  return null;
+}
+function mouthAt(t) {
+  if (t < .06 || t > DUR - .06) return 'rest';
+  let lo = 0, hi = CUES.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (CUES[mid].start <= t) lo = mid; else hi = mid - 1; }
+  const c = CUES[lo]; if (!c || t >= c.end) return 'rest';
+  if (RMOUTH.includes(c.value)) return c.value;
+  return { A: 'mbp', B: 'ee', C: 'small', D: 'ah', E: 'oh', F: 'oo', G: 'fv', H: 'l', X: 'rest' }[c.value] || 'rest';
+}
+// gestures from the library on key words (while Chavz is otherwise just talking)
+const GEST = [[1.34, 1.95, 'point-up'], [2.58, 3.2, 'counting'], [7.54, 8.25, 'surprised'], [9.68, 10.4, 'thinking'],
+  [14.46, 15.1, 'heart'], [16.56, 17.2, 'point-you'], [18.82, 19.45, 'shrug'], [20.14, 20.7, 'explain'], [21.12, 21.8, 'sad'],
+  [22.44, 23.1, 'wave'], [26.22, 26.9, 'sad'], [28.88, 29.5, 'explain'], [30.16, 30.9, 'eat'], [44.58, 45.2, 'heart'],
+  [46.42, 47.0, 'counting'], [47.40, 48.0, 'walk'], [49.30, 50.0, 'laugh'], [51.74, 52.4, 'heart'], [53.04, 53.6, 'explain']];   // short: the mouth only talks in the talking frames
+const gestAt = t => { for (const [a, b, n] of GEST) if (t >= a && t < b) return n; return null; };
+const OLD2NEW = { point: 'point-up', cheer: 'jump', thumbs: 'point-you' };
+const blinkAt = t => t > .5 && t < DUR - .5 && (t % 3.37) < .12;
+// x, y = feet; h = display height. q = square-head amount 0..1
+const SPR = 1.4;   // Chavz bigger everywhere, so the audience knows us at once
+const CAPTOP = 1000 - (70 + 32) / 2 - 3;   // top edge of the caption box: Chavz stands on it, never behind it (Teng 2026-11-12)
+function chavz(t, x, y, h, o = {}) {
+  if (!o.free) y = Math.min(y, CAPTOP);   // pass free: true only for the full-screen big Chavz
+  h *= SPR;
+  let pose = o.pose || 'default';
+  if (pose !== 'shh' && !o.noGest) pose = gestAt(t) || pose;   // gestures win over the scene's own pose, except 'shh'
+  pose = OLD2NEW[pose] || pose;
+  const flip = o.flip ? -1 : 1, q = o.q || 0, op = o.op ?? 1, sq = o.sq || 0, m = mouthAt(t), eyes = blinkAt(t) ? 'blink' : 'open';
+  cx.save(); cx.globalAlpha = op;
+  const bodyOp = 1 - ss(clamp(q / .45)), sink = h * .35 * ss(clamp(q / .6));
+  if (bodyOp > .001) {
+    cx.save(); cx.globalAlpha = op * bodyOp; cx.translate(x, y + sink);
+    if (pose === 'shh') {                                               // old kit (no library pose for "shh")
+      const k = h / 720; cx.scale(flip * k * (1 + sq * .7), k * (1 - sq));
+      cx.fillStyle = 'rgba(20,18,16,.28)'; cx.beginPath(); cx.ellipse(0, -2, 130, 16, 0, 0, Math.PI * 2); cx.fill();
+      cx.drawImage(CUT['shh' + (eyes === 'blink' ? 'blink' : 'base')], -193.5 - BP, -708 - BP);
+    } else {
+      const im = pose === 'default' ? CUT2['t:' + m + eyes] : CUT2['p:' + pose] || CUT2['t:' + m + eyes];
+      const k = h / 1000; cx.scale(flip * k * (1 + sq * .7), k * (1 - sq));
+      cx.fillStyle = 'rgba(20,18,16,.28)'; cx.beginPath(); cx.ellipse(0, -2, 170, 20, 0, 0, Math.PI * 2); cx.fill();
+      cx.drawImage(im, -im.width / 2, -im.height + BP);                // anchor: feet = bottom centre
+    }
+    cx.restore();
+  }
+  if (q > 0) {                                                          // the square head (border = accent colour, real talking face inside)
+    const hs = h / 2, hx = x, hy = y - h * .72;
+    const e = ss(q), ts = hs * 1.25, s2 = lerp(hs, ts, e), pad = s2 * .07, S = s2 + pad * 2, r = s2 * .22;
+    const qx = lerp(hx, x, e), qy = lerp(hy, y - S / 2 - 3, e), fo = ss(clamp(q * 1.7));
+    cx.save(); cx.translate(qx, qy);
+    const rr = (w, hgt, rad) => { cx.beginPath(); cx.roundRect(-w / 2, -hgt / 2, w, hgt, rad); };
+    cx.globalAlpha = op * fo; cx.fillStyle = 'rgba(20,18,16,.35)'; rr(S, S, r + pad); cx.save(); cx.translate(6, 10); cx.fill(); cx.restore();
+    cx.fillStyle = PAPER; rr(S, S, r + pad); cx.fill();
+    cx.lineWidth = Math.max(4, s2 * .045); cx.strokeStyle = RED; rr(S - pad * .7, S - pad * .7, r + pad * .7); cx.stroke();
+    cx.globalAlpha = op; cx.save(); rr(s2, s2, r); cx.clip(); cx.fillStyle = `rgba(250,236,222,${fo})`; cx.fillRect(-s2 / 2, -s2 / 2, s2, s2);
+    const T2 = A.talk[m + eyes], hk = s2 / (LIBF.talk.head.chin * .92);   // head (hair → chin) fills the square
+    cx.drawImage(T2, -T2.width / 2 * hk, -s2 / 2 - LIBF.talk.head.chin * .04 * hk, T2.width * hk, T2.height * hk);
+    cx.restore(); cx.restore();
+  }
+  cx.restore();
+}
+// a hop between two feet points (arc), with squash on landing
+function hop(t, t0, d, p0, p1, hgt = 160) {
+  if (t < t0) return { x: p0[0], y: p0[1], sq: 0, air: false };
+  const k = seg(t, t0, t0 + d);
+  if (k < 1) return { x: lerp(p0[0], p1[0], k), y: lerp(p0[1], p1[1], k) - Math.sin(Math.PI * k) * hgt, sq: -.08 * Math.sin(Math.PI * k), air: true };
+  const l = t - (t0 + d); return { x: p1[0], y: p1[1], sq: l < .18 ? .16 * Math.sin(Math.PI * l / .18) : 0, air: false };
+}
+
+// ============================================================ S1 0–5.06 (and the loop's last frame): "Sa Tagalog…"
+const BAR = { x: 960, y: 820, T: 160 };
+const barTop = x => BAR.y + Math.tan(TH) * (x - BAR.x) - BAR.T / 2 / Math.cos(TH);
+const onBar = (x, d = 0) => [x - Math.sin(TH) * d, BAR.y + Math.tan(TH) * (x - BAR.x) + Math.cos(TH) * d];
+const S1X = 1765;
+function S1(t, tv = t, noSpr = false) {
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  const L = 70, R = 880, top = 46;
+  withClip([[L, top], [R, top], [R, barTop(R) - 26], [L, barTop(L) - 26]], () => {
+    cover(A.ph.skyline, L, top, R - L, barTop(L) - top, .55, .5, 1 + Math.min(t, 5.06) * .012);
+  });
+  tag('PHOTO · YZJAY 2024 · METRO MANILA, PHILIPPINES', R - 10, top + 30, { align: 'right' });
+  band(BAR.x, BAR.y, 3600, BAR.T, TH, RED);
+  band(BAR.x + 240, BAR.y + 158, 3600, 26, TH, INK);
+  const [bx, by] = onBar(210, 40); txt('SA TAGALOG ·', bx, by, { size: 104, fill: PAPER, ang: TH, ls: 6 });
+  const [ex, ey] = onBar(280, 148); txt('ISANG SALITA, DALAWANG KAHULUGAN', ex, ey, { font: 'Mono', size: 26, fill: INK, ang: TH, ls: 3 });
+  if (on(t, 1.34)) { const o = slam(t, 1.34, .1) * 900; txt('ISANG', 920 + o, 200, { size: 140, fill: INK }); }
+  if (on(t, 1.62)) { const o = slam(t, 1.62, .1) * 900; txt('SALITA', 924 + o, 318, { size: 100, fill: PAPER, bg: INK, pad: 10 }); }
+  if (on(t, 2.58)) { const o = slam(t, 2.58, .1) * 900; txt('2', 916 + o, 560, { size: 210, fill: RED }); }
+  if (on(t, 3.46)) { const o = slam(t, 3.46, .1) * 900; txt('KAHULUGAN', 1040 + o, 468, { size: 56, fill: PAPER, bg: RED, pad: 8 }); }
+  const pose = 'default';
+  if (!noSpr && t < 4.81) chavz(tv, BIG.x, BIG.y, BIG.h, { pose, flip: pose === 'point', free: true });   // the opening: Chavz big, stepping out in front of the band
+}
+
+// ============================================================ S2 5.06–8.86: MAHAL = LOVE + EXPENSIVE
+function S2(t) {
+  cx.fillStyle = INK; cx.fillRect(0, 0, W, H);
+  // A: LOVE — a red band rising left→right with a family window
+  if (on(t, 6.18)) {
+    const o = slam(t, 6.18, .14) * 2600, dx = -o * Math.cos(TH), dy = -o * Math.sin(TH);
+    band(860 + dx, 300 + dy, 3200, 190, TH, RED);
+    cx.save(); cx.translate(dx, dy);
+    const win = rectRot(470, 420, 520, 330, TH);
+    withClip(win, () => { cover(clip('table', t - 6.18), 470 - 330, 420 - 230, 660, 460, .5, .45, 1.05); flicker(t, 0, 0, W, H); });
+    frameWin(win, PAPER, 6);
+    const [lx, ly] = [980, 330]; txt('LOVE', lx, ly, { size: 120, fill: PAPER, ang: TH, ls: 8 });
+    txt('PAG-IBIG', lx + 20, ly + 50, { font: 'Mono', size: 22, fill: INK, ang: TH, ls: 3 });
+    tag('FILM · DINING TOGETHER · USA 1951', 250, 640, { ang: TH });
+    cx.restore();
+  }
+  // B: EXPENSIVE — a paper band falling the other way, with a work window
+  if (on(t, 7.54)) {
+    const o = slam(t, 7.54, .14) * 2600, a2 = -TH, dx = o * Math.cos(a2), dy = o * Math.sin(a2);
+    band(1060 + dx, 760 + dy, 3200, 190, a2, PAPER);
+    cx.save(); cx.translate(dx, dy);
+    const win = rectRot(1530, 620, 520, 330, a2);
+    withClip(win, () => { cover(clip('line', t - 7.54), 1530 - 330, 620 - 230, 660, 460, .5, .5, 1.05); flicker(t, 0, 0, W, H); });
+    frameWin(win, RED, 6);
+    txt('EXPENSIVE', 560, 690, { size: 120, fill: INK, ang: a2, ls: 8 });
+    txt('MAGASTOS', 580, 740, { font: 'Mono', size: 22, fill: RED, ang: a2, ls: 3 });
+    tag('FILM · OPEN DOOR · USA 1945', 1680, 840, { ang: a2 });
+    cx.restore();
+  }
+  // the word itself slams first; when A and B have both hit, it turns red: the idea
+  const o = slam(t, T.mahal, .12) * 1400, red = t >= 8.28;
+  const w = measure('MAHAL', 330, 700, 'Osw', 10), mx = W / 2 - w / 2;
+  txt('MAHAL', mx - o, 640, { size: 330, fill: PAPER, bg: red ? RED : null, pad: red ? 18 : 0, ls: 10, halo: !red });
+  if (red) tag('PAG-IBIG + MAGASTOS = MAHAL', W / 2, 700, { align: 'center', size: 20, bg: INK });
+  // Chavz stands on the word
+  const top = 640 - 330 * .8 - (red ? 18 : 0);
+  const p = hop(t, 6.0, .36, [mx + w + 90, 820], [mx + w - 130, top], 200);
+  if (t >= JIN1) chavz(t, p.x, p.y, 250, { sq: p.sq, pose: t > 7.6 ? 'cheer' : 'default', flip: true });
+}
+
+// ============================================================ S3 8.86–13.74: "nagkataon lang?" → "may mas malalim pala"
+const STRIPS = [['fiesta', 'rondalla'], ['kids', 'cook'], ['basket', 'napkin']];
+function S3(t) {
+  if (t < T.deep) {
+    cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+    cx.save(); cx.translate(W / 2, H / 2); cx.rotate(TH);
+    for (let r = 0; r < 3; r++) {
+      const y = -330 + r * 250, dir = r % 2 ? 1 : -1, drift = dir * (t - T.strips) * 38;
+      for (let c = 0; c < 2; c++) {
+        const k = Math.floor((t - T.strips) / BEAT + r + c) % 2, nm = STRIPS[r][(c + k) % 2];
+        const x = -1150 + c * 1170 + drift;
+        withClip([[x, y], [x + 1120, y], [x + 1120, y + 220], [x, y + 220]], () => { cover(clip(nm, t - T.strips + r * .3), x, y, 1120, 220, .5, .45); });
+        if (r === 1 && c === 0) { cx.fillStyle = RED; cx.fillRect(x + 1120, y, 50, 220); }
+      }
+    }
+    cx.restore();
+    tag('FILM · MEMBER OF THE FAMILY · MANILA 1954', 60, 60);
+    tag('FILM · DINING TOGETHER · USA 1951', 60, 92);
+    if (on(t, 9.68)) {
+      const o = slam(t, 9.68, .12) * 1600;
+      band(960 - o, 790, 3400, 150, TH * .35, INK);
+      txt('NAGKATAON', 140 - o, 850, { size: 140, fill: PAPER, ang: TH * .35, ls: 6 });
+    }
+    if (on(t, 10.72)) { const o = slam(t, 10.72, .1) * 700; txt('?', 1000, 790 - o, { size: 330, fill: RED, ang: TH * .35 }); }
+    const p = hop(t, 9.4, .4, [1480, 1200], [1520, 742], 260);
+    if (t > 9.4) chavz(t, p.x, p.y, 230, { sq: p.sq, pose: 'default', flip: true });
+  } else {
+    // the terraces: a red circle, then an iris into the depth
+    cx.fillStyle = INK; cx.fillRect(0, 0, W, H);
+    const cxp = 1090, cyp = 470, ir = t < 12.56 ? 0 : eio(seg(t, 12.56, 13.3));
+    const z = 1 + (t - T.deep) * .05 + ir * .55;
+    const win = [[200, 90], [1720, 90], [1720, 900], [200, 900]];
+    withClip(win, () => { cover(A.ph.terraces, 200, 90, 1520, 810, .58, .45, z); });
+    if (ir > 0) { cx.save(); cx.beginPath(); cx.arc(cxp, cyp, lerp(150, 1500, ir), 0, Math.PI * 2); cx.clip(); cover(A.ph.terraces, 0, 0, W, H, .58, .45, 1.6 + ir * .3); cx.restore(); }
+    if (ir < 1) frameWin(win, PAPER, 6);
+    if (t < 12.7) ellipse(cxp, cyp, 165, 125, eo(seg(t, 11.92, 12.4)), -.12, 8);
+    tag('PHOTO · GERMARTIN1 2018 · BANAUE RICE TERRACES, PHILIPPINES', 1710, 128, { align: 'right' });
+    if (on(t, 12.56)) {
+      const o = slam(t, 12.56, .14) * 2400;
+      band(960 - o * Math.cos(TH), 860 - o * Math.sin(TH), 3400, 150, TH, RED);
+      const [x0, y0] = [300 - o * Math.cos(TH), 960 - o * Math.sin(TH) + 70];
+      txt('MAS MALALIM', x0, y0, { size: 116, fill: PAPER, ang: TH, ls: 8 });
+    }
+  }
+}
+
+// ============================================================ S4 13.74–18.36: the people we love, the most expensive
+const GRID = { x: 40, y: 34, cw: 600, ch: 326, g: 20 };
+const CELLS = ['lechon', 'table', 'arrive', 'fiesta', null, 'kids', 'soup', 'rondalla', 'cook'];
+const ORDER = [0, 1, 2, 5, 8, 7, 6, 3, 4];
+function S4(t) {
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  ORDER.forEach((ci, k) => {
+    const t0 = T.grid + k * BEAT / 2; if (t < t0) return;
+    const c = ci % 3, r = Math.floor(ci / 3), x = GRID.x + c * (GRID.cw + GRID.g), y = GRID.y + r * (GRID.ch + GRID.g);
+    const sc = back(seg(t, t0, t0 + .18)), cxm = x + GRID.cw / 2, cym = y + GRID.ch / 2;
+    cx.save(); cx.translate(cxm, cym); cx.scale(sc, sc); cx.translate(-cxm, -cym);
+    if (CELLS[ci]) { withClip([[x, y], [x + GRID.cw, y], [x + GRID.cw, y + GRID.ch], [x, y + GRID.ch]], () => { cover(clip(CELLS[ci], t - t0, 1.2), x, y, GRID.cw, GRID.ch, .5, .42); flicker(t + k, x, y, GRID.cw, GRID.ch); });
+      tag(String(k + 1), x + 12, y + 34, { bg: RED, size: 20 }); }
+    else { cx.fillStyle = RED; cx.fillRect(x, y, GRID.cw, GRID.ch); }
+    cx.restore();
+  });
+  tag('FILMS · MEMBER OF THE FAMILY (MANILA 1954) · DINING TOGETHER (USA 1951)', GRID.x + 8, H - 14);
+  const cxx = GRID.x + GRID.cw + GRID.g, cyy = GRID.y + GRID.ch + GRID.g;
+  if (t >= T.grid + 8 * BEAT / 2) {
+    txt('ANG MGA', cxx + 30, cyy + 70, { size: 46, fill: PAPER, ls: 4 });
+    txt('TAONG MAHAL', cxx + 30, cyy + 130, { size: 60, fill: INK, ls: 3 });
+    txt('NATIN', cxx + 30, cyy + 180, { size: 46, fill: PAPER, ls: 4 });
+    chavz(t, cxx + 470, cyy + GRID.ch - 8, 270, { pose: t > 15.8 ? 'point' : 'default', flip: true });
+  }
+  if (on(t, 16.56)) {
+    const o = slam(t, 16.56, .14) * 2600;
+    band(W / 2 - o * Math.cos(TH), H / 2 + 40 - o * Math.sin(TH), 3600, 190, TH, INK);
+    const [x0, y0] = [300 - o * Math.cos(TH), H / 2 + 40 + Math.tan(TH) * (300 - W / 2) + 58 - o * Math.sin(TH)];
+    txt('PINAKAMAHAL', x0, y0, { size: 150, fill: RED, ang: TH, ls: 10 });
+  }
+}
+
+// ============================================================ S5 18.36–24.92: hindi sa pera — oras · pasensya · pagdating
+function S5(t) {
+  if (t < T.oras) {                       // PERA, crossed out
+    cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+    const win = slant(980, 1860, 80, 980, TH * .5);
+    withClip(win, () => { cover(A.ph.sarisari, 980, 0, 880, 1080, .5, .5, 1.05 + (t - T.pera) * .03); flicker(t, 980, 0, 880, H); });
+    tag('PHOTO · EXEC8 2007 · SARI-SARI STORE, PHILIPPINES', 1850, 1040, { align: 'right' });
+    const o = slam(t, T.pera, .1) * 900;
+    txt('HINDI SA', 90 - o, 300, { size: 90, fill: INK, ls: 6 });
+    txt('PERA', 80 - o, 640, { size: 380, fill: INK, ls: 8, halo: true });
+    if (t > 19.1) { cx.save(); cx.translate(60, 520); cx.rotate(-.06); cx.fillStyle = RED; cx.fillRect(0, -26, 860 * eo(seg(t, 19.1, 19.32)), 52); cx.restore(); }
+    chavz(t, 1720, 1060, 300, { pose: 'default', flip: true });
+    return;
+  }
+  const scene = t < T.pas ? 0 : t < T.pag ? 1 : 2;
+  const S = [
+    { t0: T.oras, bg: INK, word: 'ORAS', wc: PAPER, bd: RED, cl: 'worker', tagS: 'FILM · OPEN DOOR · USA 1945', sub: 'TIME' },
+    { t0: T.pas, bg: PAPER, word: 'PASENSYA', wc: INK, bd: RED, cl: 'bedside', tagS: 'FILM · MEMBER OF THE FAMILY · MANILA 1954', sub: 'PATIENCE' },
+    { t0: T.pag, bg: RED, word: 'PAGDATING', wc: PAPER, bd: INK, cl: 'arrive', tagS: 'FILM · DINING TOGETHER · USA 1951', sub: 'SHOWING UP' },
+  ][scene];
+  cx.fillStyle = S.bg; cx.fillRect(0, 0, W, H);
+  const dir = scene % 2 ? -1 : 1, o = slam(t, S.t0, .14) * 1600 * dir;
+  const win = slant(scene === 1 ? 90 : 860, scene === 1 ? 1060 : 1830, 70, 820, TH * .4);
+  cx.save(); cx.translate(o, 0);
+  withClip(win, () => { cover(clip(S.cl, t - S.t0), scene === 1 ? 90 : 860, 0, 970, 820, .5, .4, 1.04); flicker(t, 0, 0, W, H); });
+  frameWin(win, S.bd, 8);
+  cx.restore();
+  tag(S.tagS, scene === 1 ? 100 : 1820, 860, { align: scene === 1 ? 'left' : 'right' });
+  const tx = scene === 1 ? 1110 : 90;
+  const ow = slam(t, S.t0 + .05, .12) * -1200 * dir;
+  txt('SA', tx + ow, 360, { size: 80, fill: S.wc, ls: 6 });
+  const big = scene === 0 ? 300 : scene === 1 ? 172 : 168;
+  txt(S.word, tx + ow, 360 + big * .95, { size: big, fill: S.wc, ls: 6, halo: scene === 0 });
+  txt(S.sub, tx + ow + 6, 360 + big * .95 + 54, { font: 'Mono', size: 24, fill: S.bd, ls: 4 });
+  if (scene === 2 && on(t, 23.0)) { const k = slam(t, 23.0, .1) * 900; txt('KAHIT HINDI CONVENIENT', 92 - k, 870, { size: 54, fill: RED, bg: PAPER, pad: 10, ls: 3 }); }
+  const fx = scene === 1 ? 1700 : 1760;
+  const p = hop(t, S.t0 + .12, .3, [fx + 120 * dir, 1040], [fx, 1040], 120);
+  chavz(t, p.x, p.y, 280, { sq: p.sq, flip: scene !== 1, pose: scene === 2 ? 'cheer' : 'default' });
+}
+
+// ============================================================ S6 24.92–28.12: "bihirang marinig ang 'mahal kita'"
+function S6(t) {
+  cx.fillStyle = INK; cx.fillRect(0, 0, W, H);
+  const win = [[560, 60], [1360, 60], [1360, 820], [560, 820]];
+  withClip(win, () => { cover(clip('table', t - T.bahay, .8), 560, 60, 800, 760, .5, .45, 1.1 + (t - T.bahay) * .02); flicker(t, 560, 60, 800, 760); });
+  frameWin(win, PAPER, 5);
+  tag('FILM · DINING TOGETHER · USA 1951', 1350, 92, { align: 'right' });
+  const o = slam(t, 25.04, .12) * 900;
+  txt('SA BAHAY', 80 - o, 200, { size: 96, fill: PAPER, ls: 6 }); txt('NAMIN', 80 - o, 300, { size: 96, fill: PAPER, ls: 6 });
+  if (on(t, 26.22)) { const k = slam(t, 26.22, .1) * 900; txt('BIHIRA', 1420 + k, 420, { size: 150, fill: PAPER, bg: RED, pad: 14, ls: 6 }); txt('RARELY', 1430 + k, 480, { font: 'Mono', size: 24, fill: RED, ls: 4 }); }
+  if (on(t, 27.46)) {
+    txt('“mahal kita.”', 960, 940, { font: 'Hand', wt: 600, size: 70, fill: PAPER, align: 'center' });
+    ellipse(960, 925, 230, 62, eo(seg(t, 27.5, 27.95)), -.05, 6);
+  }
+  chavz(t, 1300, 1040, 250, { pose: t > 27.46 ? 'shh' : 'default', flip: true });
+}
+
+// ============================================================ S7 28.12–31.32: "Kumain ka na ba?" — the marked document
+function S7(t) {
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  // the tall slot: sinigang, then a boy eating
+  const sl = slant(1340, 1840, 40, 1040, TH * .3);
+  withClip(sl, () => {
+    if (t < 30.16) cover(A.ph.sinigang, 1340, 0, 500, H, .5, .5, 1.05 + (t - T.kain) * .05);
+    else cover(clip('soup', t - 30.16), 1340, 0, 500, H, .5, .4, 1.0);
+    flicker(t, 1340, 0, 500, H);
+  });
+  frameWin(sl, INK, 7);
+  tag(t < 30.16 ? 'PHOTO · JUDGEFLORO 2020 · SINIGANG, BULACAN' : 'FILM · DINING TOGETHER · USA 1951', 1830, 1060, { align: 'right' });
+  // the note card slams in tilted, lined like a school notebook page
+  const o = slam(t, T.kain + .05, .14) * 1400, ang = -.06;
+  cx.save(); cx.translate(700 - o, 520); cx.rotate(ang);
+  cx.fillStyle = 'rgba(20,18,16,.3)'; cx.fillRect(-560 + 14, -300 + 18, 1120, 600);
+  cx.fillStyle = '#FFFFFF'; cx.fillRect(-560, -300, 1120, 600);
+  cx.strokeStyle = 'rgba(20,18,16,.18)'; cx.lineWidth = 2; for (let y = -220; y < 300; y += 64) { cx.beginPath(); cx.moveTo(-560, y); cx.lineTo(560, y); cx.stroke(); }
+  cx.strokeStyle = 'rgba(213,43,30,.55)'; cx.beginPath(); cx.moveTo(-440, -300); cx.lineTo(-440, 300); cx.stroke();
+  cx.restore();
+  if (t > T.kain + .2) {
+    const L = 'Kumain ka na ba?', wv = measure(L, 150, 700, 'Hand');
+    const cxm = 700 - o, base = 560;
+    // the marker crosses the exact sentence as it is said
+    marker(cxm - wv / 2 + 30 * Math.sin(ang) , cxm + wv / 2, base - 36, 70, eo(seg(t, 30.16, 30.8)), ang);
+    txt(L, cxm, base, { font: 'Hand', wt: 700, size: 150, fill: INK, align: 'center', ang });
+    txt('ANG NARIRINIG KO', cxm - 470, 330, { font: 'Mono', size: 24, fill: RED, ang, ls: 3 });
+  }
+  chavz(t, 1190, 1066, 270, { pose: t > 29.9 ? 'point' : 'default', flip: true });
+}
+
+// ============================================================ S8 31.32–37.34: acceleration — work hours, the rides
+const ACC = [[31.32, 'c', 'machine', -4], [32.52, 'c', 'factory', 5], [33.38, 'c', 'line', -5], [33.82, 'c', 'worker', 4], [34.24, 'c', 'bottlewk', -6],
+  [34.62, 'c', 'crane', 5], [34.92, 'p', 'jeep1', -4], [35.42, 'p', 'tricycle', 5], [35.78, 'p', 'jeep2', -5], [36.16, 'c', 'hat', 4], [36.47, 'c', 'tired', -4], [36.78, 'c', 'bottling', 5], [37.06, 'c', 'machine', -5]];
+const ACCTAG = { machine: 'FILM · OPEN DOOR · USA 1945', factory: 'FILM · OPEN DOOR · USA 1945', line: 'FILM · OPEN DOOR · USA 1945', worker: 'FILM · OPEN DOOR · USA 1945',
+  bottlewk: 'FILM · MEMBER OF THE FAMILY · MANILA 1954', crane: 'FILM · MEMBER OF THE FAMILY · MANILA 1954', bottling: 'FILM · MEMBER OF THE FAMILY · MANILA 1954', hat: 'FILM · OPEN DOOR · USA 1945', tired: 'FILM · OPEN DOOR · USA 1945',
+  jeep1: 'PHOTO · ALICEINTHEALICE 2025 · JEEPNEY, METRO MANILA', jeep2: 'PHOTO · ALICEINTHEALICE 2025 · JEEPNEYS, METRO MANILA', tricycle: 'PHOTO · B. SPRAGG 2014 · TRICYCLES, PHILIPPINES' };
+const HOURS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12];
+function S8(t) {
+  let i = 0; for (let k = 0; k < ACC.length; k++) if (t >= ACC[k][0]) i = k;
+  const [t0, kind, nm, tilt] = ACC[i];
+  cx.fillStyle = i % 2 ? RED : INK; cx.fillRect(0, 0, W, H);
+  const win = rectRot(W / 2 + (i % 2 ? 40 : -40), H / 2 - 10, 1560, 900, tilt * Math.PI / 180);
+  withClip(win, () => { if (kind === 'c') cover(clip(nm, t - t0, 1.3), 120, 60, 1680, 960, .5, .45, 1.02); else cover(A.ph[nm], 120, 60, 1680, 960, .5, .55, 1.05 + (t - t0) * .2); flicker(t, 0, 0, W, H, .07); });
+  frameWin(win, PAPER, 6);
+  flash(t, t0, 0, 0, W, H, .45);
+  tag(ACCTAG[nm], W - 60, 40, { align: 'right' });
+  // the hours counter (a graphic): it jumps per cut and rests on 12
+  const n = HOURS[i];
+  const r = txt(String(n), 90, 300, { size: 260, fill: PAPER, bg: RED, pad: 16 });
+  txt('ORAS', r.x1 + 16, 290, { size: 90, fill: PAPER, bg: INK, pad: 10, ls: 6 });
+  if (on(t, 32.84) && t < 34.92) txt('MAHABANG ORAS SA TRABAHO', 90, 900, { size: 64, fill: PAPER, bg: INK, pad: 10, ls: 3 });
+  if (on(t, 34.92)) { const o = slam(t, 34.92, .1) * 900; txt('HATID', 1300 + o, 980, { size: 150, fill: PAPER, bg: RED, pad: 14, ls: 8 }); txt('KAHIT SAAN', 1310 + o, 1040, { font: 'Mono', size: 26, fill: PAPER, bg: INK, pad: 6, ls: 3 }); }
+}
+
+// ============================================================ S9 37.34–43.52: the tower of days (photomontage), the square head on top
+const FLOORS = (() => {
+  const nm = ['lechon', 'worker', 'cook', 'jeep2', 'arrive', 'line', 'rondalla', 'soup', 'fiesta'];
+  const out = []; for (let k = 0; k < 9; k++) out.push({ t0: T.tower + .2 + k * BEAT * .9, nm: nm[k], side: k % 2 ? 1 : -1, ph: nm[k] === 'jeep2' });
+  return out;
+})();
+const FH = 150, DAYS = [1, 7, 30, 52, 100, 180, 250, 320, 365];
+function S9(t) {
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  let built = 0; for (const f of FLOORS) built += eo(seg(t, f.t0, f.t0 + .16));
+  const camY = Math.max(0, (built - 4.2)) * FH;                        // the camera climbs with the tower
+  const groundY = 1010 + camY, cxT = 760;
+  cx.fillStyle = INK; cx.fillRect(0, groundY, W, 80);
+  FLOORS.forEach((f, k) => {
+    if (t < f.t0) return;
+    const o = slam(t, f.t0, .14) * 1500 * f.side, y = groundY - (k + 1) * (FH + 14), w = 980 - k * 34, x = cxT - w / 2 + o;
+    withClip([[x, y], [x + w, y], [x + w, y + FH], [x, y + FH]], () => {
+      if (f.ph) cover(A.ph.jeep2, x, y, w, FH, .5, .55); else cover(clip(f.nm, t - f.t0, 1.1), x, y, w, FH, .5, .45);
+      flicker(t + k, x, y, w, FH);
+    });
+    cx.fillStyle = INK; cx.fillRect(x - 16, y + FH, w + 32, 14);
+    if (k % 3 === 0) { cx.fillStyle = RED; cx.fillRect(x + w, y, 28, FH); }
+  });
+  // Chavz rides the top floor; he turns into the square head on the beat
+  const nTop = Math.max(1, Math.round(built)), topY = groundY - nTop * (FH + 14) - 2;
+  const q = t < SQ0 ? 0 : t < SQ0 + .45 ? seg(t, SQ0, SQ0 + .45) : 1;
+  chavz(t, cxT + 120, topY, 225, { q });   // smaller here so the square head stays inside the frame as the tower climbs
+  // the day counter: driven by the floors, rests on 365 once "araw-araw" is said
+  const nb = Math.floor(built + 1e-6), d = t >= 41.1 ? 365 : DAYS[clamp(nb - 1, 0, 8)];
+  const r = txt(String(d), 1340, 420, { size: 250, fill: PAPER, bg: RED, pad: 16 });
+  txt('ARAW', 1340, 520, { size: 90, fill: INK, ls: 8 });
+  if (t >= 41.1) txt('ARAW-ARAW', 1340, 600, { size: 64, fill: PAPER, bg: INK, pad: 8, ls: 4 });
+  if (on(t, 37.54)) { const o = slam(t, 37.54, .12) * 900; txt('HINDI MURA', 1250 + o, 170, { size: 110, fill: INK, ls: 6 }); }
+  if (on(t, 42.44)) txt('…nang tahimik.', 1350, 760, { font: 'Hand', wt: 600, size: 80, fill: INK });
+  tag('FILMS · MANILA 1954 · USA 1945–51 · PHOTO METRO MANILA 2025', 40, 40);
+}
+
+// ============================================================ S10 43.52–50.24: ako naman — the payer changes
+const THREE = [[46.42, 'ORAS', 'rondalla', 'c'], [47.40, 'PAGDATING', 'jeep1', 'p'], [48.60, 'MALAKAS', 'fiesta', 'c']];
+function S10(t) {
+  if (t < T.three) {
+    cx.fillStyle = RED; cx.fillRect(0, 0, W, H);
+    const win = slant(1040, 1860, 90, 990, TH * .5);
+    withClip(win, () => { cover(clip('lechon', t - T.ako, .9), 1040, 0, 820, H, .5, .45, 1.05); flicker(t, 1040, 0, 820, H); });
+    frameWin(win, INK, 8);
+    tag('FILM · MEMBER OF THE FAMILY · MANILA 1954', 1850, 1040, { align: 'right' });
+    txt('KAYA NGAYON,', 90, 260, { size: 80, fill: PAPER, ls: 6 });
+    if (on(t, 44.58)) { const o = slam(t, 44.58, .12) * 1000; txt('AKO', 80 - o, 560, { size: 300, fill: PAPER, ls: 8, halo: true }); txt('NAMAN', 90 - o, 760, { size: 200, fill: INK, ls: 8 }); }
+    if (on(t, 45.0)) txt('ANG NAGBABAYAD', 96, 860, { font: 'Mono', size: 32, fill: PAPER, bg: INK, pad: 8, ls: 4 });
+    const q = t < SQ1 ? 1 - seg(t, SQ1 - .45, SQ1) * 0 : 0;
+    const qq = t < SQ1 - .45 ? 1 : t < SQ1 ? 1 - seg(t, SQ1 - .45, SQ1) : 0;
+    chavz(t, 1360, 1050, 320, { q: qq, pose: t > SQ1 + .2 ? 'cheer' : 'default', flip: true });
+    return;
+  }
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  THREE.forEach(([t0, word, nm, kind], k) => {
+    if (t < t0) return;
+    const x = 80 + k * 600, y = 120, w = 560, h = 420, o = slam(t, t0, .12) * 900;
+    const win = rectRot(x + w / 2, y + h / 2 - o, w, h, (k - 1) * .04);
+    withClip(win, () => { if (kind === 'c') cover(clip(nm, t - t0), x - 20, y - 20 - o, w + 40, h + 40, .5, .45); else cover(A.ph[nm], x - 20, y - 20 - o, w + 40, h + 40, .5, .55, 1.05); flicker(t + k, x, y - o, w, h); });
+    frameWin(win, INK, 6);
+    const big = k === 2 && t > 49.3;
+    txt(word, x + w / 2, y + h + (big ? 340 : 150), { size: big ? 180 : 110, fill: big ? PAPER : RED, bg: big ? RED : null, pad: big ? 14 : 0, align: 'center', ls: 6 });
+  });
+  tag('FILM · MANILA 1954 · PHOTO JEEPNEY, METRO MANILA 2025', 80, 1050);
+  const xs = [80 + 280, 680 + 280, 1280 + 280];
+  let p = { x: xs[0], y: 1040, sq: 0 };
+  if (t > 47.2) p = hop(t, 47.2, .3, [xs[0] + 160, 1040], [xs[1] + 160, 1040], 140);
+  if (t > 48.4) p = hop(t, 48.4, .3, [xs[1] + 160, 1040], [xs[2] + 200, 1040], 140);
+  if (t <= 47.2) p = { x: xs[0] + 160, y: 1040, sq: 0 };
+  chavz(t, p.x, p.y, 240, { sq: p.sq, pose: t > 49.3 ? 'cheer' : 'default', flip: true });
+}
+
+// ============================================================ silence, then the heaviest hit
+function SIL(t) { cx.fillStyle = INK; cx.fillRect(0, 0, W, H); cx.fillStyle = RED; cx.beginPath(); cx.arc(W / 2, H / 2, 14, 0, Math.PI * 2); cx.fill(); }
+function S11(t) {
+  cx.fillStyle = PAPER; cx.fillRect(0, 0, W, H);
+  const l = t - T.result;
+  // red wedge
+  cx.fillStyle = RED; poly([[0, H], [0, 640], [W, 210], [W, H]]); cx.fill();
+  // tall slanted window, camera tilting up the terraces
+  const win = slant(1160, 1840, 40, 1040, TH * .55);
+  withClip(win, () => { cover(A.ph.terraces, 1160, 0, 680, H, .5, lerp(.8, .3, eio(seg(l, 0, 4.7))), 1.25); flicker(t, 1160, 0, 680, H); });
+  frameWin(win, INK, 8);
+  tag('PHOTO · GERMARTIN1 2018 · BANAUE', 1830, 1060, { align: 'right' });
+  // a tilted photograph: the lechon table
+  const ph = rectRot(330, 250, 520, 360, -.07);
+  cx.fillStyle = PAPER; poly(rectRot(330, 250, 548, 388, -.07)); cx.fill();
+  withClip(ph, () => { cover(clip('lechon', l, .7), 70, 70, 520, 360, .5, .45, 1.05); flicker(t, 0, 0, W, H); });
+  tag('FILM · MEMBER OF THE FAMILY · MANILA 1954', 90, 470, { ang: -.07 });
+  txt('PARA PAG SINABI KONG', 90, 540, { font: 'Mono', size: 30, fill: INK, ls: 3 });
+  if (on(t, 51.74)) {
+    const o = slam(t, 51.74, .12) * 1200;
+    txt('MAHAL', 70 - o, 800, { size: 230, fill: PAPER, ls: 8, halo: true });
+    txt('KITA', 80 - o, 950, { size: 150, fill: INK, ls: 10 });
+  }
+  if (on(t, 53.04)) txt('ALAM NILA KUNG', 720, 826, { font: 'Mono', size: 30, fill: PAPER, bg: INK, pad: 8, ls: 3 });
+  if (on(t, 53.76)) {
+    const big = t > 54.5, o = slam(t, 53.76, .1) * 900;
+    const gx = 470 + o, gw = measure('GAANO', 84, 700, 'Osw', 6);
+    txt('GAANO', gx, 920, { size: 84, fill: big ? INK : PAPER, ls: 6 });
+    txt('KAMAHAL', gx + gw + 26, 920, { size: 84, fill: PAPER, bg: big ? INK : null, pad: big ? 10 : 0, ls: 6 });
+  }
+  const p = hop(t, 51.5, .34, [980, 560], [720, 800 - 230 * .8], 200);
+  if (t < JOUT0) chavz(t, t < 51.5 ? 980 : p.x, t < 51.5 ? 560 : p.y, 260, { sq: p.sq, pose: t > 52.2 && t < 54.2 ? 'cheer' : 'default', flip: true });
+}
+// the loop: a red wipe folds the film back into its first frame
+// ---- the jumps: big (frame 0) → small (MAHAL scene) at the intro, and small → big again at the end (the loop)
+const BIG = { x: 1640, y: 1086, h: 729 };                       // h before SPR: the full-screen Chavz of frame 0
+const JIN0 = 6.18, JIN1 = 6.54, JOUT0 = 55.05, JOUT1 = 55.45;   // intro jump on "Love"; outro jump on "Kasi"
+function mahalSpot() { const w = measure('MAHAL', 330, 700, 'Osw', 10); return { x: W / 2 - w / 2 + w - 130, y: 640 - 330 * .8, h: 250 }; }   // on top of the word MAHAL
+const S11END = { x: 720, y: 800 - 230 * .8, h: 260 };
+function jumpChavz(t) {
+  let a, b, k, landFlip;
+  if (t >= 4.81 && t < JIN1) { a = BIG; b = mahalSpot(); k = seg(t, JIN0, JIN1); landFlip = true; }   // big through the wipe and "Mahal", then the jump
+  else if (t >= JOUT0) { a = S11END; b = BIG; k = seg(t, JOUT0, JOUT1); landFlip = false; }
+  else return;
+  const e = eio(k), x = lerp(a.x, b.x, e), y = lerp(a.y, b.y, e) - Math.sin(Math.PI * k) * (t < 30 ? 90 : 240), h = lerp(a.h, b.h, e);
+  const air = k > 0 && k < 1;
+  chavz(t, x, y, h, { pose: air ? 'cheer' : 'default', flip: k < .5 ? !landFlip : landFlip, sq: air ? -.06 * Math.sin(Math.PI * k) : 0, free: k < .5 ? a === BIG : b === BIG });
+}
+function S12(t) { S1(0, t, true); }   // frame 0's picture; Chavz still says "Kasi—"
+
+// ============================================================ subtitles (burned in; .srt from the same table)
+const SUBL = [[5.06, 'Mahal. Love… at expensive.'], [8.86, 'Akala ko noon, nagkataon lang.'], [11.44, 'Pero may mas malalim pala.'],
+  [13.74, 'Ang mga taong mahal natin, sila rin ang pinakamahal sa atin.'], [18.36, 'Hindi sa pera. Sa oras. Sa pasensya.'],
+  [22.36, 'Sa pagdating, kahit hindi convenient.'], [24.92, 'Sa bahay namin, bihirang marinig ang “mahal kita.”'], [28.12, 'Ang naririnig ko: “Kumain ka na ba?”'],
+  [31.32, 'Ang nakikita ko: mahabang oras sa trabaho,'], [34.62, 'at hatid kahit saan ako pupunta.'], [37.34, 'Hindi mura ang pagmamahal sa pamilya namin.'],
+  [40.24, 'Binabayaran ’yan araw-araw, nang tahimik.'], [43.52, 'Kaya ngayon, ako naman ang nagbabayad.'], [46.30, 'Sa oras. Sa pagdating. Sa pagsabi nang malakas.'],
+  [50.54, 'Para pag sinabi kong “mahal kita,”'], [53.04, 'alam nila kung gaano kamahal.']];
+const SUBS = SUBL.map(([t0, text], i) => ({ t0, t1: i + 1 < SUBL.length ? SUBL[i + 1][0] - .05 : 55.25, text }));
+// Chavz word-highlight captions: a slightly see-through Chavz-orange pill, bold white words, the spoken word on a cream chip
+const CAP_BG = rgba(RED, .9), CHIP = YEL, CAPINK = '#111111', CF = 'Pop', CS = 70;
+const CW_ = (() => {                                     // spoken words with the script's spelling (whisper writes Taglish loosely)
+  const w = WORDS.map(x => ({ ...x, d: x.word.trim() }));
+  const out = [];
+  for (let i = 0; i < w.length; i++) {
+    const x = w[i];
+    if (x.d.startsWith('-') && out.length) { const p = out[out.length - 1]; p.d += x.d; p.end = x.end; continue; }   // araw + -araw
+    if (x.d === 'ka' && w[i + 1] && /^mahal/.test(w[i + 1].d) && x.start > 54) { out.push({ ...x, d: 'kamahal.', end: w[i + 1].end }); i++; continue; }
+    if (x.d === 'yan') x.d = '’yan';
+    if (x.d === 'ng' && x.start > 42) x.d = 'nang';
+    out.push(x);
+  }
+  return out.filter(x => x.start >= T.mahal - .01 && x.start < 55.2);
+})();
+const CHUNKS = (() => {
+  const ch = []; let cur = [];
+  CW_.forEach((x, i) => {
+    cur.push(x); const nx = CW_[i + 1], len = cur.map(c => c.d).join(' ').length;
+    if (!nx || /[.,?!…:]$/.test(x.d) || nx.start - x.end > .25 || cur.length >= 3 || len > 16) { ch.push(cur); cur = []; }
+  });
+  return ch.map((c, i) => ({ w: c, t0: c[0].start - .05, t1: ch[i + 1] ? ch[i + 1][0].start - .05 : Math.min(c[c.length - 1].end + .45, 55.25) }));
+})();
+const capTxt = d => d.toLowerCase().replace(/[.,!:…"“”]/g, '');
+function subtitles(t) {
+  if (t >= T.silence && t < T.result) return;
+  const c = CHUNKS.find(c => t >= c.t0 && t < c.t1); if (!c) return;
+  if (DS) return capDS(t, c);
+  const k = eo(seg(t, c.t0, c.t0 + .1)), sc = .92 + .08 * k;
+  cx.save(); cx.font = `800 ${CS}px ${CF}`; cx.textBaseline = 'alphabetic';
+  const ws = c.w.map(x => capTxt(x.d)), sp = cx.measureText(' ').width + 26, wd = ws.map(x => cx.measureText(x).width);
+  const tw = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1), padX = 30, padY = 18, bh = CS + padY * 2;
+  const cxm = W / 2, cy = 1000;
+  cx.translate(cxm, cy); cx.scale(sc, sc); cx.globalAlpha = k;
+  cx.fillStyle = CAP_BG; cx.beginPath(); cx.roundRect(-tw / 2 - padX, -bh / 2, tw + padX * 2, bh, 22); cx.fill();
+  let x = -tw / 2; const base = CS * .36;
+  ws.forEach((s, i) => {
+    const w = c.w[i], live = t >= w.start - .03 && t < (c.w[i + 1] ? c.w[i + 1].start - .03 : c.t1);
+    if (live) { cx.fillStyle = CHIP; cx.beginPath(); cx.roundRect(x - 12, -CS * .62, wd[i] + 24, CS * 1.2, 12); cx.fill(); }
+    cx.fillStyle = live ? CAPINK : '#FFFFFF'; cx.fillText(s, x, base);
+    x += wd[i] + sp;
+  });
+  cx.restore();
+}
+
+function capDS(t, c) {
+  const C = DS.cap, k = eo(seg(t, c.t0, c.t0 + .1));
+  cx.save(); cx.font = `${C.wt} ${C.size}px ${C.font}`; cx.textBaseline = 'alphabetic'; cx.letterSpacing = C.upper ? '2px' : '0px';
+  const ws = c.w.map(x => C.keep ? x.d.replace(/[.,!:\u2026"\u201C\u201D]/g, '') : C.upper ? capTxt(x.d).toUpperCase() : capTxt(x.d));
+  const sp = cx.measureText(' ').width + 16, wd = ws.map(x => cx.measureText(x).width);
+  const tw = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1), padX = 30, padY = 16, bh = C.size + padY * 2;
+  cx.translate(W / 2, 1000); cx.rotate(C.rot || 0); cx.transform(1, 0, C.skew || 0, 1, 0, 0); cx.globalAlpha = k;
+  if (C.bg) { cx.fillStyle = C.bg; cx.fillRect(-tw / 2 - padX, -bh / 2, tw + padX * 2, bh); }
+  if (C.tick) { cx.fillStyle = C.tick; cx.fillRect(-tw / 2 - padX, -bh / 2, 12, bh); }
+  if (C.rule) { cx.fillStyle = C.rule; cx.fillRect(-tw / 2 - padX, bh / 2 - 5, tw + padX * 2, 5); }
+  if (C.shadow) { cx.shadowColor = 'rgba(0,0,0,.85)'; cx.shadowBlur = 14; cx.shadowOffsetY = 3; }
+  let x = -tw / 2; const base = C.size * .35;
+  ws.forEach((s, i) => {
+    const w = c.w[i], live = t >= w.start - .03 && t < (c.w[i + 1] ? c.w[i + 1].start - .03 : c.t1);
+    if (live && C.act === 'invert') { cx.fillStyle = C.ac; cx.fillRect(x - 8, -bh / 2 + 6, wd[i] + 16, bh - 12); }
+    const col = live ? (C.act === 'invert' ? C.bg : C.act === 'color' ? C.ac : C.fg) : C.fg;
+    cx.fillStyle = col; cx.fillText(s, x, base);
+    if (live && C.act === 'underline') { cx.fillStyle = C.ac; cx.fillRect(x, base + 10, wd[i], 7); }
+    x += wd[i] + sp;
+  });
+  cx.restore();
+}
+
+// ============================================================ timeline
+const SHOTS = [[0, T.mahal, S1], [T.mahal, T.strips, S2], [T.strips, T.grid, S3], [T.grid, T.pera, S4], [T.pera, T.bahay, S5],
+  [T.bahay, T.kain, S6], [T.kain, T.acc, S7], [T.acc, T.tower, S8], [T.tower, T.ako, S9], [T.ako, T.silence, S10], [T.silence, T.result, SIL],
+  [T.result, T.back, S11], [T.back, DUR + 1, S12]];
+const shotAt = t => SHOTS.find(s => t >= s[0] && t < s[1]) || SHOTS[SHOTS.length - 1];
+HITS.push([1.34, 5], [1.62, 4], [2.58, 9], [3.46, 4], [T.mahal, 14], [6.18, 8], [7.54, 9], [8.28, 6], [9.68, 6], [10.72, 7], [12.56, 9], [16.56, 10],
+  [T.pera, 8], [19.1, 5], [T.oras, 7], [T.pas, 6], [T.pag, 7], [23.0, 4], [26.22, 6], [T.kain + .05, 7], [32.84, 3], [34.92, 7],
+  [37.54, 5], [T.ako, 6], [44.58, 10], [46.42, 5], [47.40, 5], [48.60, 5], [49.3, 9], [T.result, 18], [51.74, 10], [53.76, 6], [54.5, 5]);
+for (const a of ACC) HITS.push([a[0], 4]); for (const f of FLOORS) HITS.push([f.t0, 3]);
+for (let k = 0; k < 9; k++) HITS.push([T.grid + k * BEAT / 2, 2.5]);
+
+const SOLO = new URLSearchParams(location.search).has('solo');   // lip-sync test: only Chavz talking, big, plain background
+function render(t) {
+  t = clamp(t, 0, DUR);
+  if (SOLO) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#E9E9E9'; cx.fillRect(0, 0, W, H); chavz(t, W / 2, 1075, 1050 / SPR, { noGest: true, free: true }); return; }
+  const [sx, sy] = (t < .02 || t > DUR - .3) ? [0, 0] : shake(t);
+  cx.setTransform(1, 0, 0, 1, sx, sy);
+  const w = wipeAt(t);
+  if (w) {
+    const [w0, p] = w, xc = wipeFront(p), prev = shotAt(w0 - 1e-3), next = shotAt(w0 + 1e-3);
+    prev[2](t);
+    cx.save(); poly(wipeRegion(xc).map(([x, y]) => [W - x, y])); cx.clip(); next[2](t); cx.restore();
+    band(W - xc, H / 2, 260, 3000, WIPE_A - Math.PI / 2, RED);
+  } else shotAt(t)[2](t);
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  { const [jx, jy] = (t < .02 || t > DUR - .3) ? [0, 0] : shake(t); cx.setTransform(1, 0, 0, 1, jx, jy); jumpChavz(t); cx.setTransform(1, 0, 0, 1, 0, 0); }
+  subtitles(t);
+  cx.globalCompositeOperation = 'multiply'; cx.globalAlpha = .5; cx.drawImage(fibre, 0, 0); cx.globalAlpha = 1;
+  cx.globalCompositeOperation = 'source-over';
+}
+
+// ============================================================ events (sound cues)
+const EV = []; const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(4), type, ...o });
+ev(1.34, 'stamp', { g: .7 }); ev(1.62, 'stamp', { g: .6 }); ev(2.58, 'slam', { g: .8 }); ev(3.46, 'stamp', { g: .6 });
+for (const w0 of WIPES) ev(w0 - .25, 'wipe');
+ev(T.mahal, 'slam', { g: 1 }); ev(6.18, 'slam', { g: .8 }); ev(7.54, 'slam', { g: .85 }); ev(8.28, 'stamp', { g: .9 }); ev(6.0, 'hop'); ev(6.36, 'land');
+ev(T.strips, 'cut'); for (let b = 1; b < 4; b++) ev(T.strips + b * BEAT * 2, 'stripcut'); ev(9.68, 'slam', { g: .7 }); ev(10.72, 'stamp', { g: .8 }); ev(9.4, 'hop'); ev(9.8, 'land');
+ev(T.deep, 'cut'); ev(11.92, 'marker', { d: .5 }); ev(12.56, 'iris'); ev(12.56, 'slam', { g: .6 });
+for (let k = 0; k < 9; k++) ev(T.grid + k * BEAT / 2, 'cell', { k }); ev(16.56, 'slam', { g: .9 });
+ev(T.pera, 'slam', { g: .9 }); ev(19.1, 'marker', { d: .25 }); ev(T.oras, 'slam', { g: .8 }); ev(T.pas, 'slam', { g: .7 }); ev(T.pag, 'slam', { g: .8 }); ev(23.0, 'stamp', { g: .6 });
+for (const t0 of [T.oras, T.pas, T.pag]) { ev(t0 + .12, 'hop'); ev(t0 + .42, 'land'); }
+ev(T.bahay, 'cut'); ev(25.04, 'type', { g: .5 }); ev(26.22, 'stamp', { g: .7 }); ev(27.5, 'marker', { d: .45 });
+ev(T.kain + .05, 'paper'); ev(T.kain + .05, 'slam', { g: .6 }); ev(30.16, 'marker', { d: .64 }); ev(30.16, 'cut');
+ev(T.acc - .1, 'stop'); for (const a of ACC) ev(a[0], 'rivet', { g: .9 }); ev(32.84, 'type', { g: .5 }); ev(34.92, 'stamp', { g: .9 });
+ev(T.tower, 'start'); for (const f of FLOORS) ev(f.t0, 'floor'); ev(37.54, 'slam', { g: .7 }); ev(SQ0, 'morph'); ev(41.1, 'stamp', { g: .7 });
+ev(T.ako, 'cut'); ev(44.58, 'slam', { g: 1 }); ev(SQ1 - .45, 'morph'); ev(45.0, 'type', { g: .5 });
+for (const [t0] of THREE) ev(t0, 'stamp', { g: .8 }); ev(47.2, 'hop'); ev(47.5, 'land'); ev(48.4, 'hop'); ev(48.7, 'land'); ev(49.3, 'slam', { g: .9 });
+ev(T.silence, 'silence'); ev(T.result, 'final'); ev(51.74, 'slam', { g: .9 }); ev(51.5, 'hop'); ev(51.84, 'land'); ev(53.76, 'stamp', { g: .7 }); ev(54.5, 'stamp', { g: .9 });
+ev(T.back, 'back'); ev(JIN0, 'hop'); ev(JIN1, 'land'); ev(JOUT0, 'hop'); ev(JOUT1, 'land');
+
+window.DUR = DUR; window.EV = EV; window.SUBS = SUBS; window.BEAT = BEAT; window.SQ = [SQ0, SQ1];
+window.render = render;
+window.TEXTS = t => { render(t); return []; };
+window.READY = true;
+render(+(new URLSearchParams(location.search).get('t') || 0));
+</script></body></html>

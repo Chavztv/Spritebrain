@@ -1,0 +1,879 @@
+1
+00:00:01,000 --> 00:00:03,359
+November 6, 2026.
+
+2
+00:00:03,859 --> 00:00:07,740
+Families who use an AI assistant called Ollie get a text message.
+
+3
+00:00:08,259 --> 00:00:10,820
+It's the last one Ollie will ever send.
+
+4
+00:00:11,439 --> 00:00:14,140
+Eight days later, a news site updates a list.
+
+5
+00:00:14,640 --> 00:00:17,359
+It has a name you don't usually see in tech news.
+
+6
+00:00:17,920 --> 00:00:19,379
+The AI graveyard.
+
+7
+00:00:20,000 --> 00:00:24,839
+On that list: an app that hit number one, a browser from the most famous
+
+8
+00:00:24,839 --> 00:00:29,179
+AI company in the world, and a startup that raised thirty-three million
+
+9
+00:00:29,179 --> 00:00:30,079
+dollars.
+
+10
+00:00:30,079 --> 00:00:31,000
+All dead.
+
+11
+00:00:31,399 --> 00:00:32,240
+All this year.
+
+12
+00:00:32,759 --> 00:00:34,320
+Here's what nobody tells you.
+
+13
+00:00:34,579 --> 00:00:36,679
+They didn't all die the same way.
+
+14
+00:00:37,020 --> 00:00:39,659
+And one of them was killed by its own family.
+
+15
+00:00:40,240 --> 00:00:41,219
+So who killed them?
+
+16
+00:00:41,719 --> 00:00:42,479
+I'm Chavz.
+
+17
+00:00:42,780 --> 00:00:45,560
+This is the AI graveyard of 2026.
+
+18
+00:00:46,079 --> 00:00:46,939
+Let's open the file.
+
+19
+00:00:47,399 --> 00:00:49,740
+Our first body is the most famous one.
+
+20
+00:00:50,079 --> 00:00:50,340
+Sora.
+
+21
+00:00:50,899 --> 00:00:52,380
+OpenAI's video app.
+
+22
+00:00:52,880 --> 00:00:54,840
+You typed a sentence and it made a video.
+
+23
+00:00:54,840 --> 00:00:56,359
+You could put yourself in it.
+
+24
+00:00:56,500 --> 00:00:57,359
+Your friends too.
+
+25
+00:00:57,840 --> 00:00:59,960
+For a few weeks, it was everywhere.
+
+26
+00:01:00,439 --> 00:01:01,979
+It also made people nervous.
+
+27
+00:01:02,479 --> 00:01:07,260
+When anyone can make a realistic video of anyone else, deepfakes stop being
+
+28
+00:01:07,260 --> 00:01:07,780
+a theory.
+
+29
+00:01:08,500 --> 00:01:10,219
+Sora had rules and watermarks.
+
+30
+00:01:10,640 --> 00:01:12,060
+The worry followed it anyway.
+
+31
+00:01:12,680 --> 00:01:15,379
+Then, quietly, something changed.
+
+32
+00:01:15,900 --> 00:01:20,219
+By the start of 2026, tracking data showed new installs falling.
+
+33
+00:01:20,640 --> 00:01:21,719
+Spending falling.
+
+34
+00:01:22,219 --> 00:01:23,379
+Month after month.
+
+35
+00:01:23,659 --> 00:01:26,939
+And there was a second problem, one users never saw.
+
+36
+00:01:27,500 --> 00:01:30,459
+Video is the most expensive thing an AI can make.
+
+37
+00:01:30,959 --> 00:01:33,260
+Every clip burns a lot of computing power.
+
+38
+00:01:33,739 --> 00:01:35,859
+Every new user meant a bigger bill.
+
+39
+00:01:36,400 --> 00:01:39,719
+On March 24, OpenAI posted a short message.
+
+40
+00:01:40,219 --> 00:01:43,819
+Sora was being discontinued, in the app and for developers.
+
+41
+00:01:44,439 --> 00:01:47,900
+The company said it had to make trade-offs on products with high compute
+
+42
+00:01:47,900 --> 00:01:48,400
+costs.
+
+43
+00:01:48,920 --> 00:01:50,120
+The research team stayed.
+
+44
+00:01:50,519 --> 00:01:51,359
+The app went.
+
+45
+00:01:51,939 --> 00:01:56,500
+OpenAI said that team would keep working on world simulation, research that
+
+46
+00:01:56,500 --> 00:01:59,400
+could one day help robots understand the physical world.
+
+47
+00:01:59,859 --> 00:02:03,319
+And users were told the company was looking at ways to let them save what
+
+48
+00:02:03,319 --> 00:02:03,959
+they had made.
+
+49
+00:02:04,459 --> 00:02:07,060
+So the star didn't die because people hated it.
+
+50
+00:02:07,260 --> 00:02:09,939
+It died because every fan cost money.
+
+51
+00:02:10,360 --> 00:02:11,039
+Case closed?
+
+52
+00:02:11,659 --> 00:02:12,419
+Not quite.
+
+53
+00:02:12,819 --> 00:02:16,139
+Because Sora wasn't the only app OpenAI killed this year.
+
+54
+00:02:16,539 --> 00:02:18,479
+The next one was its own browser.
+
+55
+00:02:19,039 --> 00:02:20,939
+October 2025.
+
+56
+00:02:21,300 --> 00:02:23,759
+OpenAI launches ChatGPT Atlas.
+
+57
+00:02:24,159 --> 00:02:26,840
+A full web browser with ChatGPT inside.
+
+58
+00:02:27,340 --> 00:02:31,159
+It could read pages for you, fill in forms, click around on its own.
+
+59
+00:02:31,500 --> 00:02:32,860
+It looked like the future.
+
+60
+00:02:33,439 --> 00:02:38,039
+Nine months later, on July 9, OpenAI announced Atlas was shutting down.
+
+61
+00:02:38,400 --> 00:02:40,360
+On August 9, it stopped working.
+
+62
+00:02:40,919 --> 00:02:41,680
+No scandal.
+
+63
+00:02:42,060 --> 00:02:42,620
+No rival.
+
+64
+00:02:43,039 --> 00:02:44,479
+Atlas didn't lose a fight.
+
+65
+00:02:45,060 --> 00:02:49,719
+OpenAI moved its best ideas into a new, all-in-one ChatGPT app.
+
+66
+00:02:50,120 --> 00:02:50,860
+Same company.
+
+67
+00:02:51,199 --> 00:02:52,379
+One app instead of two.
+
+68
+00:02:52,599 --> 00:02:56,020
+The parent made a new child, and the old one had to go.
+
+69
+00:02:56,520 --> 00:02:58,259
+The goodbye page was blunt.
+
+70
+00:02:58,800 --> 00:03:03,580
+Browsers need constant security updates, and OpenAI didn't want people stuck
+
+71
+00:03:03,580 --> 00:03:05,199
+on one that no longer got them.
+
+72
+00:03:05,560 --> 00:03:06,759
+Your chats were safe.
+
+73
+00:03:07,039 --> 00:03:08,099
+They live in your account.
+
+74
+00:03:08,560 --> 00:03:09,520
+But your bookmarks?
+
+75
+00:03:09,900 --> 00:03:10,939
+Those stayed behind.
+
+76
+00:03:11,419 --> 00:03:12,979
+Unless you exported them yourself.
+
+77
+00:03:13,479 --> 00:03:14,120
+Remember that.
+
+78
+00:03:14,340 --> 00:03:15,259
+It comes back.
+
+79
+00:03:15,259 --> 00:03:18,439
+And OpenAI wasn't the only family doing this.
+
+80
+00:03:18,819 --> 00:03:23,300
+In June, Notion said its email app, Notion Mail, would close on September
+
+81
+00:03:23,300 --> 00:03:24,099
+22.
+
+82
+00:03:24,500 --> 00:03:28,000
+The money and the people went to Notion's AI agent instead.
+
+83
+00:03:28,479 --> 00:03:29,939
+Emails were safe in Gmail.
+
+84
+00:03:30,680 --> 00:03:33,740
+Drafts, snippets and scheduled emails were not.
+
+85
+00:03:34,180 --> 00:03:35,919
+So now we have two killers.
+
+86
+00:03:36,460 --> 00:03:36,819
+Money.
+
+87
+00:03:36,819 --> 00:03:37,939
+And family.
+
+88
+00:03:38,360 --> 00:03:40,240
+But the next three graves are different.
+
+89
+00:03:40,759 --> 00:03:43,199
+These ones didn't have a family to fall back on.
+
+90
+00:03:43,199 --> 00:03:45,319
+Relay was an automation tool.
+
+91
+00:03:45,740 --> 00:03:50,840
+Little AI workflows: an email comes in, the AI sorts it, summarizes it,
+
+92
+00:03:50,919 --> 00:03:51,620
+sends a message.
+
+93
+00:03:52,099 --> 00:03:53,919
+It had real paying customers.
+
+94
+00:03:54,419 --> 00:03:57,560
+On July 16, Relay announced it was winding down.
+
+95
+00:03:58,020 --> 00:04:00,319
+Free accounts closed August 15.
+
+96
+00:04:00,439 --> 00:04:02,860
+Paid accounts closed September 14.
+
+97
+00:04:03,039 --> 00:04:05,620
+Users could export their workflows before the deadline.
+
+98
+00:04:06,139 --> 00:04:09,460
+After that, workspaces and saved logins would be deleted.
+
+99
+00:04:09,960 --> 00:04:11,539
+The company didn't give a reason.
+
+100
+00:04:11,539 --> 00:04:13,259
+Watch where the people went.
+
+101
+00:04:13,780 --> 00:04:16,019
+The founder and part of the team joined Google.
+
+102
+00:04:16,339 --> 00:04:17,100
+The Chrome team.
+
+103
+00:04:17,560 --> 00:04:18,319
+Then there's Yupp.
+
+104
+00:04:18,819 --> 00:04:22,379
+A site where people compared answers from different AI models and voted
+
+105
+00:04:22,379 --> 00:04:23,379
+on the best one.
+
+106
+00:04:23,600 --> 00:04:24,860
+Voters earned credits.
+
+107
+00:04:25,399 --> 00:04:29,040
+The plan was to sell those preferences to AI labs that wanted to know what
+
+108
+00:04:29,040 --> 00:04:29,699
+people liked.
+
+109
+00:04:30,199 --> 00:04:32,920
+It raised thirty-three million dollars.
+
+110
+00:04:32,920 --> 00:04:34,319
+Remember that number from the beginning?
+
+111
+00:04:34,819 --> 00:04:35,480
+This is it.
+
+112
+00:04:35,819 --> 00:04:39,899
+On March 31, less than a year after launch, Yupp shut down.
+
+113
+00:04:39,899 --> 00:04:42,560
+Its co-founder said the labs had moved on.
+
+114
+00:04:42,899 --> 00:04:47,759
+They wanted expert testers and AI agents doing real tasks, not crowds rating
+
+115
+00:04:47,759 --> 00:04:48,699
+chatbot answers.
+
+116
+00:04:49,220 --> 00:04:52,339
+The thing Yupp sold was something the buyers no longer needed.
+
+117
+00:04:52,779 --> 00:04:53,399
+And Ollie.
+
+118
+00:04:53,740 --> 00:04:55,379
+The family assistant from our opening.
+
+119
+00:04:55,800 --> 00:04:58,740
+It started as a meal planner and grew into a coordinator.
+
+120
+00:04:59,279 --> 00:05:00,879
+It lived in your text messages.
+
+121
+00:05:01,300 --> 00:05:02,899
+No app, just a phone number.
+
+122
+00:05:03,339 --> 00:05:06,279
+On October 30, the CEO announced the end.
+
+123
+00:05:06,680 --> 00:05:08,579
+On November 6, it closed.
+
+124
+00:05:08,579 --> 00:05:09,939
+Three startups.
+
+125
+00:05:10,339 --> 00:05:11,500
+Three different jobs.
+
+126
+00:05:11,980 --> 00:05:13,699
+Not one of them ran out of ideas.
+
+127
+00:05:14,060 --> 00:05:16,100
+They ran out of reasons to exist.
+
+128
+00:05:16,600 --> 00:05:18,279
+So far: six apps.
+
+129
+00:05:18,639 --> 00:05:19,759
+Three different killers.
+
+130
+00:05:20,139 --> 00:05:21,019
+Or so it looks.
+
+131
+00:05:21,379 --> 00:05:25,579
+Because if you line these graves up, the same fingerprint shows up on almost
+
+132
+00:05:25,579 --> 00:05:26,279
+every one.
+
+133
+00:05:26,519 --> 00:05:28,699
+Each of these products did one job.
+
+134
+00:05:29,079 --> 00:05:29,879
+Make a video.
+
+135
+00:05:30,259 --> 00:05:31,100
+Browse for you.
+
+136
+00:05:31,319 --> 00:05:32,079
+Run a workflow.
+
+137
+00:05:32,540 --> 00:05:33,300
+Rate an answer.
+
+138
+00:05:33,620 --> 00:05:34,259
+Plan dinner.
+
+139
+00:05:34,699 --> 00:05:37,620
+And each job became a button inside something bigger.
+
+140
+00:05:37,620 --> 00:05:41,379
+Investors have a word for what was missing: a moat.
+
+141
+00:05:41,639 --> 00:05:42,800
+Something hard to copy.
+
+142
+00:05:43,339 --> 00:05:46,540
+In AI, the brain is usually borrowed from a big lab.
+
+143
+00:05:46,959 --> 00:05:48,680
+The screen is easy to copy.
+
+144
+00:05:49,060 --> 00:05:51,519
+And the giants have more data and more money.
+
+145
+00:05:52,060 --> 00:05:55,800
+A lot of companies found out they were a nice screen on top of someone else's
+
+146
+00:05:55,800 --> 00:05:56,079
+brain.
+
+147
+00:05:56,620 --> 00:05:57,819
+Now look at Relay again.
+
+148
+00:05:58,220 --> 00:05:59,579
+Its people went to Google.
+
+149
+00:06:00,019 --> 00:06:02,819
+If you watched our last video, you've seen this move before.
+
+150
+00:06:03,259 --> 00:06:07,920
+Google paid about two point seven billion dollars in a deal for Character.AI's
+
+151
+00:06:07,920 --> 00:06:09,079
+founders and technology.
+
+152
+00:06:09,600 --> 00:06:13,339
+In October 2026, Character.AI filed for bankruptcy.
+
+153
+00:06:13,860 --> 00:06:16,160
+The big company doesn't always buy the startup.
+
+154
+00:06:16,579 --> 00:06:18,279
+Sometimes it just takes the people.
+
+155
+00:06:18,740 --> 00:06:20,459
+The customers get a shutdown email.
+
+156
+00:06:20,839 --> 00:06:22,360
+The talent gets a new badge.
+
+157
+00:06:22,879 --> 00:06:24,360
+Which brings us to the twist.
+
+158
+00:06:24,779 --> 00:06:28,319
+We've been calling 2026 the year of the AI graveyard.
+
+159
+00:06:28,819 --> 00:06:31,259
+But this graveyard didn't open in 2026.
+
+160
+00:06:31,600 --> 00:06:34,139
+It opened a year earlier, with a gadget.
+
+161
+00:06:34,139 --> 00:06:36,180
+The Humane AI Pin.
+
+162
+00:06:36,639 --> 00:06:37,639
+Six hundred ninety-nine dollars.
+
+163
+00:06:38,319 --> 00:06:39,519
+You clipped it to your shirt.
+
+164
+00:06:39,879 --> 00:06:40,500
+No screen.
+
+165
+00:06:40,779 --> 00:06:42,360
+Just an AI you talked to.
+
+166
+00:06:42,779 --> 00:06:47,019
+In February 2025, Humane announced the pins would stop working at the end
+
+167
+00:06:47,019 --> 00:06:47,560
+of the month.
+
+168
+00:06:47,980 --> 00:06:52,360
+On February 28, the servers went dark, and customer data was deleted.
+
+169
+00:06:52,939 --> 00:06:56,992
+HP bought what was left, the team and the patents, for about one hundred
+
+170
+00:06:56,992 --> 00:06:58,399
+sixteen million dollars.
+
+171
+00:06:58,399 --> 00:07:00,019
+The value walked out the door.
+
+172
+00:07:00,459 --> 00:07:03,620
+The people who paid were left with a very expensive paperweight.
+
+173
+00:07:03,620 --> 00:07:04,879
+That was the warning.
+
+174
+00:07:05,399 --> 00:07:07,620
+Almost everyone in this video ignored it.
+
+175
+00:07:07,939 --> 00:07:09,579
+And remember those bookmarks in Atlas?
+
+176
+00:07:10,079 --> 00:07:11,060
+Here's why they matter.
+
+177
+00:07:11,500 --> 00:07:13,779
+Every one of these deaths came with a deadline.
+
+178
+00:07:14,259 --> 00:07:14,620
+Atlas:
+
+179
+00:07:15,300 --> 00:07:17,579
+export your bookmarks, they don't move by themselves.
+
+180
+00:07:18,100 --> 00:07:21,819
+Notion: drafts, snippets and scheduled emails, deleted.
+
+181
+00:07:22,339 --> 00:07:25,879
+Relay: workspaces and saved logins, wiped at the end.
+
+182
+00:07:26,319 --> 00:07:29,500
+Humane: customer data, deleted on the last day.
+
+183
+00:07:29,899 --> 00:07:31,819
+Most companies gave a few weeks' notice.
+
+184
+00:07:31,980 --> 00:07:32,800
+Some gave less.
+
+185
+00:07:32,800 --> 00:07:35,319
+If you missed the email, you missed the window.
+
+186
+00:07:35,720 --> 00:07:37,519
+The graveyard doesn't just take apps.
+
+187
+00:07:37,819 --> 00:07:39,839
+It takes whatever you left inside them.
+
+188
+00:07:40,199 --> 00:07:40,600
+So.
+
+189
+00:07:40,600 --> 00:07:42,660
+Who killed the apps of 2026?
+
+190
+00:07:43,220 --> 00:07:45,019
+Let's look at the board one last time.
+
+191
+00:07:45,519 --> 00:07:46,480
+Sora, the star.
+
+192
+00:07:47,000 --> 00:07:48,040
+Atlas, the browser.
+
+193
+00:07:48,500 --> 00:07:49,839
+Notion Mail, the inbox.
+
+194
+00:07:50,339 --> 00:07:51,480
+Relay, the workflow.
+
+195
+00:07:51,920 --> 00:07:53,040
+Yupp, the voting booth.
+
+196
+00:07:53,420 --> 00:07:54,620
+Ollie, the family helper.
+
+197
+00:07:54,899 --> 00:07:58,339
+And in the corner, from a year earlier, the pin that warned us.
+
+198
+00:07:58,680 --> 00:08:01,139
+The obvious answer is three different killers.
+
+199
+00:08:01,639 --> 00:08:02,680
+Cost killed Sora.
+
+200
+00:08:02,680 --> 00:08:05,420
+Family killed Atlas and Notion Mail.
+
+201
+00:08:05,879 --> 00:08:08,279
+Giants killed Relay, Yupp and Ollie.
+
+202
+00:08:08,939 --> 00:08:09,720
+But look closer.
+
+203
+00:08:10,220 --> 00:08:12,399
+It's one killer wearing three masks.
+
+204
+00:08:13,019 --> 00:08:16,319
+Every one of these products depended on something it didn't own.
+
+205
+00:08:16,720 --> 00:08:17,740
+A model it rented.
+
+206
+00:08:18,220 --> 00:08:19,740
+A platform that could copy it.
+
+207
+00:08:20,100 --> 00:08:21,920
+A parent that could change its mind.
+
+208
+00:08:22,339 --> 00:08:24,519
+A bill that grew faster than its users.
+
+209
+00:08:25,160 --> 00:08:28,740
+Every question you ask an AI costs the company real money.
+
+210
+00:08:29,139 --> 00:08:31,740
+A normal app gets cheaper per user as it grows.
+
+211
+00:08:31,740 --> 00:08:34,139
+Many AI apps don't.
+
+212
+00:08:34,320 --> 00:08:38,919
+So the survivors are the ones who own something hard to copy, or the giants
+
+213
+00:08:38,919 --> 00:08:42,159
+who can spread that cost across hundreds of millions of users.
+
+214
+00:08:42,879 --> 00:08:44,320
+The AI boom is real.
+
+215
+00:08:44,720 --> 00:08:46,460
+But every boom has a graveyard.
+
+216
+00:08:47,039 --> 00:08:49,940
+In the gold rush, plenty of miners went home with nothing.
+
+217
+00:08:50,740 --> 00:08:54,259
+2026 is the year AI started counting its tombstones.
+
+218
+00:08:54,860 --> 00:08:55,580
+Case closed.
+
+219
+00:08:56,000 --> 00:08:56,779
+I'm Chavz.
+
+220
+00:08:56,919 --> 00:08:57,860
+See you in the next file.

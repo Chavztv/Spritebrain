@@ -1,0 +1,617 @@
+[
+ {
+  "start": 0.0,
+  "end": 0.68,
+  "word": "skill"
+ },
+ {
+  "start": 0.68,
+  "end": 1.68,
+  "word": ".md"
+ },
+ {
+  "start": 1.68,
+  "end": 2.42,
+  "word": "Yan"
+ },
+ {
+  "start": 2.42,
+  "end": 2.62,
+  "word": "ang"
+ },
+ {
+  "start": 2.62,
+  "end": 3.02,
+  "word": "puso"
+ },
+ {
+  "start": 3.02,
+  "end": 3.24,
+  "word": "ng"
+ },
+ {
+  "start": 3.24,
+  "end": 3.7,
+  "word": "bawat"
+ },
+ {
+  "start": 3.7,
+  "end": 3.98,
+  "word": "cloud"
+ },
+ {
+  "start": 3.98,
+  "end": 4.34,
+  "word": "skill."
+ },
+ {
+  "start": 4.78,
+  "end": 5.12,
+  "word": "Scan"
+ },
+ {
+  "start": 5.12,
+  "end": 5.6,
+  "word": "natin."
+ },
+ {
+  "start": 6.28,
+  "end": 6.42,
+  "word": "Sa"
+ },
+ {
+  "start": 6.42,
+  "end": 6.88,
+  "word": "labas,"
+ },
+ {
+  "start": 7.08,
+  "end": 7.3,
+  "word": "isang"
+ },
+ {
+  "start": 7.3,
+  "end": 7.62,
+  "word": "folder"
+ },
+ {
+  "start": 7.62,
+  "end": 7.84,
+  "word": "lang"
+ },
+ {
+  "start": 7.84,
+  "end": 8.16,
+  "word": "siya."
+ },
+ {
+  "start": 8.72,
+  "end": 8.84,
+  "word": "Sa"
+ },
+ {
+  "start": 8.84,
+  "end": 9.08,
+  "word": "taas"
+ },
+ {
+  "start": 9.08,
+  "end": 9.22,
+  "word": "ng"
+ },
+ {
+  "start": 9.22,
+  "end": 9.54,
+  "word": "file,"
+ },
+ {
+  "start": 9.9,
+  "end": 10.22,
+  "word": "dalawang"
+ },
+ {
+  "start": 10.22,
+  "end": 10.62,
+  "word": "bagay."
+ },
+ {
+  "start": 11.1,
+  "end": 11.2,
+  "word": "Ang"
+ },
+ {
+  "start": 11.2,
+  "end": 11.7,
+  "word": "pangalan"
+ },
+ {
+  "start": 11.7,
+  "end": 12.22,
+  "word": "at"
+ },
+ {
+  "start": 12.22,
+  "end": 12.38,
+  "word": "kung"
+ },
+ {
+  "start": 12.38,
+  "end": 12.7,
+  "word": "kailan"
+ },
+ {
+  "start": 12.7,
+  "end": 12.88,
+  "word": "siya"
+ },
+ {
+  "start": 12.88,
+  "end": 13.54,
+  "word": "gagamitin."
+ },
+ {
+  "start": 14.06,
+  "end": 14.3,
+  "word": "Yan"
+ },
+ {
+  "start": 14.3,
+  "end": 14.42,
+  "word": "ang"
+ },
+ {
+  "start": 14.42,
+  "end": 14.88,
+  "word": "binabasa"
+ },
+ {
+  "start": 14.88,
+  "end": 15.02,
+  "word": "ni"
+ },
+ {
+  "start": 15.02,
+  "end": 15.34,
+  "word": "cloud"
+ },
+ {
+  "start": 15.34,
+  "end": 15.66,
+  "word": "para"
+ },
+ {
+  "start": 15.66,
+  "end": 16.12,
+  "word": "malaman"
+ },
+ {
+  "start": 16.12,
+  "end": 16.38,
+  "word": "kung"
+ },
+ {
+  "start": 16.38,
+  "end": 16.74,
+  "word": "kailan"
+ },
+ {
+  "start": 16.74,
+  "end": 16.9,
+  "word": "niya"
+ },
+ {
+  "start": 16.9,
+  "end": 17.4,
+  "word": "bubuksan"
+ },
+ {
+  "start": 17.4,
+  "end": 17.5,
+  "word": "ng"
+ },
+ {
+  "start": 17.5,
+  "end": 17.78,
+  "word": "skill."
+ },
+ {
+  "start": 18.54,
+  "end": 18.64,
+  "word": "Sa"
+ },
+ {
+  "start": 18.64,
+  "end": 19.12,
+  "word": "ilalim,"
+ },
+ {
+  "start": 19.56,
+  "end": 19.64,
+  "word": "ang"
+ },
+ {
+  "start": 19.64,
+  "end": 20.04,
+  "word": "steps."
+ },
+ {
+  "start": 20.64,
+  "end": 20.98,
+  "word": "Parang"
+ },
+ {
+  "start": 20.98,
+  "end": 21.36,
+  "word": "recipe"
+ },
+ {
+  "start": 21.36,
+  "end": 21.56,
+  "word": "na"
+ },
+ {
+  "start": 21.56,
+  "end": 22.12,
+  "word": "sinusunod"
+ },
+ {
+  "start": 22.12,
+  "end": 22.32,
+  "word": "niya"
+ },
+ {
+  "start": 22.32,
+  "end": 22.6,
+  "word": "bawat"
+ },
+ {
+  "start": 22.6,
+  "end": 23.16,
+  "word": "beses."
+ },
+ {
+  "start": 23.64,
+  "end": 23.9,
+  "word": "May"
+ },
+ {
+  "start": 23.9,
+  "end": 24.36,
+  "word": "references"
+ },
+ {
+  "start": 24.36,
+  "end": 24.86,
+  "word": "folder"
+ },
+ {
+  "start": 24.86,
+  "end": 25.42,
+  "word": "para"
+ },
+ {
+  "start": 25.42,
+  "end": 25.58,
+  "word": "sa"
+ },
+ {
+  "start": 25.58,
+  "end": 25.74,
+  "word": "mga"
+ },
+ {
+  "start": 25.74,
+  "end": 26.16,
+  "word": "habang"
+ },
+ {
+  "start": 26.16,
+  "end": 26.5,
+  "word": "notes."
+ },
+ {
+  "start": 26.98,
+  "end": 27.5,
+  "word": "Binubuksan"
+ },
+ {
+  "start": 27.5,
+  "end": 27.66,
+  "word": "lang"
+ },
+ {
+  "start": 27.66,
+  "end": 28.3,
+  "word": "pagkailaman."
+ },
+ {
+  "start": 28.3,
+  "end": 29.08,
+  "word": "May"
+ },
+ {
+  "start": 29.08,
+  "end": 29.38,
+  "word": "scripts"
+ },
+ {
+  "start": 29.38,
+  "end": 29.82,
+  "word": "folder"
+ },
+ {
+  "start": 29.82,
+  "end": 30.12,
+  "word": "din."
+ },
+ {
+  "start": 30.52,
+  "end": 30.7,
+  "word": "Mga"
+ },
+ {
+  "start": 30.7,
+  "end": 30.98,
+  "word": "tool"
+ },
+ {
+  "start": 30.98,
+  "end": 31.18,
+  "word": "na"
+ },
+ {
+  "start": 31.18,
+  "end": 31.46,
+  "word": "pwede"
+ },
+ {
+  "start": 31.46,
+  "end": 31.66,
+  "word": "niyang"
+ },
+ {
+  "start": 31.66,
+  "end": 32.02,
+  "word": "iran."
+ },
+ {
+  "start": 32.54,
+  "end": 32.98,
+  "word": "Ako,"
+ },
+ {
+  "start": 33.26,
+  "end": 33.42,
+  "word": "may"
+ },
+ {
+  "start": 33.42,
+  "end": 33.76,
+  "word": "tatlong"
+ },
+ {
+  "start": 33.76,
+  "end": 34.12,
+  "word": "skills."
+ },
+ {
+  "start": 34.78,
+  "end": 34.94,
+  "word": "Isa"
+ },
+ {
+  "start": 34.94,
+  "end": 35.04,
+  "word": "sa"
+ },
+ {
+  "start": 35.04,
+  "end": 35.4,
+  "word": "script,"
+ },
+ {
+  "start": 35.94,
+  "end": 36.1,
+  "word": "isa"
+ },
+ {
+  "start": 36.1,
+  "end": 36.16,
+  "word": "sa"
+ },
+ {
+  "start": 36.16,
+  "end": 36.5,
+  "word": "video,"
+ },
+ {
+  "start": 37.12,
+  "end": 37.2,
+  "word": "isa"
+ },
+ {
+  "start": 37.2,
+  "end": 37.3,
+  "word": "sa"
+ },
+ {
+  "start": 37.3,
+  "end": 37.88,
+  "word": "pagpost."
+ },
+ {
+  "start": 38.4,
+  "end": 38.64,
+  "word": "Isang"
+ },
+ {
+  "start": 38.64,
+  "end": 38.94,
+  "word": "salita"
+ },
+ {
+  "start": 38.94,
+  "end": 39.18,
+  "word": "ko"
+ },
+ {
+  "start": 39.18,
+  "end": 39.32,
+  "word": "lang."
+ },
+ {
+  "start": 39.7,
+  "end": 39.98,
+  "word": "Alam"
+ },
+ {
+  "start": 39.98,
+  "end": 40.12,
+  "word": "na"
+ },
+ {
+  "start": 40.12,
+  "end": 40.3,
+  "word": "niya"
+ },
+ {
+  "start": 40.3,
+  "end": 40.38,
+  "word": "ang"
+ },
+ {
+  "start": 40.38,
+  "end": 40.64,
+  "word": "buong"
+ },
+ {
+  "start": 40.64,
+  "end": 41.24,
+  "word": "proseso."
+ },
+ {
+  "start": 41.74,
+  "end": 41.98,
+  "word": "Pag"
+ },
+ {
+  "start": 41.98,
+  "end": 42.16,
+  "word": "may"
+ },
+ {
+  "start": 42.16,
+  "end": 42.46,
+  "word": "bago"
+ },
+ {
+  "start": 42.46,
+  "end": 42.64,
+  "word": "akong"
+ },
+ {
+  "start": 42.64,
+  "end": 43.16,
+  "word": "gawain."
+ },
+ {
+  "start": 43.58,
+  "end": 43.92,
+  "word": "Gagawa"
+ },
+ {
+  "start": 43.92,
+  "end": 44.06,
+  "word": "lang"
+ },
+ {
+  "start": 44.06,
+  "end": 44.26,
+  "word": "ako"
+ },
+ {
+  "start": 44.26,
+  "end": 44.34,
+  "word": "ng"
+ },
+ {
+  "start": 44.34,
+  "end": 44.72,
+  "word": "bagong"
+ },
+ {
+  "start": 44.72,
+  "end": 45.14,
+  "word": "folder"
+ },
+ {
+  "start": 45.14,
+  "end": 45.38,
+  "word": "at"
+ },
+ {
+  "start": 45.38,
+  "end": 45.88,
+  "word": "susulat"
+ },
+ {
+  "start": 45.88,
+  "end": 46.0,
+  "word": "ng"
+ },
+ {
+  "start": 46.0,
+  "end": 46.38,
+  "word": "steps."
+ },
+ {
+  "start": 46.9,
+  "end": 47.16,
+  "word": "Kaya"
+ },
+ {
+  "start": 47.16,
+  "end": 47.3,
+  "word": "pag"
+ },
+ {
+  "start": 47.3,
+  "end": 47.78,
+  "word": "tinawag"
+ },
+ {
+  "start": 47.78,
+  "end": 47.9,
+  "word": "ko"
+ },
+ {
+  "start": 47.9,
+  "end": 48.46,
+  "word": "siya,"
+ },
+ {
+  "start": 48.52,
+  "end": 48.62,
+  "word": "ang"
+ },
+ {
+  "start": 48.62,
+  "end": 48.98,
+  "word": "unan"
+ },
+ {
+  "start": 48.98,
+  "end": 49.1,
+  "word": "niyang"
+ },
+ {
+  "start": 49.1,
+  "end": 49.66,
+  "word": "binabasa,"
+ },
+ {
+  "start": 50.68,
+  "end": 51.28,
+  "word": "ang..."
+ }
+]

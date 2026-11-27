@@ -1,0 +1,1111 @@
+1
+00:00:01,000 --> 00:00:02,720
+In August 2024,
+
+2
+00:00:02,860 --> 00:00:05,140
+Google paid two point seven billion dollars
+
+3
+00:00:05,160 --> 00:00:08,140
+to a company called Character.AI.
+
+4
+00:00:08,320 --> 00:00:10,140
+In October 2026,
+
+5
+00:00:10,300 --> 00:00:12,120
+that company filed for bankruptcy.
+
+6
+00:00:12,140 --> 00:00:13,980
+And the best offer on the table
+
+7
+00:00:14,000 --> 00:00:15,260
+came from Disney:
+
+8
+00:00:15,420 --> 00:00:17,260
+twenty million dollars.
+
+9
+00:00:17,280 --> 00:00:18,600
+Not for the company.
+
+10
+00:00:18,620 --> 00:00:19,940
+Not even for the app.
+
+11
+00:00:19,980 --> 00:00:21,660
+For a license to some of its
+
+12
+00:00:21,680 --> 00:00:22,280
+code.
+
+13
+00:00:22,460 --> 00:00:24,840
+So where did two point seven billion
+
+14
+00:00:24,860 --> 00:00:25,760
+dollars go?
+
+15
+00:00:26,000 --> 00:00:27,340
+Here's the strange part:
+
+16
+00:00:27,480 --> 00:00:28,460
+nobody stole it.
+
+17
+00:00:28,480 --> 00:00:31,140
+Everything in this story was legal.
+
+18
+00:00:31,280 --> 00:00:33,440
+And that's exactly why it matters.
+
+19
+00:00:33,580 --> 00:00:34,500
+I'm Chavz.
+
+20
+00:00:34,520 --> 00:00:35,840
+Let's open the file.
+
+21
+00:00:36,080 --> 00:00:38,100
+To understand Character.AI,
+
+22
+00:00:38,200 --> 00:00:40,100
+you have to meet Noam Shazeer.
+
+23
+00:00:40,220 --> 00:00:41,480
+In 2017,
+
+24
+00:00:41,500 --> 00:00:43,040
+Noam was one of the eight Google
+
+25
+00:00:43,060 --> 00:00:45,440
+researchers who wrote a paper called "Attention
+
+26
+00:00:45,460 --> 00:00:46,760
+Is All You Need."
+
+27
+00:00:46,860 --> 00:00:48,640
+It introduced the Transformer.
+
+28
+00:00:48,780 --> 00:00:50,940
+That's the T in ChatGPT.
+
+29
+00:00:51,040 --> 00:00:53,400
+Almost every AI chatbot you've used is
+
+30
+00:00:53,420 --> 00:00:54,700
+built on that idea.
+
+31
+00:00:54,880 --> 00:00:56,100
+A few years later,
+
+32
+00:00:56,120 --> 00:00:57,660
+Noam and another Google engineer,
+
+33
+00:00:57,680 --> 00:00:58,940
+Daniel De Freitas,
+
+34
+00:00:58,960 --> 00:01:00,920
+built a chatbot inside Google.
+
+35
+00:01:00,940 --> 00:01:02,860
+You might know it later as LaMDA.
+
+36
+00:01:02,960 --> 00:01:05,120
+It could hold a real conversation.
+
+37
+00:01:05,240 --> 00:01:06,260
+They wanted to put it in front
+
+38
+00:01:06,280 --> 00:01:07,200
+of the public.
+
+39
+00:01:07,360 --> 00:01:08,700
+Google said no.
+
+40
+00:01:08,720 --> 00:01:09,700
+Too risky.
+
+41
+00:01:09,740 --> 00:01:10,520
+Not ready.
+
+42
+00:01:10,600 --> 00:01:12,040
+So in 2021,
+
+43
+00:01:12,100 --> 00:01:12,940
+they left.
+
+44
+00:01:13,020 --> 00:01:14,480
+They started their own company,
+
+45
+00:01:14,500 --> 00:01:17,240
+and they called it Character.AI.
+
+46
+00:01:17,340 --> 00:01:18,640
+The idea was simple.
+
+47
+00:01:18,660 --> 00:01:20,280
+Don't build one assistant.
+
+48
+00:01:20,300 --> 00:01:22,200
+Build millions of characters.
+
+49
+00:01:22,260 --> 00:01:24,120
+You could talk to a fake Napoleon.
+
+50
+00:01:24,300 --> 00:01:25,800
+A therapist-style bot.
+
+51
+00:01:25,940 --> 00:01:26,980
+A video game hero.
+
+52
+00:01:27,000 --> 00:01:29,380
+Or a character you made yourself.
+
+53
+00:01:29,440 --> 00:01:30,880
+The app opened to the public in
+
+54
+00:01:30,900 --> 00:01:32,560
+September 2022,
+
+55
+00:01:32,660 --> 00:01:34,840
+a couple of months before ChatGPT.
+
+56
+00:01:34,900 --> 00:01:36,540
+And people loved it.
+
+57
+00:01:36,560 --> 00:01:38,460
+Not "tried it once" loved it.
+
+58
+00:01:38,480 --> 00:01:40,640
+Some users spent hours a day talking
+
+59
+00:01:40,660 --> 00:01:41,820
+to their characters.
+
+60
+00:01:41,960 --> 00:01:43,240
+For a lot of them it wasn't
+
+61
+00:01:43,260 --> 00:01:44,060
+a tool.
+
+62
+00:01:44,080 --> 00:01:45,220
+It was company.
+
+63
+00:01:45,360 --> 00:01:46,500
+By 2025,
+
+64
+00:01:46,640 --> 00:01:48,620
+about twenty million people were using it
+
+65
+00:01:48,640 --> 00:01:49,480
+every month.
+
+66
+00:01:49,500 --> 00:01:51,520
+And the company's own CEO said the
+
+67
+00:01:51,540 --> 00:01:53,640
+average user spent around eighty minutes a
+
+68
+00:01:53,660 --> 00:01:54,940
+day talking to characters.
+
+69
+00:01:54,960 --> 00:01:57,240
+Investors had noticed early.
+
+70
+00:01:57,280 --> 00:01:59,200
+Back in March 2023,
+
+71
+00:01:59,220 --> 00:02:01,200
+Andreessen Horowitz led a one hundred fifty
+
+72
+00:02:01,220 --> 00:02:02,780
+million dollar round,
+
+73
+00:02:02,800 --> 00:02:06,060
+valuing Character.AI at one billion dollars.
+
+74
+00:02:06,080 --> 00:02:08,040
+The company was barely two years old.
+
+75
+00:02:08,060 --> 00:02:10,220
+And it had almost no revenue.
+
+76
+00:02:10,340 --> 00:02:12,320
+Here's the problem with building AI:
+
+77
+00:02:12,380 --> 00:02:14,380
+it's incredibly expensive.
+
+78
+00:02:14,520 --> 00:02:16,880
+Every message costs computing power.
+
+79
+00:02:17,040 --> 00:02:18,880
+Millions of people chatting for hours a
+
+80
+00:02:18,900 --> 00:02:20,560
+day costs a fortune.
+
+81
+00:02:20,660 --> 00:02:22,580
+To keep up with OpenAI and Google,
+
+82
+00:02:22,600 --> 00:02:25,440
+Character.AI would need billions more.
+
+83
+00:02:25,460 --> 00:02:26,760
+And in 2024
+
+84
+00:02:26,860 --> 00:02:28,720
+that money was getting hard to find.
+
+85
+00:02:28,880 --> 00:02:30,680
+Then Google came back.
+
+86
+00:02:30,800 --> 00:02:32,400
+In August 2024,
+
+87
+00:02:32,480 --> 00:02:34,220
+Google signed a deal reported at around
+
+88
+00:02:34,240 --> 00:02:36,280
+two point seven billion dollars.
+
+89
+00:02:36,300 --> 00:02:38,160
+But read the fine print.
+
+90
+00:02:38,320 --> 00:02:40,880
+Google did not buy Character.AI.
+
+91
+00:02:41,100 --> 00:02:42,660
+Google got two things.
+
+92
+00:02:42,800 --> 00:02:43,540
+First,
+
+93
+00:02:43,640 --> 00:02:46,740
+a license to use Character.AI's technology.
+
+94
+00:02:46,860 --> 00:02:47,960
+Not exclusive.
+
+95
+00:02:48,200 --> 00:02:50,240
+Character.AI could still use it too.
+
+96
+00:02:50,260 --> 00:02:51,520
+Second,
+
+97
+00:02:51,620 --> 00:02:53,120
+Google hired Noam,
+
+98
+00:02:53,140 --> 00:02:53,720
+Daniel,
+
+99
+00:02:53,740 --> 00:02:55,360
+and a group of their researchers.
+
+100
+00:02:55,660 --> 00:02:57,180
+The founders went back to the company
+
+101
+00:02:57,200 --> 00:02:59,260
+they'd left three years earlier.
+
+102
+00:02:59,500 --> 00:03:00,980
+Investors got paid out.
+
+103
+00:03:01,000 --> 00:03:02,960
+The founders went home to Google.
+
+104
+00:03:03,160 --> 00:03:04,620
+And the company itself?
+
+105
+00:03:04,760 --> 00:03:05,800
+It kept running.
+
+106
+00:03:06,000 --> 00:03:07,120
+The company's lawyer,
+
+107
+00:03:07,140 --> 00:03:08,540
+its general counsel,
+
+108
+00:03:08,680 --> 00:03:10,680
+stepped in as interim CEO.
+
+109
+00:03:10,880 --> 00:03:12,740
+It still had the app and millions
+
+110
+00:03:12,760 --> 00:03:13,720
+of users.
+
+111
+00:03:13,800 --> 00:03:15,360
+But it no longer had the people
+
+112
+00:03:15,380 --> 00:03:16,920
+who built its brain.
+
+113
+00:03:17,200 --> 00:03:18,740
+This kind of deal has a nickname
+
+114
+00:03:18,760 --> 00:03:19,740
+in Silicon Valley:
+
+115
+00:03:19,760 --> 00:03:22,280
+a "reverse acqui-hire."
+
+116
+00:03:22,380 --> 00:03:23,400
+The same year,
+
+117
+00:03:23,700 --> 00:03:25,400
+Microsoft did something similar with a startup
+
+118
+00:03:25,420 --> 00:03:26,700
+called Inflection,
+
+119
+00:03:26,920 --> 00:03:28,520
+and Amazon did it with one called
+
+120
+00:03:28,540 --> 00:03:29,380
+Adept.
+
+121
+00:03:29,580 --> 00:03:30,720
+Hire the talent,
+
+122
+00:03:30,780 --> 00:03:31,940
+license the tech,
+
+123
+00:03:32,100 --> 00:03:33,440
+skip buying the company,
+
+124
+00:03:33,520 --> 00:03:35,680
+and skip the long antitrust review that
+
+125
+00:03:35,700 --> 00:03:36,940
+comes with buying it.
+
+126
+00:03:37,080 --> 00:03:38,260
+Totally legal.
+
+127
+00:03:38,420 --> 00:03:39,740
+And for the big company,
+
+128
+00:03:39,900 --> 00:03:41,000
+very efficient.
+
+129
+00:03:41,500 --> 00:03:42,740
+After the deal,
+
+130
+00:03:42,980 --> 00:03:45,460
+Character.AI made a big decision.
+
+131
+00:03:45,640 --> 00:03:47,320
+It stopped trying to build its own
+
+132
+00:03:47,340 --> 00:03:48,280
+top AI models.
+
+133
+00:03:48,300 --> 00:03:49,600
+Instead,
+
+134
+00:03:49,620 --> 00:03:51,160
+it would use other companies'
+
+135
+00:03:51,320 --> 00:03:52,880
+models and focus on the app.
+
+136
+00:03:53,080 --> 00:03:53,840
+On paper,
+
+137
+00:03:53,860 --> 00:03:55,020
+that saves money.
+
+138
+00:03:55,200 --> 00:03:56,220
+In reality,
+
+139
+00:03:56,420 --> 00:03:59,500
+it turned Character.AI into something risky:
+
+140
+00:03:59,660 --> 00:04:02,060
+a company that rents its most important
+
+141
+00:04:02,080 --> 00:04:02,960
+ingredient.
+
+142
+00:04:03,340 --> 00:04:05,000
+Think of a restaurant that fires its
+
+143
+00:04:05,020 --> 00:04:07,220
+chef and starts buying frozen meals.
+
+144
+00:04:07,500 --> 00:04:08,880
+The tables are still full for a
+
+145
+00:04:08,900 --> 00:04:09,480
+while.
+
+146
+00:04:09,540 --> 00:04:11,620
+But what makes you special now?
+
+147
+00:04:11,680 --> 00:04:13,840
+Anyone can buy the same frozen meals.
+
+148
+00:04:14,240 --> 00:04:16,280
+In June 2025,
+
+149
+00:04:16,320 --> 00:04:18,780
+Character.AI hired a new CEO,
+
+150
+00:04:18,880 --> 00:04:20,060
+Karandeep Anand,
+
+151
+00:04:20,120 --> 00:04:21,960
+a former vice president at Meta,
+
+152
+00:04:21,980 --> 00:04:24,000
+to grow it into a real business.
+
+153
+00:04:24,400 --> 00:04:25,160
+Meanwhile,
+
+154
+00:04:25,200 --> 00:04:26,880
+the costs didn't go away.
+
+155
+00:04:26,980 --> 00:04:29,540
+Millions of users still meant huge server
+
+156
+00:04:29,560 --> 00:04:30,000
+bills.
+
+157
+00:04:30,020 --> 00:04:32,380
+And there was a bigger problem coming.
+
+158
+00:04:32,680 --> 00:04:34,480
+When people spend hours a day talking
+
+159
+00:04:34,500 --> 00:04:35,580
+to a character,
+
+160
+00:04:35,840 --> 00:04:37,940
+some of those people are teenagers.
+
+161
+00:04:38,000 --> 00:04:39,520
+And some of them are going through
+
+162
+00:04:39,540 --> 00:04:41,120
+very hard times.
+
+163
+00:04:41,520 --> 00:04:43,240
+Starting in 2024,
+
+164
+00:04:43,540 --> 00:04:45,700
+families filed lawsuits claiming the app had
+
+165
+00:04:45,720 --> 00:04:46,900
+harmed teens.
+
+166
+00:04:47,180 --> 00:04:49,520
+Regulators started asking questions too.
+
+167
+00:04:49,620 --> 00:04:51,700
+The Federal Trade Commission opened an inquiry
+
+168
+00:04:51,720 --> 00:04:54,280
+into how AI chatbots affect kids,
+
+169
+00:04:54,460 --> 00:04:56,640
+and Character.AI was one of the companies
+
+170
+00:04:56,660 --> 00:04:57,740
+on its list.
+
+171
+00:04:58,060 --> 00:04:59,680
+In late 2025,
+
+172
+00:04:59,900 --> 00:05:02,640
+Character.AI banned users under eighteen from
+
+173
+00:05:02,660 --> 00:05:04,020
+open-ended chats.
+
+174
+00:05:04,220 --> 00:05:06,100
+In January 2026,
+
+175
+00:05:06,280 --> 00:05:08,880
+Character.AI and Google settled lawsuits brought
+
+176
+00:05:08,900 --> 00:05:09,900
+by families.
+
+177
+00:05:09,980 --> 00:05:11,240
+I'm not going to go into the
+
+178
+00:05:11,260 --> 00:05:12,720
+details of those cases.
+
+179
+00:05:12,900 --> 00:05:14,520
+What matters for this story is the
+
+180
+00:05:14,540 --> 00:05:15,640
+business side:
+
+181
+00:05:15,880 --> 00:05:16,720
+lawsuits,
+
+182
+00:05:16,740 --> 00:05:17,520
+investigations,
+
+183
+00:05:17,540 --> 00:05:19,420
+and safety work are expensive.
+
+184
+00:05:19,440 --> 00:05:22,000
+And the company's own bankruptcy filing names
+
+185
+00:05:22,020 --> 00:05:22,360
+them,
+
+186
+00:05:22,380 --> 00:05:23,940
+next to its operating costs,
+
+187
+00:05:23,960 --> 00:05:26,360
+as reasons for running out of money.
+
+188
+00:05:26,880 --> 00:05:28,800
+Then Disney showed up.
+
+189
+00:05:28,820 --> 00:05:29,520
+Which is funny,
+
+190
+00:05:29,540 --> 00:05:30,880
+because a year earlier,
+
+191
+00:05:30,900 --> 00:05:32,240
+in 2025,
+
+192
+00:05:32,340 --> 00:05:35,180
+Disney had sent Character.AI a cease-and-desist
+
+193
+00:05:35,200 --> 00:05:37,480
+letter over chatbots of its characters.
+
+194
+00:05:37,500 --> 00:05:38,640
+In September
+
+195
+00:05:38,660 --> 00:05:39,680
+2026,
+
+196
+00:05:39,720 --> 00:05:42,300
+Disney hired Character.AI's CEO,
+
+197
+00:05:42,320 --> 00:05:43,340
+Karandeep Anand,
+
+198
+00:05:43,360 --> 00:05:46,140
+as its first-ever chief technology officer.
+
+199
+00:05:46,320 --> 00:05:47,320
+A few weeks later,
+
+200
+00:05:47,340 --> 00:05:48,340
+in the bankruptcy,
+
+201
+00:05:48,480 --> 00:05:50,540
+Disney agreed to offer jobs to most
+
+202
+00:05:50,560 --> 00:05:52,000
+of the remaining staff.
+
+203
+00:05:52,440 --> 00:05:53,480
+On October 12,
+
+204
+00:05:53,500 --> 00:05:54,580
+2026,
+
+205
+00:05:54,860 --> 00:05:57,540
+Character.AI filed for Chapter 11 bankruptcy
+
+206
+00:05:57,560 --> 00:05:58,480
+in Delaware.
+
+207
+00:05:58,720 --> 00:06:00,960
+Its filing listed assets and debts each
+
+208
+00:06:00,980 --> 00:06:03,560
+somewhere between fifty and one hundred million
+
+209
+00:06:03,580 --> 00:06:04,100
+dollars.
+
+210
+00:06:04,120 --> 00:06:05,580
+The opening bid,
+
+211
+00:06:05,600 --> 00:06:07,760
+what lawyers call a "stalking horse,"
+
+212
+00:06:07,840 --> 00:06:08,920
+came from Disney.
+
+213
+00:06:09,120 --> 00:06:11,060
+Twenty million dollars for a permanent,
+
+214
+00:06:11,080 --> 00:06:14,140
+non-exclusive license to some of Character.AI's
+
+215
+00:06:14,160 --> 00:06:15,600
+technology and claims.
+
+216
+00:06:15,760 --> 00:06:16,940
+Not the whole company.
+
+217
+00:06:16,960 --> 00:06:17,840
+Not the app.
+
+218
+00:06:17,860 --> 00:06:18,920
+Not the brand,
+
+219
+00:06:18,940 --> 00:06:20,280
+not the user data,
+
+220
+00:06:20,300 --> 00:06:22,440
+not even the finished AI models.
+
+221
+00:06:22,520 --> 00:06:24,500
+Just code behind its training,
+
+222
+00:06:24,520 --> 00:06:26,360
+safety and serving systems,
+
+223
+00:06:26,400 --> 00:06:27,940
+plus nine patents.
+
+224
+00:06:28,100 --> 00:06:29,940
+Then the states stepped in.
+
+225
+00:06:29,960 --> 00:06:32,200
+A coalition of thirty-nine state attorneys
+
+226
+00:06:32,220 --> 00:06:35,060
+general plus DC filed in the case,
+
+227
+00:06:35,300 --> 00:06:37,300
+asking for protections for kids and for
+
+228
+00:06:37,320 --> 00:06:37,920
+users'
+
+229
+00:06:38,000 --> 00:06:38,760
+private chats.
+
+230
+00:06:38,900 --> 00:06:39,720
+In November,
+
+231
+00:06:39,740 --> 00:06:41,300
+they asked the court to reject the
+
+232
+00:06:41,320 --> 00:06:42,240
+Disney deal,
+
+233
+00:06:42,320 --> 00:06:44,340
+arguing the bidding rules were tilted toward
+
+234
+00:06:44,360 --> 00:06:45,060
+Disney.
+
+235
+00:06:45,080 --> 00:06:47,420
+Because here's a question nobody likes to
+
+236
+00:06:47,440 --> 00:06:48,080
+ask:
+
+237
+00:06:48,180 --> 00:06:50,460
+when a chatbot company goes bankrupt,
+
+238
+00:06:50,540 --> 00:06:53,420
+what happens to millions of private conversations?
+
+239
+00:06:53,620 --> 00:06:55,100
+As I'm making this video,
+
+240
+00:06:55,120 --> 00:06:56,680
+the sale is still open.
+
+241
+00:06:56,700 --> 00:06:58,020
+So let's count.
+
+242
+00:06:58,100 --> 00:07:00,140
+The investors got paid in 2024.
+
+243
+00:07:00,160 --> 00:07:02,500
+The founders got a huge deal and
+
+244
+00:07:02,520 --> 00:07:03,700
+went back to Google.
+
+245
+00:07:03,780 --> 00:07:05,780
+And in June 2026,
+
+246
+00:07:05,880 --> 00:07:07,360
+Noam left Google again,
+
+247
+00:07:07,380 --> 00:07:09,160
+this time for OpenAI.
+
+248
+00:07:09,280 --> 00:07:11,540
+Google got the technology and the people,
+
+249
+00:07:11,560 --> 00:07:13,220
+without buying the company.
+
+250
+00:07:13,320 --> 00:07:14,960
+Disney may get a license and a
+
+251
+00:07:14,980 --> 00:07:16,480
+team for a fraction of the old
+
+252
+00:07:16,500 --> 00:07:17,240
+price.
+
+253
+00:07:17,400 --> 00:07:18,800
+And Character.AI,
+
+254
+00:07:18,900 --> 00:07:19,780
+the company,
+
+255
+00:07:19,800 --> 00:07:21,800
+the app millions of people talked to
+
+256
+00:07:21,820 --> 00:07:22,580
+every day,
+
+257
+00:07:22,600 --> 00:07:24,780
+is the one left holding the bill.
+
+258
+00:07:24,980 --> 00:07:26,740
+Character.AI isn't the only one,
+
+259
+00:07:26,760 --> 00:07:27,460
+either.
+
+260
+00:07:27,520 --> 00:07:29,820
+Bloomberg reported on startups left struggling
+
+261
+00:07:29,840 --> 00:07:31,140
+after these deals:
+
+262
+00:07:31,280 --> 00:07:32,900
+the founders jump to Big Tech,
+
+263
+00:07:32,920 --> 00:07:35,160
+and the colleagues they leave behind are
+
+264
+00:07:35,180 --> 00:07:35,820
+stranded.
+
+265
+00:07:36,020 --> 00:07:38,140
+That's the real lesson of this story.
+
+266
+00:07:38,220 --> 00:07:39,560
+In AI right now,
+
+267
+00:07:39,580 --> 00:07:41,300
+the value isn't in the app.
+
+268
+00:07:41,320 --> 00:07:43,340
+It's in the people and the models.
+
+269
+00:07:43,440 --> 00:07:45,160
+And the biggest companies have found a
+
+270
+00:07:45,180 --> 00:07:47,400
+way to take both without buying anything
+
+271
+00:07:47,420 --> 00:07:48,280
+at all.
+
+272
+00:07:48,300 --> 00:07:51,240
+Two point seven billion dollars didn't disappear.
+
+273
+00:07:51,260 --> 00:07:53,360
+It just never stayed in the company.
+
+274
+00:07:53,500 --> 00:07:54,460
+I'm Chavz.
+
+275
+00:07:54,480 --> 00:07:56,160
+If you want more stories like this,
+
+276
+00:07:56,180 --> 00:07:58,240
+how tech money really moves,
+
+277
+00:07:58,340 --> 00:07:59,040
+subscribe.
+
+278
+00:07:59,200 --> 00:08:01,440
+Next time we'll open another file.

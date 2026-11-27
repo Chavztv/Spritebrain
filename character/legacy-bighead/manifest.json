@@ -1,0 +1,178 @@
+{
+ "faces/neutral": {
+  "w": 474,
+  "h": 678,
+  "sheet": "faces.png",
+  "sheet_box": [
+   129,
+   9,
+   623,
+   706
+  ]
+ },
+ "faces/blink": {
+  "w": 474,
+  "h": 678,
+  "sheet": "faces.png",
+  "sheet_box": [
+   840,
+   9,
+   1334,
+   706
+  ]
+ },
+ "faces/happy": {
+  "w": 470,
+  "h": 678,
+  "sheet": "faces.png",
+  "sheet_box": [
+   1553,
+   8,
+   2043,
+   706
+  ]
+ },
+ "faces/wide": {
+  "w": 471,
+  "h": 678,
+  "sheet": "faces.png",
+  "sheet_box": [
+   2263,
+   9,
+   2754,
+   706
+  ]
+ },
+ "faces/thinking": {
+  "w": 479,
+  "h": 679,
+  "sheet": "faces.png",
+  "sheet_box": [
+   129,
+   721,
+   628,
+   1420
+  ]
+ },
+ "faces/focused": {
+  "w": 478,
+  "h": 680,
+  "sheet": "faces.png",
+  "sheet_box": [
+   839,
+   721,
+   1337,
+   1421
+  ]
+ },
+ "faces/wink": {
+  "w": 477,
+  "h": 679,
+  "sheet": "faces.png",
+  "sheet_box": [
+   1549,
+   722,
+   2045,
+   1420
+  ]
+ },
+ "faces/concerned": {
+  "w": 480,
+  "h": 681,
+  "sheet": "faces.png",
+  "sheet_box": [
+   2259,
+   721,
+   2759,
+   1421
+  ]
+ },
+ "faces/sleepy": {
+  "w": 480,
+  "h": 680,
+  "sheet": "faces.png",
+  "sheet_box": [
+   123,
+   1435,
+   623,
+   2135
+  ]
+ },
+ "faces/sparkle": {
+  "w": 481,
+  "h": 680,
+  "sheet": "faces.png",
+  "sheet_box": [
+   834,
+   1435,
+   1334,
+   2135
+  ]
+ },
+ "faces/mouth-closed": {
+  "w": 481,
+  "h": 680,
+  "sheet": "faces.png",
+  "sheet_box": [
+   1544,
+   1435,
+   2045,
+   2135
+  ]
+ },
+ "faces/mouth-small": {
+  "w": 481,
+  "h": 680,
+  "sheet": "faces.png",
+  "sheet_box": [
+   2258,
+   1435,
+   2759,
+   2135
+  ]
+ },
+ "faces/mouth-open": {
+  "w": 483,
+  "h": 682,
+  "sheet": "faces.png",
+  "sheet_box": [
+   122,
+   2150,
+   625,
+   2851
+  ]
+ },
+ "faces/mouth-wide": {
+  "w": 481,
+  "h": 682,
+  "sheet": "faces.png",
+  "sheet_box": [
+   835,
+   2149,
+   1336,
+   2851
+  ]
+ },
+ "faces/mouth-round": {
+  "w": 478,
+  "h": 682,
+  "sheet": "faces.png",
+  "sheet_box": [
+   1547,
+   2149,
+   2045,
+   2851
+  ]
+ },
+ "faces/mouth-fv": {
+  "w": 480,
+  "h": 682,
+  "sheet": "faces.png",
+  "sheet_box": [
+   2259,
+   2149,
+   2759,
+   2851
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+# language: tl (0.99)  model: medium
+[  0.18 -   2.22] Skill.md.
+[  2.34 -   4.50] Yan ang puso ng bawat Claude skill.
+[  5.02 -   6.14] Iscan natin.
+[  6.32 -   8.56] Sa labas, isang folder lang siya.
+[  8.78 -  10.98] Sa taas ng file, dalawang bagay.
+[ 11.14 -  13.98] Ang pangalan at kung kailan siya gagamitin.
+[ 14.22 -  17.96] Yan ang binabasa ni Claude para malaman kung kailan niya bubuksan ng skill.
+[ 18.60 -  20.34] Sa ilalim, ang steps.
+[ 20.84 -  23.68] Parang recipe na sinusunod niya bawat beses.
+[ 23.84 -  26.68] May references folder para sa mahahabang notes.
+[ 27.10 -  28.52] Binubuksan lang pagkailangan.
+[ 28.52 -  30.36] May scripts folder din.
+[ 30.58 -  32.50] Mga tools na pwede niyang irun.
+[ 32.90 -  34.36] Ako, may tatlong skills.
+[ 34.86 -  38.04] Isa sa script, isa sa video, isa sa pagpost.
+[ 38.52 -  41.72] Isang salita ako lang, alam na niya ang buong proseso.
+[ 41.94 -  46.60] Pag may bago akong gawain, gagawa lang ako ng bagong folder at susulat ng steps.
+[ 47.06 -  51.16] Kaya pag tinawag ko siya, ang unan niyang binabasa, ang...

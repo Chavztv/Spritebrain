@@ -1,0 +1,200 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Clone · Claude dashboard mod</title>
+<style>
+@font-face{font-family:Pop;src:url(fonts/Poppins-ExtraBold.ttf) format('truetype');font-weight:800}
+@font-face{font-family:Mono;src:url(fonts/SpaceMono-Bold.ttf) format('truetype');font-weight:700}
+html,body{margin:0;background:#050505;overflow:hidden}
+canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { clamp, lerp, seg, eo, eio, ss, back } from '/core/lib.js';
+
+// ============================================================ clone of the "mods" reel's edit, our words (trial)
+const DUR = 39.55, BARS = 16, BEAT = DUR / (BARS * 4);
+const W = 1080, H = 1920;
+const BG = '#050505', WHITE = '#FFFFFF', GREEN = '#2EE86A', GREY = '#8A8A8A', PANEL = '#111214', LINE = '#2A2C30', RED = '#FF4D4D';
+const cv = document.getElementById('c'), cx = cv.getContext('2d', { willReadFrequently: true });
+
+// ---------------------------------------------------------------- assets
+const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { console.warn('missing ' + src); r(null); }; i.src = src; });
+const WORDS = await (await fetch('voice/words.json')).json();
+const CUES = (await (await fetch('voice/mouth-taglish-v3.json')).json()).mouthCues;
+const LIBF = await (await fetch('chavz2/frames.json')).json();
+const RMOUTH = ['rest', 'mbp', 'small', 'ee', 'ah', 'oh', 'oo', 'fv', 'l', 'mid'];
+const A = { talk: {}, pose: {} }; const jobs = [];
+for (const m of RMOUTH) for (const e of ['open', 'blink']) jobs.push(img(`chavz2/talk/${m}_${e}.png`).then(x => A.talk[m + e] = x));
+for (const n of Object.keys(LIBF.poses)) jobs.push(img(`chavz2/poses/${n}.png`).then(x => A.pose[n] = x));
+jobs.push(img('assets/proof.png').then(x => A.proof = x));
+await Promise.all(jobs);
+await document.fonts.load('800 80px Pop'); await document.fonts.load('700 30px Mono');
+const BP = 18;
+function bordered(im, rad = 16) {
+  const c = document.createElement('canvas'); c.width = im.width + BP * 2; c.height = im.height + BP * 2; const g = c.getContext('2d');
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; g.drawImage(im, BP + Math.cos(a) * rad, BP + Math.sin(a) * rad); }
+  g.globalCompositeOperation = 'source-in'; g.fillStyle = WHITE; g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = 'source-over'; g.drawImage(im, BP, BP); return c;
+}
+const CUT2 = {}; for (const k of Object.keys(A.talk)) CUT2['t:' + k] = bordered(A.talk[k]); for (const k of Object.keys(A.pose)) CUT2['p:' + k] = bordered(A.pose[k]);
+
+// ---------------------------------------------------------------- Chavz (v8 lip-sync)
+function mouthAt(t) {
+  if (t < .06 || t > DUR - .06) return 'rest';
+  let lo = 0, hi = CUES.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (CUES[mid].start <= t) lo = mid; else hi = mid - 1; }
+  const c = CUES[lo]; return !c || t >= c.end ? 'rest' : (RMOUTH.includes(c.value) ? c.value : 'rest');
+}
+const blinkAt = t => t > .5 && t < DUR - .5 && (t % 3.37) < .12;
+const GEST = [[7.68, 8.3, 'counting'], [25.72, 26.4, 'thinking'], [32.32, 32.9, 'jump'], [36.54, 37.1, 'point-you']];
+const gestAt = t => { for (const [a, b, n] of GEST) if (t >= a && t < b) return n; return null; };
+const CAPY = 1430, CAPTOP = CAPY - 56;       // caption line in the full shots; Chavz stands on it (rule 13)
+function chavz(t, x, y, h, o = {}) {           // x, y = feet; h = display height
+  if (!o.free) y = Math.min(y, CAPTOP);
+  const pose = o.noGest ? null : gestAt(t), m = mouthAt(t), eyes = blinkAt(t) ? 'blink' : 'open';
+  const im = pose ? CUT2['p:' + pose] : CUT2['t:' + m + eyes], k = h / 1000;
+  cx.save(); cx.translate(x, y); cx.scale(k, k); cx.drawImage(im, -im.width / 2, -im.height + BP); cx.restore();
+}
+
+// ---------------------------------------------------------------- type + boxes
+function title(parts, y, size = 92) {          // parts: [['OPEN CLAUDE.', WHITE], …] per line; one word green
+  cx.save(); cx.textBaseline = 'alphabetic'; cx.font = `800 ${size}px Pop`; cx.letterSpacing = '-2px';
+  parts.forEach((line, i) => {
+    const w = line.reduce((a, [s]) => a + cx.measureText(s).width, 0); let x = W / 2 - w / 2;
+    for (const [s, c] of line) { cx.fillStyle = c; cx.fillText(s, x, y + i * size * 1.02); x += cx.measureText(s).width; }
+  });
+  cx.restore();
+}
+function mono(s, x, y, size = 30, c = WHITE, align = 'left') { cx.save(); cx.font = `700 ${size}px Mono`; cx.fillStyle = c; cx.textAlign = align; cx.fillText(s, x, y); cx.restore(); }
+function pop(s, x, y, size, c = WHITE, align = 'left') { cx.save(); cx.font = `800 ${size}px Pop`; cx.fillStyle = c; cx.textAlign = align; cx.fillText(s, x, y); cx.restore(); }
+function panel(x, y, w, h, o = {}) {
+  cx.save(); cx.fillStyle = PANEL; cx.strokeStyle = o.glow ? GREEN : LINE; cx.lineWidth = o.glow ? 4 : 3;
+  if (o.glow) { cx.shadowColor = GREEN; cx.shadowBlur = 28; }
+  cx.beginPath(); cx.roundRect(x, y, w, h, 22); cx.fill(); cx.shadowBlur = 0; cx.stroke();
+  if (o.bar) { for (let i = 0; i < 3; i++) { cx.fillStyle = ['#FF5F57', '#FEBC2E', '#28C840'][i]; cx.beginPath(); cx.arc(x + 34 + i * 26, y + 32, 8, 0, Math.PI * 2); cx.fill(); }
+    mono(o.bar, x + 120, y + 42, 22, GREY); cx.fillStyle = LINE; cx.fillRect(x, y + 62, w, 2); }
+  cx.restore();
+}
+function check(x, y, ok, k = 1) {               // a round tick / cross that pops in
+  if (k <= 0) return; const s = back(clamp(k)); cx.save(); cx.translate(x, y); cx.scale(s, s);
+  cx.fillStyle = ok ? GREEN : RED; cx.beginPath(); cx.arc(0, 0, 26, 0, Math.PI * 2); cx.fill();
+  cx.strokeStyle = BG; cx.lineWidth = 7; cx.lineCap = 'round'; cx.beginPath();
+  if (ok) { cx.moveTo(-11, 1); cx.lineTo(-3, 10); cx.lineTo(12, -9); } else { cx.moveTo(-9, -9); cx.lineTo(9, 9); cx.moveTo(9, -9); cx.lineTo(-9, 9); }
+  cx.stroke(); cx.restore();
+}
+const pin = (t, t0, d = .22) => eo(seg(t, t0, t0 + d));   // 0 → 1 slide-in amount
+
+// ---------------------------------------------------------------- the two layers
+function fullBG(t) {
+  cx.fillStyle = BG; cx.fillRect(0, 0, W, H);
+  const g = cx.createRadialGradient(540, 760, 80, 540, 760, 1100); g.addColorStop(0, '#16201A'); g.addColorStop(1, BG);
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  cx.save(); cx.strokeStyle = GREEN; cx.lineWidth = 14; cx.shadowColor = GREEN; cx.shadowBlur = 40; cx.lineCap = 'round';
+  cx.beginPath(); cx.moveTo(140, 1180); cx.lineTo(140, 300); cx.lineTo(760, 160); cx.stroke(); cx.restore();   // the neon line (his was blue)
+}
+function FULL(t, t0) {                          // Chavz big, talking; a quick punch-in on each cut (not on frame 0)
+  fullBG(t);
+  const z = t0 > 0 ? lerp(1.07, 1, eo(seg(t, t0, t0 + .25))) : 1;
+  cx.save(); cx.translate(540, CAPTOP); cx.scale(z, z); cx.translate(-540, -CAPTOP);
+  chavz(t, 540, CAPTOP, 1110); cx.restore();
+}
+const WIN = { x: 350, y: 1170, w: 380, h: 320 };   // Chavz's small window under the cards (inside the safe zone)
+function CARD(t, draw) {
+  cx.fillStyle = BG; cx.fillRect(0, 0, W, H);
+  draw(t);
+  cx.save(); cx.beginPath(); cx.roundRect(WIN.x, WIN.y, WIN.w, WIN.h, 26); cx.clip();
+  const g = cx.createLinearGradient(0, WIN.y, 0, WIN.y + WIN.h); g.addColorStop(0, '#16201A'); g.addColorStop(1, '#0B0F0C');
+  cx.fillStyle = g; cx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+  chavz(t, 540, WIN.y + 640, 820, { free: true, noGest: true });
+  cx.restore();
+  cx.save(); cx.strokeStyle = '#1F2A22'; cx.lineWidth = 4; cx.beginPath(); cx.roundRect(WIN.x, WIN.y, WIN.w, WIN.h, 26); cx.stroke(); cx.restore();
+}
+
+// ---------------------------------------------------------------- the cards
+function dashMock(x, y, w, k, rows = 2) {       // our real dashboard, drawn as a mock-up
+  panel(x, y, w, 420, { bar: 'claude · chavz dashboard', glow: true });
+  mono('NEXT VIDEO', x + 40, y + 120, 26, GREEN);
+  if (k > .2) mono('003 · I-scan natin ang', x + 40, y + 170, 30), mono('isang Claude skill', x + 40, y + 212, 30);
+  mono('UPLOAD REPORT', x + 40, y + 280, 26, GREEN);
+  for (let r = 0; r < rows; r++) { const yy = y + 330 + r * 50; if (k < .4 + r * .2) continue;
+    mono(`chavzloop-00${r + 1}`, x + 40, yy + 10, 24, GREY); [true, true, false, false].forEach((ok, i) => check(x + 360 + i * 70, yy, ok, 1, .6)); }
+}
+const C1 = t => { title([[['OPEN CLAUDE.', WHITE]], [['SEE ', WHITE], ['YOUR DAY', GREEN]]], 330); dashMock(110, 520, 860, pin(t, 1.6, .6)); };
+const C2 = t => {
+  title([[['CLAUDE ', WHITE], ['MODS', GREEN]]], 360);
+  panel(110, 500, 860, 560, { bar: 'claude' });
+  cx.fillStyle = '#1A1C20'; for (let i = 0; i < 5; i++) { cx.beginPath(); cx.roundRect(150, 600 + i * 80, 380 - i * 40, 40, 10); cx.fill(); }
+  const k = pin(t, 4.84, .45); const px = lerp(970, 590, k);
+  if (k > 0) { cx.save(); cx.beginPath(); cx.rect(110, 500, 860, 560); cx.clip(); panel(px, 580, 360, 450, { glow: true });
+    mono('MOD', px + 30, 640, 24, GREEN); mono('a panel', px + 30, 690, 26); mono('beside the chat', px + 30, 730, 26); cx.restore(); }
+};
+const C3 = t => {
+  title([[['3 THINGS I SEE', WHITE]], [['RIGHT ', WHITE], ['AWAY', GREEN]]], 330);
+  [['NEXT VIDEO', 7.96], ['UPLOAD REPORT', 8.4], ['ONE COMMAND', 8.96]].forEach(([s, t0], i) => {
+    const k = pin(t, t0, .2); if (k <= 0) return; const y = 560 + i * 170, x = lerp(160, 110, k);
+    cx.globalAlpha = k; panel(x, y, 860, 130); pop(String(i + 1), x + 50, y + 92, 72, GREEN); pop(s, x + 150, y + 86, 52); cx.globalAlpha = 1;
+  });
+};
+const C4 = t => { title([[['#1 ', GREEN], ['NEXT VIDEO', WHITE]]], 360);
+  panel(110, 520, 860, 380, { bar: 'chavz dashboard', glow: true }); mono('NEXT VIDEO', 150, 650, 28, GREEN);
+  const k = pin(t, 11.12, .3); cx.globalAlpha = k; pop('003', 150, 760, 80, WHITE); mono('I-scan natin ang isang', 360, 730, 30); mono('Claude skill', 360, 775, 30); mono('script approved', 150, 850, 26, GREY); cx.globalAlpha = 1; };
+const C5 = t => { title([[['#2 ', GREEN], ['UPLOAD REPORT', WHITE]]], 360, 84);
+  panel(110, 500, 860, 560, { bar: 'chavz dashboard', glow: true });
+  [['Facebook', true, 18.36], ['Instagram', true, 19.22], ['TikTok', false, 19.92], ['YouTube', false, 20.56]].forEach(([s, ok, t0], i) => {
+    const y = 640 + i * 105; pop(s, 160, y + 20, 54); check(880, y, ok, seg(t, t0, t0 + .25)); });
+};
+const C6 = t => { title([[['#3 ', GREEN], ['ONE COMMAND', WHITE]]], 360);
+  panel(110, 890, 860, 130, {}); const typed = '/chavz'.slice(0, Math.floor(clamp((t - 23.38) / .5) * 6));
+  mono(typed + (t % .8 < .4 ? '_' : ''), 150, 970, 44, GREEN);
+  const k = pin(t, 24.6, .4); if (k > 0) { cx.globalAlpha = k; dashMock(110, 450 - (1 - k) * 60, 860, 1, 0); cx.globalAlpha = 1; }
+};
+const C7 = t => { title([[['GINAWA NI ', WHITE], ['CLAUDE', GREEN]]], 330);
+  const s = 1.6, w = A.proof.width * s, h = A.proof.height * s, x = W / 2 - w / 2, y = 470;
+  cx.save(); cx.shadowColor = GREEN; cx.shadowBlur = 40; cx.fillStyle = WHITE; cx.beginPath(); cx.roundRect(x - 10, y - 10, w + 20, h + 20, 24); cx.fill(); cx.restore();
+  cx.drawImage(A.proof, x, y, w, h);
+  if (t > 31.24) { const k = back(seg(t, 31.24, 31.5)); cx.save(); cx.translate(800, 980); cx.rotate(-.12); cx.scale(k, k);
+    cx.fillStyle = GREEN; cx.beginPath(); cx.roundRect(-190, -60, 380, 120, 20); cx.fill(); pop('TESTED ✓', 0, 26, 64, BG, 'center'); cx.restore(); }
+};
+const C8 = t => { title([[['NO MORE ', WHITE]], [['SEARCHING', GREEN]]], 330);
+  for (let i = 0; i < 3; i++) { const x = 150 + i * 280, y = 620;
+    cx.fillStyle = '#2B2F36'; cx.beginPath(); cx.roundRect(x, y, 220, 160, 14); cx.fill(); cx.beginPath(); cx.roundRect(x, y - 24, 100, 40, 10); cx.fill();
+    mono(['videos', 'uploads', 'lineup'][i], x + 110, y + 220, 26, GREY, 'center');
+    if (t > 34.98 + i * .12) { const k = seg(t, 34.98 + i * .12, 35.2 + i * .12); cx.save(); cx.strokeStyle = RED; cx.lineWidth = 12; cx.lineCap = 'round';
+      cx.beginPath(); cx.moveTo(x + 20, y + 20); cx.lineTo(x + 20 + 180 * k, y + 20 + 120 * k); cx.stroke(); cx.restore(); } }
+};
+
+// ---------------------------------------------------------------- timeline: [start, 'full'|card]
+const SHOTS = [[0, 'full'], [1.48, C1], [3.30, C2], [7.68, C3], [9.68, 'full'], [10.74, C4], [14.84, 'full'], [15.78, C5], [21.40, 'full'],
+  [22.38, C6], [25.72, 'full'], [26.86, C7], [33.28, C8], [36.54, 'full']];
+const shotAt = t => { let i = 0; for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k][0]) i = k; return SHOTS[i]; };
+
+// ---------------------------------------------------------------- one-word captions (key words green)
+const KEY = /claude|dashboard|mod|tatlong|next|upload|report|command|chavz|tinest|gumagana|folders/i;
+const CW = WORDS.map((w, i) => ({ s: w.word.replace(/^-/, '').replace(/[.,?!:…—]/g, '').toUpperCase(), t0: w.start - .03, t1: (WORDS[i + 1] ? WORDS[i + 1].start : w.end + .3) - .03 }))
+  .filter(w => w.s && w.t0 > .15 && w.t0 < 38.8);   // no caption on frame 0 or on 'Kasi', so the last frame = frame 0
+function caption(t, full) {
+  const w = CW.find(c => t >= c.t0 && t < c.t1); if (!w) return;
+  const y = full ? CAPY : 1110, size = 64, k = eo(seg(t, w.t0, w.t0 + .08));
+  cx.save(); cx.font = `800 ${size}px Pop`; const tw = cx.measureText(w.s).width;
+  cx.translate(W / 2, y); cx.scale(.9 + .1 * k, .9 + .1 * k);
+  if (full) { cx.fillStyle = 'rgba(10,10,10,.82)'; cx.beginPath(); cx.roundRect(-tw / 2 - 28, -size * .78, tw + 56, size * 1.25, 18); cx.fill(); }
+  cx.fillStyle = KEY.test(w.s) ? GREEN : WHITE; cx.textAlign = 'center'; cx.fillText(w.s, 0, size * .3); cx.restore();
+}
+
+// ---------------------------------------------------------------- render
+function render(t) {
+  t = clamp(t, 0, DUR); cx.setTransform(1, 0, 0, 1, 0, 0);
+  const [t0, s] = shotAt(t), whip = t0 > 0 && t - t0 < .12;
+  if (whip) cx.filter = `blur(${Math.round(18 * (1 - (t - t0) / .12))}px)`;
+  if (s === 'full') FULL(t, t0); else CARD(t, s);
+  cx.filter = 'none';
+  caption(t, s === 'full');
+}
+
+// ---------------------------------------------------------------- sound cues
+const EV = []; const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(4), type, ...o });
+for (const [t0] of SHOTS) if (t0 > 0) ev(t0 - .02, 'wipe');
+[[7.96, .5], [8.4, .5], [8.96, .5], [11.12, .6], [18.36, .6], [19.22, .6], [19.92, .5], [20.56, .5], [24.6, .6], [31.24, 1], [34.98, .6]].forEach(([t0, g]) => ev(t0, 'stamp', { g }));
+ev(4.84, 'paper'); ev(23.38, 'type', { g: .5 }); ev(26.86, 'slam', { g: .7 }); ev(1.48, 'slam', { g: .8 });
+ev(9.6, 'stop'); ev(26.86, 'start'); ev(31.24, 'final');
+window.DUR = DUR; window.EV = EV; window.BEAT = BEAT; window.render = render; window.READY = true;
+</script></body></html>

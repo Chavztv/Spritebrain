@@ -1,0 +1,23 @@
+# language: tl (0.99)  model: small
+[  0.00 -   1.68] skill.md
+[  1.68 -   4.34] Yan ang puso ng bawat cloud skill.
+[  4.78 -   5.60] Scan natin.
+[  6.28 -   8.16] Sa labas, isang folder lang siya.
+[  8.72 -  10.62] Sa taas ng file, dalawang bagay.
+[ 11.10 -  13.54] Ang pangalan at kung kailan siya gagamitin.
+[ 14.06 -  17.78] Yan ang binabasa ni cloud para malaman kung kailan niya bubuksan ng skill.
+[ 18.54 -  20.04] Sa ilalim, ang steps.
+[ 20.64 -  23.16] Parang recipe na sinusunod niya bawat beses.
+[ 23.64 -  26.50] May references folder para sa mga habang notes.
+[ 26.98 -  28.30] Binubuksan lang pagkailaman.
+[ 28.30 -  30.12] May scripts folder din.
+[ 30.52 -  32.02] Mga tool na pwede niyang iran.
+[ 32.54 -  34.12] Ako, may tatlong skills.
+[ 34.78 -  37.88] Isa sa script, isa sa video, isa sa pagpost.
+[ 38.40 -  39.32] Isang salita ko lang.
+[ 39.70 -  41.24] Alam na niya ang buong proseso.
+[ 41.74 -  43.16] Pag may bago akong gawain.
+[ 43.58 -  46.38] Gagawa lang ako ng bagong folder at susulat ng steps.
+[ 46.90 -  48.46] Kaya pag tinawag ko siya,
+[ 48.52 -  49.66] ang unan niyang binabasa,
+[ 50.68 -  51.28] ang...

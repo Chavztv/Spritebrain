@@ -1,0 +1,11 @@
+Chavz Uploader — Privacy Policy (last updated November 24, 2026)
+
+Chavz Uploader is a private tool used only by the owner of the YouTube channel CHAVZ (@chavzai) to upload the owner's own videos to that channel through the YouTube API Services.
+
+What it accesses: with the owner's permission (Google sign-in), it uploads videos, thumbnails and caption files to the owner's channel and reads back the upload status and the channel name. It does not access any other person's data.
+
+What it stores: only the owner's sign-in token, kept on the owner's own computer. No YouTube data is stored, sold or shared, and nothing is sent anywhere except to Google.
+
+Removing access: the owner can remove the tool's access at any time at https://myaccount.google.com/permissions. Google's privacy policy: https://policies.google.com/privacy. This tool uses YouTube API Services; see the YouTube Terms of Service: https://www.youtube.com/t/terms.
+
+Contact: *(CHAVZ account email)*

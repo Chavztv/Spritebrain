@@ -1,0 +1,10 @@
+{
+ "video": "yt-002-ai-graveyard",
+ "script": "next-videos/yt-002-ai-graveyard/SCRIPT.md (APPROVED v2 by Teng 2026-11-24, Case Drama style)",
+ "voice": {"provider": "ElevenLabs", "voice_id": "xQBcWvYBG6iJ8RZdy3Jj", "model": "eleven_v4",
+   "part1": {"flow_id": "ZTuH4pWh5nitT4HFGCL8", "generation_id": "c3GLz38n8APLPx6pkrEH", "credits": 4742},
+   "part2": {"flow_id": "sAY9YguvXIwSztQYr3gL", "generation_id": "GvNPFKMk3tG08B92Ohr2", "credits": 3248}},
+ "elevenlabs_credits": {"before": 74352, "after": 66362, "note": "running file balance; YT-001 (~7,340) may not be subtracted there yet"},
+ "paid": [{"what": "Chavz voice YT-002, 2 parts, 1 take each", "credits": 7990, "usd": 1.33, "date": "2026-11-24", "approved_by": "Teng: ElevenLabs ($1.33)"}],
+ "status": "HQ made 2026-11-24 (Teng: make HQ directly, no preview): yt002-ai-graveyard-HQ.mp4 1920x1080 30fps 8.6 Mbps 9:01, -14.7 LUFS, peak -1.1 dB, no black frames; in the phone gallery Inbox. Waits for Teng approval. Thumbnail + upload pack not made yet. Not posted."
+}

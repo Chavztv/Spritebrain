@@ -1,0 +1,31 @@
+{
+  "video": "chavzloop-008-kino",
+  "title": "Wala akong editing app",
+  "account": "CHAVZ",
+  "file": "chavzloop-008-HQ.mp4",
+  "review": "approved",
+  "post_plan": "today",
+  "added": "2026-11-19",
+  "platforms": {
+    "FBPAGE": {
+      "status": "uploaded",
+      "date": "2026-11-19",
+      "link": "https://www.facebook.com/reel/2373581723392450/"
+    },
+    "INSTAGRAM": {
+      "status": "uploaded",
+      "date": "2026-11-22",
+      "link": "https://www.instagram.com/reel/DgCCcnmyTnA/"
+    },
+    "TIKTOK": {
+      "status": "uploaded",
+      "date": "2026-11-22",
+      "link": "https://www.tiktok.com/@chavz.ai/video/7710855780618079506"
+    },
+    "YOUTUBE": {
+      "status": "skipped",
+      "date": "2026-11-22"
+    }
+  },
+  "approved_on": "2026-11-19"
+}

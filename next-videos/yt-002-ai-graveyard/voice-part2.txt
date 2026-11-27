@@ -1,0 +1,53 @@
+Each of these products did one job. Make a video. Browse for you. Run a workflow. Rate an answer. Plan dinner.
+
+And each job became a button inside something bigger.
+
+Investors have a word for what was missing: a moat. Something hard to copy. In AI, the brain is usually borrowed from a big lab. The screen is easy to copy. And the giants have more data and more money.
+
+A lot of companies found out they were a nice screen on top of someone else's brain.
+
+Now look at Relay again. Its people went to Google. If you watched our last video, you've seen this move before. Google paid about two point seven billion dollars in a deal for Character.AI's founders and technology. In October 2026, Character.AI filed for bankruptcy.
+
+The big company doesn't always buy the startup. Sometimes it just takes the people. The customers get a shutdown email. The talent gets a new badge.
+
+Which brings us to the twist.
+
+We've been calling 2026 the year of the AI graveyard. But this graveyard didn't open in 2026.
+
+It opened a year earlier, with a gadget.
+
+The Humane AI Pin. Six hundred ninety-nine dollars. You clipped it to your shirt. No screen. Just an AI you talked to.
+
+In February 2025, Humane announced the pins would stop working at the end of the month. On February 28, the servers went dark, and customer data was deleted. HP bought what was left, the team and the patents, for about one hundred sixteen million dollars.
+
+The value walked out the door. The people who paid were left with a very expensive paperweight.
+
+That was the warning. Almost everyone in this video ignored it.
+
+And remember those bookmarks in Atlas? Here's why they matter.
+
+Every one of these deaths came with a deadline.
+
+Atlas: export your bookmarks, they don't move by themselves. Notion: drafts, snippets and scheduled emails, deleted. Relay: workspaces and saved logins, wiped at the end. Humane: customer data, deleted on the last day.
+
+Most companies gave a few weeks' notice. Some gave less. If you missed the email, you missed the window.
+
+The graveyard doesn't just take apps. It takes whatever you left inside them.
+
+So. Who killed the apps of 2026?
+
+Let's look at the board one last time. Sora, the star. Atlas, the browser. Notion Mail, the inbox. Relay, the workflow. Yupp, the voting booth. Ollie, the family helper. And in the corner, from a year earlier, the pin that warned us.
+
+The obvious answer is three different killers. Cost killed Sora. Family killed Atlas and Notion Mail. Giants killed Relay, Yupp and Ollie.
+
+But look closer. It's one killer wearing three masks.
+
+Every one of these products depended on something it didn't own. A model it rented. A platform that could copy it. A parent that could change its mind. A bill that grew faster than its users.
+
+Every question you ask an AI costs the company real money. A normal app gets cheaper per user as it grows. Many AI apps don't. So the survivors are the ones who own something hard to copy, or the giants who can spread that cost across hundreds of millions of users.
+
+The AI boom is real. But every boom has a graveyard. In the gold rush, plenty of miners went home with nothing.
+
+2026 is the year AI started counting its tombstones.
+
+Case closed. I'm Chavz. See you in the next file.

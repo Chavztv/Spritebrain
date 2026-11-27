@@ -1,0 +1,219 @@
+# language: en (1.00)  model: medium
+[  0.00 -   2.36] November 6th, 2026.
+[  2.86 -   5.60] Families who use an AI assistant called Ollie
+[  5.60 -   6.74] get a text message.
+[  7.26 -   9.82] It's the last one Ollie will ever send.
+[ 10.44 -  13.14] Eight days later, a new site updates a list.
+[ 13.64 -  16.36] It has a name you don't usually see in tech news,
+[ 16.92 -  18.38] the AI Graveyard.
+[ 19.00 -  21.72] On that list, an app that hit number one,
+[ 22.12 -  25.30] a browser from the most famous AI company in the world
+[ 25.30 -  31.24] and a startup that raised $33 million, all dead, all this year.
+[ 31.76 -  33.32] Here's what nobody tells you.
+[ 33.58 -  35.68] They didn't all die the same way.
+[ 36.02 -  38.66] And one of them was killed by its own family.
+[ 39.24 -  40.22] So who killed them?
+[ 40.72 -  41.48] I'm Chavs.
+[ 41.78 -  44.56] This is the AI Graveyard of 2026.
+[ 45.08 -  45.94] Let's open the file.
+[ 46.40 -  49.34] Our first body is the most famous one, Sora.
+[ 49.90 -  51.38] Open AI's video app.
+[ 51.88 -  53.84] You typed a sentence and it made a video.
+[ 53.84 -  56.36] You could put yourself in it, your friends too.
+[ 56.84 -  58.96] For a few weeks, it was everywhere.
+[ 59.44 -  60.98] It also made people nervous.
+[ 61.48 -  64.78] When anyone can make a realistic video of anyone else,
+[ 65.16 -  66.78] deepfakes stop being a theory.
+[ 67.50 -  69.22] Sora had rules and watermarks.
+[ 69.64 -  71.06] The worry followed it anyway.
+[ 71.68 -  74.38] Then, quietly, something changed.
+[ 74.90 -  76.58] By the start of 2026,
+[ 76.86 -  79.22] tracking data showed new installs falling,
+[ 79.64 -  82.38] spending falling, month after month.
+[ 82.66 -  85.94] And there was a second problem, one users never saw.
+[ 86.50 -  89.46] Video is the most expensive thing an AI can make.
+[ 89.96 -  92.26] Every clip burns a lot of computing power.
+[ 92.74 -  94.86] Every new user meant a bigger bill.
+[ 95.40 -  98.72] On March 24th, Open AI posted a short message.
+[ 99.22 - 100.98] Sora was being discontinued,
+[101.14 - 102.82] in the app and for developers.
+[103.44 - 105.40] The company said it had to make trade-offs
+[105.40 - 107.40] on products with high compute costs.
+[107.92 - 110.36] The research team stayed, the app went.
+[110.94 - 113.18] Open AI said that team would keep working
+[113.18 - 114.44] on world simulation,
+[115.02 - 116.80] research that could one day help robots
+[116.80 - 118.40] understand the physical world.
+[118.86 - 121.22] And users were told the company was looking at ways
+[121.22 - 122.96] to let them save what they had made.
+[123.46 - 126.06] So the star didn't die because people hated it.
+[126.26 - 128.94] It died because every fan cost money.
+[129.36 - 130.04] Case closed?
+[130.66 - 133.78] Not quite, because Sora wasn't the only app
+[133.78 - 135.14] Open AI killed this year.
+[135.54 - 137.48] The next one was its own browser.
+[138.04 - 142.76] October 2025, Open AI launches ChatGPT Atlas,
+[143.16 - 145.84] a full web browser with ChatGPT inside.
+[146.34 - 148.82] It could read pages for you, fill in forms,
+[149.10 - 150.16] click around on its own.
+[150.50 - 151.86] It looked like the future.
+[152.44 - 154.60] Nine months later, on July 9th,
+[154.68 - 157.04] Open AI announced Atlas was shutting down.
+[157.40 - 159.36] On August 9th, it stopped working.
+[159.92 - 161.62] No scandal, no rival.
+[162.04 - 163.48] Atlas didn't lose a fight.
+[164.06 - 165.90] Open AI moved its best ideas
+[165.90 - 168.72] into a new all-in-one ChatGPT app.
+[169.12 - 171.38] Same company, one app instead of two.
+[171.60 - 175.02] The parent made a new child, and the old one had to go.
+[175.52 - 177.26] The goodbye page was blunt.
+[177.80 - 180.10] Browsers need constant security updates,
+[180.64 - 183.02] and Open AI didn't want people stuck on one
+[183.02 - 184.20] that no longer got them.
+[184.56 - 185.76] Your chats were safe.
+[186.04 - 187.10] They live in your account.
+[187.56 - 188.52] But your bookmarks?
+[188.90 - 189.94] Those stayed behind.
+[190.42 - 191.98] Unless you exported them yourself.
+[192.48 - 194.26] Remember that, it comes back.
+[194.26 - 197.44] And Open AI wasn't the only family doing this.
+[197.82 - 200.94] In June, Notion said its email app, Notion Mail,
+[201.12 - 203.10] would close on September 22nd.
+[203.50 - 206.36] The money and the people went to Notion's AI agent
+[206.36 - 207.00] instead.
+[207.48 - 208.94] Emails were safe in Gmail.
+[209.68 - 212.74] Drafts, snippets, and scheduled emails were not.
+[213.18 - 216.94] So now we have two killers, money and family.
+[217.36 - 219.24] But the next three graves are different.
+[219.76 - 222.20] These ones didn't have a family to fall back on.
+[222.20 - 224.32] Relay was an automation tool.
+[224.74 - 225.90] Little AI workflows.
+[226.42 - 228.82] An email comes in, the AI sorts it,
+[229.04 - 230.62] summarizes it, sends a message.
+[231.10 - 232.92] It had real paying customers.
+[233.42 - 236.56] On July 16th, Relay announced it was winding down.
+[237.02 - 239.32] Free accounts closed August 15th.
+[239.44 - 241.86] Paid accounts closed September 14th.
+[242.04 - 244.62] Users could export their workflows before the deadline.
+[245.14 - 247.70] After that, workspaces and saved logins
+[247.70 - 248.46] would be deleted.
+[248.96 - 250.54] The company didn't give a reason.
+[250.54 - 252.26] Watch where the people went.
+[252.78 - 255.02] The founder and part of the team joined Google,
+[255.34 - 256.10] the Chrome team.
+[256.56 - 259.56] Then there's YUP, a site where people compared answers
+[259.56 - 262.38] from different AI models and voted on the best one.
+[262.60 - 263.86] Voters earned credits.
+[264.40 - 267.08] The plan was to sell those preferences to AI labs
+[267.08 - 268.70] that wanted to know what people liked.
+[269.20 - 270.96] It raised $33 million.
+[271.92 - 273.32] Remember that number from the beginning?
+[273.82 - 274.48] This is it.
+[274.82 - 277.66] On March 31st, less than a year after launch,
+[277.94 - 278.90] YUP shut down.
+[278.90 - 281.56] Its co-founders said the labs had moved on.
+[281.90 - 285.44] They wanted expert testers and AI agents doing real tasks,
+[285.70 - 287.70] not crowds rating chatbot answers.
+[288.22 - 289.88] The thing YUP sold was something
+[289.88 - 291.34] the buyers no longer needed.
+[291.78 - 294.38] And Olly, the family assistant from our opening.
+[294.80 - 297.74] It started as a meal planner and grew into a coordinator.
+[298.28 - 299.88] It lived in your text messages.
+[300.30 - 301.90] No app, just a phone number.
+[302.34 - 305.28] On October 30th, the CEO announced the end.
+[305.68 - 307.58] On November 6th, it closed.
+[307.58 - 310.50] Three startups, three different jobs.
+[310.98 - 312.70] Not one of them ran out of ideas.
+[313.06 - 315.10] They ran out of reasons to exist.
+[315.60 - 318.76] So far, six apps, three different killers.
+[319.14 - 320.02] Or so it looks.
+[320.38 - 322.10] Because if you line these graves up,
+[322.42 - 325.28] the same fingerprint shows up on almost every one.
+[325.52 - 327.70] Each of these products did one job.
+[328.08 - 330.10] Make a video, browse for you,
+[330.32 - 333.26] run a workflow, rate an answer, plan dinner.
+[333.70 - 336.62] And each job became a button inside something bigger.
+[336.62 - 339.18] Investors have a word for what was missing.
+[339.58 - 341.80] A moat, something hard to copy.
+[342.34 - 345.54] In AI, the brain is usually borrowed from a big lab.
+[345.96 - 347.68] The screen is easy to copy.
+[348.06 - 350.52] And the giants have more data and more money.
+[351.06 - 353.48] A lot of companies found out they were a nice screen
+[353.48 - 355.08] on top of someone else's brain.
+[355.62 - 356.82] Now look at Relay again.
+[357.22 - 358.58] Its people went to Google.
+[359.02 - 360.42] If you watched our last video,
+[360.64 - 361.82] you've seen this move before.
+[362.26 - 364.60] Google paid about $2.7 billion
+[364.60 - 368.08] in a deal for Character.ai's founders and technology.
+[368.60 - 372.34] In October, 2026, Character.ai filed for bankruptcy.
+[372.86 - 375.16] The big company doesn't always buy the startup.
+[375.58 - 377.28] Sometimes it just takes the people.
+[377.74 - 379.46] The customers get a shutdown email.
+[379.84 - 381.36] The talent gets a new badge.
+[381.88 - 383.36] Which brings us to the twist.
+[383.78 - 387.32] We've been calling 2026 the year of the AI graveyard.
+[387.82 - 390.26] But this graveyard didn't open in 2026.
+[390.60 - 393.14] It opened a year earlier with a gadget.
+[393.14 - 396.64] The Humane AI pin, $699.
+[397.32 - 398.52] You clipped it to your shirt.
+[398.88 - 401.36] No screen, just an AI you talked to.
+[401.78 - 404.72] In February, 2025, Humane announced the pins
+[404.72 - 406.56] would stop working at the end of the month.
+[406.98 - 409.48] On February 28th, the servers went dark
+[409.48 - 411.36] and customer data was deleted.
+[411.94 - 414.68] HP bought what was left, the team and the patents,
+[414.90 - 416.68] for about $116 million.
+[417.40 - 419.02] The value walked out the door.
+[419.46 - 420.76] The people who paid were left
+[420.76 - 422.62] with a very expensive paperweight.
+[422.62 - 423.88] That was the warning.
+[424.40 - 426.62] Almost everyone in this video ignored it.
+[426.94 - 428.58] And remember those bookmarks in Atlas?
+[429.08 - 430.06] Here's why they matter.
+[430.50 - 432.78] Every one of these deaths came with a deadline.
+[433.26 - 435.18] Atlas, export your bookmarks.
+[435.38 - 436.58] They don't move by themselves.
+[437.10 - 440.82] Notion, drafts, snippets and scheduled emails, deleted.
+[441.34 - 444.88] Relay, workspaces and saved logins, wiped at the end.
+[445.32 - 448.50] Humane, customer data, deleted on the last day.
+[448.90 - 450.82] Most companies gave a few weeks notice.
+[450.98 - 451.80] Some gave less.
+[451.80 - 454.32] If you missed the email, you missed the window.
+[454.72 - 456.52] The graveyard doesn't just take apps.
+[456.82 - 458.84] It takes whatever you left inside them.
+[459.20 - 461.66] So who killed the apps of 2026?
+[462.22 - 464.02] Let's look at the board one last time.
+[464.52 - 465.48] Sora, the star.
+[466.00 - 467.04] Atlas, the browser.
+[467.50 - 468.84] Notion Mail, the inbox.
+[469.34 - 470.48] Relay, the workflow.
+[470.92 - 472.04] Yup, the voting booth.
+[472.42 - 473.62] Ollie, the family helper.
+[473.90 - 475.84] And in the corner from a year earlier,
+[476.06 - 477.34] the pin that warned us.
+[477.68 - 480.14] The obvious answer is three different killers.
+[480.64 - 481.68] Cost killed Sora.
+[481.68 - 484.42] Family killed Atlas and Notion Mail.
+[484.88 - 487.28] Giants killed Relay, Yup and Ollie.
+[487.94 - 488.72] But look closer.
+[489.22 - 491.40] It's one killer wearing three masks.
+[492.02 - 493.80] Every one of these products depended
+[493.80 - 495.32] on something it didn't own.
+[495.72 - 496.74] A model it rented.
+[497.22 - 498.74] A platform that could copy it.
+[499.10 - 500.92] A parent that could change its mind.
+[501.34 - 503.52] A bill that grew faster than its users.
+[504.16 - 507.74] Every question you ask an AI costs the company real money.
+[508.14 - 510.74] A normal app gets cheaper per user as it grows.
+[510.74 - 513.14] Many AI apps don't.
+[513.32 - 516.68] So the survivors are the ones who own something hard to copy.
+[517.00 - 519.16] Or the giants who can spread that cost
+[519.16 - 521.16] across hundreds of millions of users.
+[521.88 - 525.46] The AI boom is real, but every boom has a graveyard.
+[526.04 - 526.90] In the gold rush,
+[527.30 - 528.94] plenty of miners went home with nothing.
+[529.74 - 533.26] 2026 is the year AI started counting its tombstones.
+[533.86 - 534.58] Case closed.
+[535.00 - 535.78] I'm Chavs.
+[535.92 - 536.86] See you in the next file.

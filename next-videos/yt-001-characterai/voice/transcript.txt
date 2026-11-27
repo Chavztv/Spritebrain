@@ -1,0 +1,187 @@
+# language: en (1.00)  model: medium
+[  0.00 -   4.16] In August 2024, Google paid $2.7 billion
+[  4.16 -   6.84] to a company called Character.ai.
+[  7.32 -  11.14] In October, 2026, that company filed for bankruptcy
+[ 11.14 -  13.96] and the best offer on the table came from Disney.
+[ 14.42 -  18.64] $20 million, not for the company, not even for the app,
+[ 18.98 -  20.98] for a license to some of its code.
+[ 21.46 -  24.46] So where did $2.7 billion go?
+[ 25.00 -  27.48] Here's the strange part, nobody stole it.
+[ 27.48 -  29.84] Everything in this story was legal,
+[ 30.28 -  32.14] and that's exactly why it matters.
+[ 32.58 -  34.54] I'm Chavs, let's open the file.
+[ 35.08 -  38.80] To understand Character.ai, you have to meet Noam Shazir.
+[ 39.22 -  42.54] In 2017, Noam was one of the eight Google researchers
+[ 42.54 -  45.46] who wrote a paper called Attention Is All You Need.
+[ 45.86 -  49.64] It introduced the transformer, that's the T in chat GPT.
+[ 50.04 -  52.14] Almost every AI chat bot you've used
+[ 52.14 -  53.40] is built on that idea.
+[ 53.88 -  56.68] A few years later, Noam and another Google engineer,
+[ 56.68 -  59.62] Daniel Defretas, built a chat bot inside Google.
+[ 59.94 -  61.56] You might know it later as Lambda.
+[ 61.96 -  63.82] It could hold a real conversation.
+[ 64.24 -  65.90] They wanted to put it in front of the public.
+[ 66.36 -  69.22] Google said no, too risky, not ready.
+[ 69.60 -  71.64] So in 2021, they left.
+[ 72.02 -  73.50] They started their own company
+[ 73.50 -  75.94] and they called it Character.ai.
+[ 76.34 -  79.06] The idea was simple, don't build one assistant,
+[ 79.30 -  80.90] build millions of characters.
+[ 81.26 -  82.82] You could talk to a fake Napoleon,
+[ 83.30 -  86.00] a therapist style bot, a video game hero,
+[ 86.00 -  88.08] or a character you made yourself.
+[ 88.44 -  91.26] The app opened to the public in September, 2022,
+[ 91.66 -  95.38] a couple of months before chat GPT, and people loved it.
+[ 95.56 -  97.24] Not tried it once loved it.
+[ 97.48 -  99.36] Some users spent hours a day
+[ 99.36 - 100.52] talking to their characters.
+[100.96 - 103.92] For a lot of them, it wasn't a tool, it was company.
+[104.36 - 106.88] By 2025, about 20 million people
+[106.88 - 108.28] were using it every month.
+[108.50 - 111.12] And the company's own CEO said the average user
+[111.12 - 113.96] spent around 80 minutes a day talking to characters.
+[113.96 - 115.94] Investors had noticed early.
+[116.28 - 118.98] Back in March, 2023, Andreessen Horowitz
+[118.98 - 121.48] led a $150 million round,
+[121.80 - 124.30] valuing Character.ai at $1 billion.
+[125.08 - 127.06] The company was barely two years old
+[127.06 - 128.92] and it had almost no revenue.
+[129.34 - 131.02] Here's the problem with building AI.
+[131.38 - 133.08] It's incredibly expensive.
+[133.52 - 135.58] Every message costs computing power.
+[136.04 - 138.14] Millions of people chatting for hours a day
+[138.14 - 139.26] costs a fortune.
+[139.66 - 141.60] To keep up with OpenAI and Google,
+[141.60 - 144.22] Character.ai would need billions more.
+[144.46 - 147.42] And in 2024, that money was getting hard to find.
+[147.88 - 149.38] Then Google came back.
+[149.80 - 152.28] In August, 2024, Google signed a deal
+[152.28 - 154.70] reported at around $2.7 billion.
+[155.30 - 156.86] But read the fine print.
+[157.32 - 159.58] Google did not buy Character.ai.
+[160.10 - 161.36] Google got two things.
+[161.80 - 165.44] First, a license to use Character.ai's technology.
+[165.86 - 169.26] Not exclusive, Character.ai could still use it too.
+[169.26 - 172.48] Second, Google hired Gnome, Daniel,
+[172.74 - 174.06] and a group of their researchers.
+[174.66 - 176.20] The founders went back to the company
+[176.20 - 177.96] they'd left three years earlier.
+[178.50 - 179.72] Investors got paid out.
+[180.00 - 181.66] The founders went home to Google.
+[182.16 - 183.32] And the company itself?
+[183.76 - 184.50] It kept running.
+[185.00 - 187.24] The company's lawyer, its general counsel,
+[187.68 - 189.38] stepped in as interim CEO.
+[189.88 - 192.42] It still had the app and millions of users.
+[192.80 - 195.62] But it no longer had the people who built its brain.
+[196.20 - 198.76] This kind of deal has a nickname in Silicon Valley.
+[198.76 - 200.98] A reverse acquihire.
+[201.38 - 203.78] The same year, Microsoft did something similar
+[203.78 - 205.40] with a startup called Inflection,
+[205.92 - 208.08] and Amazon did it with one called Adept.
+[208.58 - 210.64] Hire the talent, license the tech,
+[211.10 - 212.14] skip buying the company,
+[212.52 - 214.50] and skip the long antitrust review
+[214.50 - 215.64] that comes with buying it.
+[216.08 - 216.96] Totally legal.
+[217.42 - 219.70] And for the big company, very efficient.
+[220.50 - 224.16] After the deal, Character.ai made a big decision.
+[224.64 - 227.30] It stopped trying to build its own top AI models.
+[227.30 - 230.32] Instead, it would use other companies' models
+[230.32 - 231.58] and focus on the app.
+[232.08 - 233.72] On paper, that saves money.
+[234.20 - 238.20] In reality, it turned Character.ai into something risky.
+[238.66 - 241.66] A company that rents its most important ingredient.
+[242.34 - 244.32] Think of a restaurant that fires its chef
+[244.32 - 245.92] and starts buying frozen meals.
+[246.50 - 248.18] The tables are still full for a while.
+[248.54 - 250.32] But what makes you special now?
+[250.68 - 252.54] Anyone can buy the same frozen meals.
+[253.24 - 257.48] In June, 2025, Character.ai hired a new CEO,
+[257.88 - 260.80] Karandeep Anand, a former vice president at Meta,
+[260.98 - 262.70] to grow it into a real business.
+[263.40 - 265.58] Meanwhile, the costs didn't go away.
+[265.98 - 268.94] Millions of users still meant huge server bills,
+[269.02 - 271.08] and there was a bigger problem coming.
+[271.68 - 274.28] When people spend hours a day talking to a character,
+[274.84 - 276.64] some of those people are teenagers,
+[277.00 - 279.82] and some of them are going through very hard times.
+[280.52 - 283.54] Starting in 2024, families filed lawsuits
+[283.54 - 285.60] claiming the app had harmed teens.
+[286.18 - 288.22] Regulators started asking questions too.
+[288.62 - 290.72] The Federal Trade Commission opened an inquiry
+[290.72 - 292.98] into how AI chatbots affect kids,
+[293.46 - 296.44] and Character.ai was one of the companies on its list.
+[297.06 - 301.36] In late 2025, Character.ai banned users under 18
+[301.36 - 302.72] from open-ended chats.
+[303.22 - 306.64] In January, 2026, Character.ai and Google
+[306.64 - 308.60] settled lawsuits brought by families.
+[308.98 - 311.42] I'm not going to go into the details of those cases.
+[311.90 - 314.34] What matters for this story is the business side.
+[314.88 - 318.30] Lawsuits, investigations, and safety work are expensive,
+[318.44 - 321.38] and the company's own bankruptcy filing names them
+[321.38 - 322.96] next to its operating costs
+[322.96 - 325.06] as reasons for running out of money.
+[325.88 - 328.54] Then Disney showed up, which is funny
+[328.54 - 330.94] because a year earlier, in 2025,
+[331.34 - 334.50] Disney had sent Character.ai a cease and desist letter
+[334.50 - 336.18] over chatbots of its characters.
+[336.50 - 341.08] In September, 2026, Disney hired Character.ai's CEO,
+[341.32 - 343.48] Karandeep Anand, as its first ever
+[343.48 - 344.84] chief technology officer.
+[345.32 - 347.04] A few weeks later, in the bankruptcy,
+[347.48 - 348.98] Disney agreed to offer jobs
+[348.98 - 350.70] to most of the remaining staff.
+[351.44 - 355.02] On October 12th, 2026, Character.ai filed
+[355.02 - 357.18] for Chapter 11 bankruptcy in Delaware.
+[357.72 - 359.58] Its filing listed assets and debts
+[359.58 - 363.12] each somewhere between 50 and 100 million dollars.
+[363.12 - 366.46] The opening bid, what lawyers call a stocking horse,
+[366.84 - 367.62] came from Disney.
+[368.12 - 371.38] 20 million dollars for a permanent, non-exclusive license
+[371.38 - 374.30] to some of Character.ai's technology and claims.
+[374.76 - 376.70] Not the whole company, not the app,
+[376.86 - 379.02] not the brand, not the user data,
+[379.30 - 381.14] not even the finished AI models,
+[381.52 - 383.90] just code behind its training, safety,
+[384.04 - 386.64] and serving systems, plus nine patents.
+[387.10 - 388.84] Then the state stepped in.
+[388.96 - 391.70] A coalition of 39 state attorneys general,
+[391.70 - 393.76] plus DC filed in the case,
+[394.30 - 395.70] asking for protections for kids
+[395.70 - 397.46] and for users' private chats.
+[397.90 - 399.54] In November, they asked the court
+[399.54 - 400.94] to reject the Disney deal,
+[401.32 - 403.84] arguing the bidding rules were tilted toward Disney.
+[404.08 - 406.78] Because here's a question nobody likes to ask.
+[407.18 - 409.16] When a chat bot company goes bankrupt,
+[409.54 - 412.12] what happens to millions of private conversations?
+[412.62 - 415.44] As I'm making this video, the sale is still open.
+[415.70 - 416.72] So let's count.
+[417.10 - 419.16] The investors got paid in 2024.
+[419.16 - 422.40] The founders got a huge deal and went back to Google.
+[422.78 - 426.08] And in June, 2026, Gnome left Google again,
+[426.38 - 427.86] this time for OpenAI.
+[428.28 - 430.56] Google got the technology and the people
+[430.56 - 431.92] without buying the company.
+[432.32 - 434.20] Disney may get a license and a team
+[434.20 - 435.94] for a fraction of the old price.
+[436.40 - 438.52] And Character.ai, the company,
+[438.80 - 441.60] the app millions of people talk to every day
+[441.60 - 443.48] is the one left holding the bill.
+[443.98 - 446.16] Character.ai isn't the only one either.
+[446.52 - 448.00] Bloomberg reported on startups
+[448.00 - 449.84] left struggling after these deals.
+[450.28 - 451.92] The founders jumped to Big Tech
+[451.92 - 454.52] and the colleagues they leave behind are stranded.
+[455.02 - 456.84] That's the real lesson of this story.
+[457.22 - 460.08] In AI right now, the value isn't in the app.
+[460.32 - 462.04] It's in the people and the models.
+[462.44 - 465.10] And the biggest companies have found a way to take both
+[465.10 - 466.98] without buying anything at all.
+[467.30 - 469.94] $2.7 billion didn't disappear.
+[470.26 - 472.06] It just never stayed in the company.
+[472.50 - 473.38] I'm Chavs.
+[473.48 - 475.18] If you want more stories like this,
+[475.18 - 477.74] how tech money really moves, subscribe.
+[478.20 - 479.94] Next time, we'll open another file.

@@ -1,0 +1,409 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>YT-002 · AI Graveyard · long form 16:9</title>
+<style>
+@font-face{font-family:Ant;src:url(fonts/Anton-Regular.ttf) format('truetype')}
+@font-face{font-family:Mono;src:url(fonts/SpaceMono-Bold.ttf) format('truetype');font-weight:700}
+@font-face{font-family:Pop;src:url(fonts/Poppins-ExtraBold.ttf) format('truetype');font-weight:800}
+html,body{margin:0;background:#111;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { clamp, lerp, seg, eo, eio, ss, hash, mulberry } from '/core/lib.js';
+import { SCENES, VICTIMS } from './scenes.js';
+
+// ============================================================ setup
+// Long-form style = mix of three looks (Teng 2026-11-22): C Night Desk = chapter titles, A Case File = story/evidence,
+// B Ledger = numbers; plus full-bleed photo scenes (free Magnific AI images, real logos, drawn illustrations).
+const W = 1920, H = 1080;
+const VIO = '#7C3AED', LVIO = '#9A8BF2', GOLD = '#FFD23F', INK = '#111111', PAPER = '#FFFFFF', RED = '#E62D2D', CARD = '#ECE2CC', NIGHT = '#0E081E';
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+const META = await (await fetch('voice/meta.json')).json();          // {pad, dur}: voice starts at `pad` s
+const DUR = META.dur;
+const WORDS = await (await fetch('voice/words.json')).json();         // script spelling, times already shifted by pad
+const CUES = (await (await fetch('voice/mouth.json')).json()).mouthCues;
+
+const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { throw new Error('missing ' + src); }; i.src = src; });
+const IM = {}, jobs = [];
+const need = new Set();
+for (const s of SCENES) { if (s.img) need.add(s.img); if (s.photo) need.add(s.photo);
+  for (const l of [...(s.logos || []), ...(s.cards || []).map(c => c.logo), ...(s.bars || []).map(b => b.logo)]) if (l) need.add('logos/' + l); }
+for (const k of need) jobs.push(img(`assets/${k}${/\.(png|jpg)$/.test(k) ? '' : '.png'}`).then(x => IM[k] = x));
+const LIBF = await (await fetch('chavz2/frames.json')).json();
+const RMOUTH = ['rest', 'mbp', 'small', 'ee', 'ah', 'oh', 'oo', 'fv', 'l', 'mid'];
+const TALK = {}, POSE = {};
+for (const m of RMOUTH) for (const e of ['open', 'blink']) jobs.push(img(`chavz2/talk/${m}_${e}.png`).then(x => TALK[m + e] = x));
+for (const n of Object.keys(LIBF.poses)) jobs.push(img(`chavz2/poses/${n}.png`).then(x => POSE[n] = x));
+await Promise.all(jobs);
+await document.fonts.load('100px Ant'); await document.fonts.load('700 20px Mono'); await document.fonts.load('800 58px Pop');
+
+// ============================================================ scene timing from the narration (anchor phrases)
+const norm = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9$]+/g, ' ').trim();
+const TOK = [];   // word parts ("Character.AI," → character, ai), each pointing back to its word
+WORDS.forEach((w, wi) => { for (const p of norm(w.word).split(' ')) if (p) TOK.push({ p, wi }); });
+let cursor = 0;
+function at(phrase) {   // first match of the phrase at or after the previous anchor (keeps scenes in script order)
+  const p = norm(phrase).split(' ');
+  for (let i = cursor; i < TOK.length; i++) if (p.every((x, k) => TOK[i + k]?.p === x)) { cursor = i; return WORDS[TOK[i].wi].start; }
+  throw new Error('anchor not found: ' + phrase);
+}
+for (const s of SCENES) {
+  s.t0 = s.t ?? (s.a ? at(s.a) - .12 : 0);
+  for (const it of s.items || []) if (it.at) { const c0 = cursor; it.t = at(it.at) - .05; cursor = c0; }
+}
+SCENES.forEach((s, i) => { s.t1 = SCENES[i + 1] ? SCENES[i + 1].t0 : DUR + 1; s.i = i; });
+const sceneAt = t => { let lo = 0, hi = SCENES.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (SCENES[m].t0 <= t) lo = m; else hi = m - 1; } return SCENES[lo]; };
+
+// ============================================================ helpers
+const fno = t => Math.floor(t * 30 + 1e-6);
+function cover(im, x, y, w, h, zoom = 1, fx = .5, fy = .5) {
+  const s = Math.max(w / im.width, h / im.height) * zoom, dw = im.width * s, dh = im.height * s;
+  cx.drawImage(im, x + (w - dw) * fx, y + (h - dh) * fy, dw, dh);
+}
+function txt(s, x, y, o = {}) {
+  const size = o.size || 80, font = o.font || 'Ant', wt = o.wt || '';
+  cx.save(); cx.translate(x, y); if (o.ang) cx.rotate(o.ang); if (o.alpha != null) cx.globalAlpha *= o.alpha;
+  cx.font = `${wt} ${size}px ${font}`.trim(); cx.textBaseline = 'alphabetic'; cx.letterSpacing = (o.ls || 0) + 'px';
+  const tw = cx.measureText(s).width, ax = o.align === 'right' ? -tw : o.align === 'center' ? -tw / 2 : 0;
+  if (o.bg) { const p = o.pad ?? 10; cx.fillStyle = o.bg; cx.fillRect(ax - p, -size * .82 - p, tw + p * 2, size * .9 + p * 2); }
+  if (o.stroke) { cx.lineJoin = 'round'; cx.lineWidth = o.stroke * 2; cx.strokeStyle = o.sc || INK; cx.strokeText(s, ax, 0); }
+  cx.fillStyle = o.fill || PAPER; cx.fillText(s, ax, 0); cx.restore();
+  return { x0: x + ax, x1: x + ax + tw, w: tw };
+}
+const mw = (s, size, font = 'Ant') => { cx.save(); cx.font = font.includes(' ') ? `${font.split(' ')[0]} ${size}px ${font.split(' ')[1]}` : `${size}px ${font}`; const w = cx.measureText(s).width; cx.restore(); return w; };
+// fit a line into maxW by shrinking the font
+const fit = (s, size, maxW, font = 'Ant') => Math.min(size, size * maxW / Math.max(1, mw(s, size, font)));
+const pop = (t, t0, d = .22) => t < t0 ? 0 : eo(seg(t, t0, t0 + d));
+function shadowed(fn, blur = 24, a = .45) { cx.save(); cx.shadowColor = `rgba(0,0,0,${a})`; cx.shadowBlur = blur; cx.shadowOffsetY = 10; fn(); cx.restore(); }
+function rrect(x, y, w, h, r) { cx.beginPath(); cx.roundRect(x, y, w, h, r); }
+function logoCard(name, x, y, h, k = 1) {
+  const im = IM['logos/' + name], lw = im.width * h / im.height, pad = h * .35;
+  cx.save(); cx.globalAlpha *= k; cx.translate(x, y + (1 - k) * 30);
+  shadowed(() => { cx.fillStyle = PAPER; rrect(0, 0, lw + pad * 2, h + pad * 2, h * .3); cx.fill(); });
+  cx.drawImage(im, pad, pad, lw, h); cx.restore();
+  return lw + pad * 2;
+}
+// film grain + vignette, same on every scene
+const grain = document.createElement('canvas'); grain.width = W / 2; grain.height = H / 2;
+{ const g = grain.getContext('2d'), d = g.createImageData(W / 2, H / 2), r = mulberry(1001);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() - .5) * 60; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+
+const CORK = document.createElement('canvas'); CORK.width = W; CORK.height = H;
+{ const g = CORK.getContext('2d'), r = mulberry(2002); g.fillStyle = '#2B2219'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${r() < .5 ? '255,220,170' : '0,0,0'},${r() * .10})`; g.fillRect(r() * W, r() * H, 2 + r() * 3, 2 + r() * 3); }
+  const v = g.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1100); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+// ============================================================ Chavz (Teng's real sprite), letter-by-letter lip-sync
+function mouthAt(t) {
+  let lo = 0, hi = CUES.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (CUES[m].start <= t) lo = m; else hi = m - 1; }
+  const c = CUES[lo]; if (!c || t < c.start || t >= c.end) return 'rest';
+  return RMOUTH.includes(c.value) ? c.value : 'rest';
+}
+const blinkAt = t => (t % 3.71) < .11;
+const BP = 14;
+function bordered(im, rad = 12) {
+  const c = document.createElement('canvas'); c.width = im.width + BP * 2; c.height = im.height + BP * 2; const g = c.getContext('2d');
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; g.drawImage(im, BP + Math.cos(a) * rad, BP + Math.sin(a) * rad); }
+  g.globalCompositeOperation = 'source-in'; g.fillStyle = PAPER; g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = 'source-over'; g.drawImage(im, BP, BP); return c;
+}
+const CUT = {};
+for (const k of Object.keys(TALK)) CUT['t:' + k] = bordered(TALK[k]);
+for (const k of Object.keys(POSE)) CUT['p:' + k] = bordered(POSE[k]);
+// x, y = feet; h = height of a standing Chavz. A pose shows for the first `pd` s of a scene, then he talks.
+function squareHead(t, s, cxp, cyp, s2) {
+  const lt = t - s.t0, e = ss(clamp(lt / .3)), m = mouthAt(t), eyes = blinkAt(t) ? 'blink' : 'open';
+  const pad = s2 * .07, S = s2 + pad * 2, r = s2 * .22, sc = .6 + .4 * e + (lt < .45 ? .06 * Math.sin(Math.PI * clamp(lt / .45)) : 0);
+  const rr = (w, hh, rad) => { cx.beginPath(); cx.roundRect(-w / 2, -hh / 2, w, hh, rad); };
+  cx.save(); cx.translate(cxp, cyp); cx.scale(sc, sc); cx.globalAlpha = e;
+  cx.fillStyle = 'rgba(0,0,0,.4)'; cx.save(); cx.translate(8, 14); rr(S, S, r + pad); cx.fill(); cx.restore();
+  cx.fillStyle = PAPER; rr(S, S, r + pad); cx.fill();
+  cx.lineWidth = Math.max(5, s2 * .045); cx.strokeStyle = LVIO; rr(S - pad * .7, S - pad * .7, r + pad * .7); cx.stroke();
+  cx.save(); rr(s2, s2, r); cx.clip(); cx.fillStyle = '#FAECDE'; cx.fillRect(-s2 / 2, -s2 / 2, s2, s2);
+  const T2 = TALK[m + eyes], hk = s2 / (LIBF.talk.head.chin * .92);
+  cx.drawImage(T2, -T2.width / 2 * hk, -s2 / 2 - LIBF.talk.head.chin * .04 * hk, T2.width * hk, T2.height * hk);
+  cx.restore(); cx.restore();
+}
+function chavz(t, s, x, y, h) {
+  const lt = t - s.t0, pose = s.pose && lt < (s.pd || 1.3) ? s.pose : null;
+  const m = mouthAt(t), eyes = blinkAt(t) ? 'blink' : 'open';
+  const im = pose && CUT['p:' + pose] ? CUT['p:' + pose] : CUT['t:' + m + eyes];
+  const land = lt < .25 ? .1 * Math.sin(Math.PI * lt / .25) : 0;      // tiny squash when a scene starts
+  cx.save(); cx.translate(x, y); const k = h / 1000; cx.scale(k * (1 + land * .5), k * (1 - land));
+  cx.fillStyle = 'rgba(0,0,0,.35)'; cx.beginPath(); cx.ellipse(0, -2, 150, 18, 0, 0, Math.PI * 2); cx.fill();
+  cx.drawImage(im, -im.width / 2, -im.height + BP); cx.restore();
+  return { x0: x - im.width * k / 2, x1: x + im.width * k / 2, y0: y - im.height * k };
+}
+
+// ============================================================ backgrounds
+function bgPhoto(t, s, dark = .5) {
+  const lt = t - s.t0, d = Math.max(1, s.t1 - s.t0), z = 1.04 + .08 * (s.zoomOut ? 1 - lt / d : lt / d);
+  cover(IM[s.img], 0, 0, W, H, z, s.fx ?? .5, s.fy ?? .5);
+  cx.fillStyle = `rgba(8,4,20,${s.dark ?? dark})`; cx.fillRect(0, 0, W, H);
+  const g = cx.createLinearGradient(0, 0, W * .75, 0); g.addColorStop(0, 'rgba(10,5,25,.85)'); g.addColorStop(1, 'rgba(10,5,25,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+}
+function bgNight(t) {
+  cx.fillStyle = NIGHT; cx.fillRect(0, 0, W, H);
+  const g = cx.createRadialGradient(1500, 520, 50, 1500, 520, 900); g.addColorStop(0, 'rgba(124,58,237,.75)'); g.addColorStop(1, 'rgba(124,58,237,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+}
+function bgDesk() {
+  cx.fillStyle = '#1C1820'; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = '#211C26'; for (let y = 0; y < H; y += 6) cx.fillRect(0, y, W, 2);
+}
+function bgLedger() {
+  cx.fillStyle = '#F7F3EB'; cx.fillRect(0, 0, W, H); cx.fillStyle = '#ECE6DA';
+  for (let x = 0; x < W; x += 60) cx.fillRect(x, 0, 2, H); for (let y = 0; y < H; y += 60) cx.fillRect(0, y, W, 2);
+}
+
+// ============================================================ scene kinds
+const LX = 110;   // left text column
+function wordsBlock(t, s, x, y0, maxW) {   // big stacked lines that slam in one by one
+  let y = y0;
+  (s.words || []).forEach((w, i) => {
+    const t0 = w.at ? s.items?.find(it => it.at === w.at)?.t ?? s.t0 : s.t0 + .12 + i * .32, k = pop(t, t0, .18);
+    const size = fit(w.s, w.size || 150, maxW);
+    y += size * .95;
+    if (k > 0) { cx.save(); cx.globalAlpha = k; cx.translate(-(1 - k) * 120, 0); txt(w.s, x, y, { size, fill: w.c || PAPER, stroke: w.c === GOLD || w.c === RED ? 5 : 0 }); cx.restore(); }
+    y += size * .12;
+  });
+  return y;
+}
+function subLine(t, s, x, y, delay = .9) {
+  if (!s.sub) return; const k = pop(t, s.t0 + delay, .3), size = fit(s.sub, 46, 1460 - x, 'Mono');
+  txt(s.sub, x, y + (1 - k) * 20, { size, font: 'Mono', wt: 700, fill: PAPER, alpha: k, bg: 'rgba(17,17,17,.75)', pad: 12 });
+}
+const KIND = {
+  photo(t, s) {
+    bgPhoto(t, s);
+    let y = 150;
+    if (s.logos) { let x = LX; s.logos.forEach((l, i) => { x += logoCard(l, x, y, s.logoH || 90, pop(t, s.t0 + .1 + i * .25)) + 40; }); y += (s.logoH || 90) * 1.7 + 40; }
+    y = wordsBlock(t, s, LX, y, 1250); subLine(t, s, LX + 6, y + 70);
+  },
+  title(t, s) {
+    bgNight(t);
+    const k = pop(t, s.t0, .3);
+    txt(s.label || `CHAPTER ${s.ch}`, LX, 250, { size: 44, font: 'Mono', wt: 700, fill: GOLD, alpha: k });
+    let y = 270;
+    s.lines.forEach((l, i) => { const kk = pop(t, s.t0 + .2 + i * .25, .2), size = fit(l, 190, 1250); y += size * .98;
+      if (kk > 0) { cx.save(); cx.globalAlpha = kk; cx.translate(0, (1 - kk) * 60); txt(l, LX - 6, y, { size, fill: i === s.lines.length - 1 ? GOLD : PAPER }); cx.restore(); } });
+    cx.fillStyle = VIO; cx.fillRect(LX, y + 40, 1100 * pop(t, s.t0 + .8, .5), 8);
+    if (s.logos) s.logos.forEach((l, i) => logoCard(l, LX, y + 90, 80, pop(t, s.t0 + 1 + i * .2)));
+    // ticker on top, scrolling
+    cx.fillStyle = GOLD; cx.fillRect(0, 0, W, 64);
+    const tick = 'SORA  MAR 2026   ///   ATLAS  AUG 2026   ///   NOTION MAIL  SEP 2026   ///   RELAY  SEP 2026   ///   YUPP  MAR 2026   ///   OLLIE  NOV 2026   ///   ';
+    cx.save(); cx.font = '700 30px Mono'; const tw = cx.measureText(tick).width, off = -((t * 90) % tw);
+    cx.fillStyle = INK; for (let x = off; x < W; x += tw) cx.fillText(tick, x, 44); cx.restore();
+  },
+  big(t, s) {
+    if (s.img) bgPhoto(t, s, .62); else { cx.fillStyle = s.bg || INK; cx.fillRect(0, 0, W, H); }
+    const lt = t - s.t0, z = 1 + .03 * Math.min(1, lt / 3);
+    cx.save(); cx.translate(W * .42, H * .5); cx.scale(z, z);
+    const n = s.words.length; let y = -((n - 1) * 175) / 2 + 60;
+    s.words.forEach((w, i) => { const k = pop(t, s.t0 + .1 + i * .3, .16), size = fit(w.s, w.size || 210, 1350);
+      if (k > 0) { cx.save(); cx.globalAlpha = k; cx.scale(1.4 - .4 * k, 1.4 - .4 * k); txt(w.s, 0, y, { size, fill: w.c || PAPER, align: 'center', stroke: 6 }); cx.restore(); } y += 190; });
+    cx.restore();
+    subLine(t, s, W * .42 - mw(s.sub || '', 46, 'Mono') / 2, H - 230, .7);
+  },
+  case(t, s) {
+    bgDesk();
+    s.cards.forEach((c, i) => {
+      const x = c.x ?? (i ? 930 : LX), y = c.y ?? (i ? 300 : 140), w = c.w || (i ? 540 : 780), rot = c.rot ?? (i % 2 ? -.035 : .025);
+      const LS = (c.lines || []).map(l => typeof l === 'string' ? { s: l } : l).map(L => ({ ...L, size: L.big ? fit(L.s, L.big * 1.15, w - 50) : Math.min(L.size || 42, fit(L.s, L.size || 42, w - 50, '700 Mono')) }));
+      const h = 110 + (c.logo ? 90 : 0) + LS.reduce((a, L) => a + (L.big ? L.size * .9 + 14 : L.size * 1.3), 0) + (c.stamp ? 140 : 40);
+      const k = pop(t, s.t0 + .1 + i * .55, .3);
+      if (k <= 0) return;
+      cx.save(); cx.globalAlpha = k; cx.translate(x + w / 2, y + h / 2 + (1 - k) * 90); cx.rotate(rot);
+      shadowed(() => { cx.fillStyle = CARD; cx.fillRect(-w / 2, -h / 2, w, h); }, 30, .55);
+      cx.fillStyle = '#D6C8AA'; cx.fillRect(-w / 2, -h / 2, w, 52);
+      txt(c.tab || 'CASE FILE', -w / 2 + 20, -h / 2 + 37, { size: 26, font: 'Mono', wt: 700, fill: '#5A4632' });
+      let yy = -h / 2 + 110;
+      if (c.logo) { logoCard(c.logo, -w / 2 + 24, yy - 40, 54); yy += 90; }
+      LS.forEach((L, j) => {   // typed in, letter by letter
+        const tt = s.t0 + .35 + i * .55 + j * .45, n = Math.floor(clamp((t - tt) / .03, 0, L.s.length)), size = L.size;
+        yy += L.big ? size * .9 : size * 1.3;
+        if (n > 0) txt(L.s.slice(0, n), -w / 2 + 24, yy, { size, font: L.big ? 'Ant' : 'Mono', wt: L.big ? '' : 700, fill: L.c || INK });
+        if (L.big) yy += 14;
+      });
+      if (c.stamp) { const ts = s.t0 + .6 + i * .55 + (c.lines || []).length * .45, ks = pop(t, ts, .12);
+        if (ks > 0) { cx.save(); cx.translate(-w / 2 + 40, yy + 110); cx.rotate(-.08); cx.scale(1.6 - .6 * ks, 1.6 - .6 * ks); cx.globalAlpha *= ks * .92;
+          const sw = mw(c.stamp, 64) + 40; cx.lineWidth = 7; cx.strokeStyle = RED; rrect(-10, -66, sw, 88, 10); cx.stroke();
+          txt(c.stamp, 10, 0, { size: 64, fill: RED }); cx.restore(); } }
+      cx.restore();
+    });
+    if (s.pin && s.cards.length > 1 && pop(t, s.t0 + .9, .3) > 0) {   // red string between the first two cards
+      const a = s.cards[0], b = s.cards[1], k = pop(t, s.t0 + .9, .4);
+      const p0 = [(a.x ?? LX) + (a.w || 780) - 60, (a.y ?? 140) + 40], p1 = [(b.x ?? 930) + 40, (b.y ?? 300) + 80];
+      cx.strokeStyle = RED; cx.lineWidth = 5; cx.beginPath(); cx.moveTo(...p0); cx.lineTo(lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k)); cx.stroke();
+      for (const p of [p0, p1]) { cx.fillStyle = '#B91C1C'; cx.beginPath(); cx.arc(p[0], p[1], 12, 0, Math.PI * 2); cx.fill(); }
+    }
+    if (s.head) txt(s.head, LX, H - 150, { size: 70, fill: PAPER, alpha: pop(t, s.t0 + .5) });
+  },
+  ledger(t, s) {
+    bgLedger();
+    txt(s.head || '', LX, 120, { size: 40, font: 'Mono', wt: 700, fill: VIO });
+    const base = 820, top = 340, bw = 240, max = Math.max(...s.bars.map(b => b.v));
+    s.bars.forEach((b, i) => {
+      const x = LX + 60 + i * 400, k = eio(seg(t, s.t0 + .2 + i * .6, s.t0 + 1.2 + i * .6)), h = Math.max(8, (base - top) * b.v / max) * k;
+      cx.fillStyle = b.c || INK; cx.fillRect(x, base - h, bw, h); if (!b.c) { cx.fillStyle = GOLD; cx.fillRect(x, base - h, bw, Math.min(16, h)); }
+      if (k > .05) { txt(b.label, x, base - h - 30, { size: fit(b.label, 120, 380), fill: b.c || INK, alpha: clamp(k * 2) });
+        txt(b.cap, x, base + 60, { size: 34, font: 'Mono', wt: 700, fill: INK, alpha: clamp(k * 2) }); }
+      if (b.logo && k > .05) logoCard(b.logo, x, base + 90, 44, clamp(k * 2));
+    });
+    if (s.note) { const nx = LX + 80 + s.bars.length * 400; wordsBlock(t, { ...s, words: s.note.map(w => ({ ...w, c: w.c || INK })), t0: s.t0 + 1.4 }, nx, 300, 1480 - nx); }
+  },
+  score(t, s) {   // who won: a ledger scoreboard
+    bgLedger();
+    txt(s.head, LX, 175, { size: 110, fill: INK });
+    s.rows.forEach((r, i) => {
+      const tt = r.at ? s.items.find(it => it.at === r.at).t : s.t0 + .3 + i * .5, k = pop(t, tt, .25), y = 250 + i * 128;
+      if (k <= 0) return;
+      cx.save(); cx.globalAlpha = k; cx.translate((1 - k) * -80, 0);
+      cx.fillStyle = r.lose ? 'rgba(230,45,45,.12)' : 'rgba(124,58,237,.10)'; cx.fillRect(LX, y, 1240, 104);
+      txt(r.lose ? '✕' : '✓', LX + 24, y + 80, { size: 76, font: 'Pop', wt: 800, fill: r.lose ? RED : VIO });
+      txt(r.who, LX + 120, y + 78, { size: 66, fill: INK });
+      txt(r.what, LX + 560, y + 70, { size: 38, font: 'Mono', wt: 700, fill: r.lose ? RED : '#444' });
+      cx.restore();
+    });
+  },
+  episode(t, s) {   // Case Drama title card: black, letterbox, EPISODE N, the name, the victim
+    cx.fillStyle = '#050307'; cx.fillRect(0, 0, W, H);
+    const g = cx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, 900); g.addColorStop(0, 'rgba(124,58,237,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    const lb = 110 * eo(seg(t - s.t0, 0, .4)); cx.fillStyle = '#000'; cx.fillRect(0, 0, W, lb); cx.fillRect(0, H - lb, W, lb);
+    const k1 = pop(t, s.t0 + .1, .3), k2 = pop(t, s.t0 + .35, .35), k3 = pop(t, s.t0 + .8, .3);
+    txt(`EPISODE ${String(s.ep).padStart(2, '0')}`, W / 2, 380, { size: 46, font: 'Mono', wt: 700, fill: GOLD, align: 'center', ls: 14, alpha: k1 });
+    const size = fit(s.name, 230, 1500);
+    cx.save(); cx.globalAlpha = k2; cx.translate(W / 2, 600); cx.scale(1.15 - .15 * k2, 1.15 - .15 * k2); txt(s.name, 0, 0, { size, fill: PAPER, align: 'center' }); cx.restore();
+    cx.fillStyle = GOLD; const lw = 900 * eio(seg(t, s.t0 + .5, s.t0 + 1.1)); cx.fillRect(W / 2 - lw / 2, 650, lw, 6);
+    txt(s.victim || '', W / 2, 740, { size: fit(s.victim || '', 54, 1400, '700 Mono'), font: 'Mono', wt: 700, fill: LVIO, align: 'center', ls: 6, alpha: k3 });
+  },
+  grave(t, s) {     // drawn night graveyard: moon, stars, fog, stones rising from the ground
+    const lt = t - s.t0, d = Math.max(1, s.t1 - s.t0), z = 1 + .04 * lt / d;
+    cx.save(); cx.translate(W / 2, H / 2); cx.scale(z, z); cx.translate(-W / 2, -H / 2);
+    const sky = cx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#05030C'); sky.addColorStop(1, s.old ? '#1E1A10' : '#160C2A'); cx.fillStyle = sky; cx.fillRect(-60, -60, W + 120, H + 120);
+    for (let i = 0; i < 90; i++) { const x = hash(i * 7.1) * W, y = hash(i * 3.3) * 560, a = .3 + .5 * hash(i * 1.7 + fno(t) * .02); cx.fillStyle = `rgba(255,255,255,${a})`; cx.fillRect(x, y, 2, 2); }
+    const mg = cx.createRadialGradient(1500, 210, 10, 1500, 210, 260); mg.addColorStop(0, 'rgba(255,240,200,.95)'); mg.addColorStop(.25, 'rgba(255,240,200,.35)'); mg.addColorStop(1, 'rgba(255,240,200,0)');
+    cx.fillStyle = mg; cx.fillRect(1240, -50, 520, 520); cx.fillStyle = '#FFF4D6'; cx.beginPath(); cx.arc(1500, 210, 62, 0, Math.PI * 2); cx.fill();
+    cx.fillStyle = '#0B0814'; cx.beginPath(); cx.moveTo(-60, 800); for (let x = -60; x <= W + 60; x += 40) cx.lineTo(x, 790 + Math.sin(x / 260) * 26); cx.lineTo(W + 60, H + 60); cx.lineTo(-60, H + 60); cx.fill();
+    const ids = s.stones || [], n = ids.length, x0 = n > 3 ? 620 : 760, x1 = n > 3 ? 1480 : 1440;
+    ids.forEach((id, i) => {
+      const v = VICTIMS.find(q => q.id === id), x = n === 1 ? 1110 : lerp(x0, x1, i / (n - 1)), sw = n > 3 ? 170 : 220, sh = sw * 1.35;
+      const k = eo(seg(t, s.t0 + .1 + i * .18, s.t0 + .6 + i * .18)), y = 830 - (sh - 20) * k, lit = s.light === 'all' || s.light === id;
+      cx.save(); cx.beginPath(); cx.rect(x - sw, 0, sw * 2, 840); cx.clip();
+      cx.save(); if (lit) { cx.shadowColor = 'rgba(255,210,63,.75)'; cx.shadowBlur = 40; }
+      cx.fillStyle = v.old ? '#4A4636' : '#3A3446'; cx.beginPath(); cx.moveTo(x - sw / 2, y + sh); cx.lineTo(x - sw / 2, y + sw / 2); cx.arc(x, y + sw / 2, sw / 2, Math.PI, 0); cx.lineTo(x + sw / 2, y + sh); cx.fill(); cx.restore();
+      cx.lineWidth = 4; cx.strokeStyle = lit ? GOLD : 'rgba(255,255,255,.18)'; cx.beginPath(); cx.moveTo(x - sw / 2 + 10, y + sh); cx.lineTo(x - sw / 2 + 10, y + sw / 2); cx.arc(x, y + sw / 2, sw / 2 - 10, Math.PI, 0); cx.lineTo(x + sw / 2 - 10, y + sh); cx.stroke();
+      txt('R.I.P.', x, y + sw * .42, { size: sw * .13, font: 'Mono', wt: 700, fill: 'rgba(255,255,255,.55)', align: 'center' });
+      txt(v.name, x, y + sw * .72, { size: fit(v.name, sw * .3, sw * .82), fill: lit ? GOLD : '#E8E2F0', align: 'center' });
+      txt(v.died, x, y + sw * .92, { size: sw * .11, font: 'Mono', wt: 700, fill: 'rgba(255,255,255,.7)', align: 'center' });
+      cx.restore();
+      if (s.tags?.[i] && k > .9) { const kk = pop(t, s.t0 + 1 + i * .3, .25); txt(s.tags[i], x, y - 30, { size: 30, font: 'Mono', wt: 700, fill: INK, bg: GOLD, pad: 10, align: 'center', alpha: kk }); }
+    });
+    for (let i = 0; i < 5; i++) { const fx = ((t * (14 + i * 6) + i * 500) % (W + 900)) - 450, fy = 800 + i * 28;
+      const fg = cx.createRadialGradient(fx, fy, 10, fx, fy, 420); fg.addColorStop(0, `rgba(200,190,230,${s.fog ? .16 : .08})`); fg.addColorStop(1, 'rgba(200,190,230,0)'); cx.fillStyle = fg; cx.fillRect(fx - 420, fy - 160, 840, 320); }
+    cx.restore();
+    const g2 = cx.createLinearGradient(0, 0, W * .5, 0); g2.addColorStop(0, 'rgba(5,3,12,.75)'); g2.addColorStop(1, 'rgba(5,3,12,0)'); cx.fillStyle = g2; cx.fillRect(0, 0, W, H);
+    const y = wordsBlock(t, s, LX, 120, 900); subLine(t, s, LX + 6, y + 60);
+  },
+  board(t, s) {     // the case board: one polaroid per victim, cause tags, red strings
+    cx.drawImage(CORK, 0, 0);
+    txt(s.head, LX, 128, { size: 76, fill: GOLD, alpha: pop(t, s.t0, .3) });
+    const CC = { COST: GOLD, FAMILY: LVIO, GIANTS: RED, WARNING: '#9A9A9A' }, cw = 240, ch = 290;
+    const pos = i => i < 4 ? [LX + i * 285, 190] : [LX + 140 + (i - 4) * 285, 540];
+    const killer = [1290, 330, 330, 200], mk = s.merge ? eio(seg(t, s.t0 + 1.0, s.t0 + 2.2)) : 0;
+    const shown = VICTIMS.filter(v => s.show.includes(v.id));
+    if (mk > 0) shown.forEach((v, i) => { const [x, y] = pos(i), p0 = [x + cw / 2, y + 20], p1 = [killer[0] + 30, killer[1] + 40];
+      cx.strokeStyle = RED; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(...p0); cx.lineTo(lerp(p0[0], p1[0], mk), lerp(p0[1], p1[1], mk)); cx.stroke(); });
+    shown.forEach((v, i) => {
+      const [x, y] = pos(i), k = pop(t, s.items?.[i]?.t ?? s.t0 + .15 + i * .2, .3), rot = (hash(i * 9.3) - .5) * .08;
+      if (k <= 0) return;
+      cx.save(); cx.globalAlpha = k; cx.translate(x + cw / 2, y + ch / 2 - (1 - k) * 40); cx.rotate(rot);
+      shadowed(() => { cx.fillStyle = '#F4F0E6'; cx.fillRect(-cw / 2, -ch / 2, cw, ch); }, 18, .5);
+      cx.fillStyle = v.old ? '#2C2A22' : '#15101F'; cx.fillRect(-cw / 2 + 14, -ch / 2 + 14, cw - 28, 170);
+      txt(v.name, 0, -ch / 2 + 110, { size: fit(v.name, 64, cw - 50), fill: PAPER, align: 'center' });
+      txt(v.died, 0, -ch / 2 + 160, { size: 22, font: 'Mono', wt: 700, fill: GOLD, align: 'center' });
+      txt(v.who, 0, -ch / 2 + 218, { size: fit(v.who, 20, cw - 30, '700 Mono'), font: 'Mono', wt: 700, fill: '#333', align: 'center' });
+      const c = CC[v.cause]; txt(v.cause, 0, -ch / 2 + 265, { size: 30, fill: v.cause === 'COST' ? INK : PAPER, bg: c, pad: 8, align: 'center' });
+      cx.fillStyle = '#B91C1C'; cx.beginPath(); cx.arc(0, -ch / 2 + 8, 11, 0, Math.PI * 2); cx.fill();
+      cx.restore();
+    });
+    (s.causes || []).forEach((c, i) => { const k = pop(t, s.items?.[7 + i]?.t ?? s.t0 + .5 + i * .3, .25), y0 = 240 + i * 90, y = lerp(y0, killer[1] + 60, mk), a = k * (1 - mk);
+      if (a > 0) txt(c, killer[0] + 20, y, { size: 56, fill: c === 'COST' ? INK : PAPER, bg: CC[c], pad: 12, alpha: a }); });
+    if (mk > 0) { const kk = pop(t, s.t0 + 2.0, .25); cx.save(); cx.globalAlpha = kk; cx.translate(killer[0], killer[1]); cx.rotate(-.03);
+      shadowed(() => { cx.fillStyle = RED; cx.fillRect(0, 0, killer[2], killer[3]); }, 24, .5);
+      txt('ONE KILLER', 24, 80, { size: 64, fill: PAPER }); txt('3 MASKS', 24, 160, { size: 64, fill: GOLD }); cx.restore(); }
+  },
+  noam(t, s) {
+    bgPhoto(t, s, .6);
+    const k = pop(t, s.t0 + .1, .3), x = LX, y = 140, w = 470, h = 590;
+    cx.save(); cx.globalAlpha = k; cx.translate(0, (1 - k) * 60);
+    shadowed(() => { cx.fillStyle = '#F5F0FA'; rrect(x - 20, y - 20, w + 40, h + 40, 22); cx.fill(); });
+    cx.save(); rrect(x, y, w, h, 14); cx.clip(); const p = IM[s.photo]; cx.drawImage(p, ...s.crop, x, y, w, h); cx.restore();
+    cx.restore();
+    wordsBlock(t, s, 700, 160, 800); subLine(t, s, 706, 760);
+  },
+};
+
+// ============================================================ captions (Chavz brand: violet bar, the live word in gold)
+const capTxt = d => d.replace(/[“”"]/g, '');
+const CHUNKS = (() => {
+  const ch = []; let cur = [];
+  WORDS.forEach((x, i) => { cur.push(x); const nx = WORDS[i + 1], len = cur.map(c => c.word).join(' ').length;
+    if (!nx || /[.,?!:—]$/.test(x.word) || nx.start - x.end > .3 || cur.length >= 5 || len > 26) { ch.push(cur); cur = []; } });
+  return ch.map((c, i) => ({ w: c, t0: c[0].start - .05, t1: ch[i + 1] ? Math.min(ch[i + 1][0].start - .05, c[c.length - 1].end + .6) : c[c.length - 1].end + .4 }));
+})();
+const CAPX = 820, CAPY = 985, CS = 50;
+function captions(t) {
+  const c = CHUNKS.find(c => t >= c.t0 && t < c.t1); if (!c) return;
+  const k = eo(seg(t, c.t0, c.t0 + .1));
+  cx.save(); cx.font = `800 ${CS}px Pop`;
+  const ws = c.w.map(x => capTxt(x.word)), sp = cx.measureText(' ').width + 10, wd = ws.map(x => cx.measureText(x).width);
+  const tw = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1), padX = 26, bh = CS + 34;
+  cx.translate(CAPX, CAPY); cx.globalAlpha = k;
+  cx.fillStyle = 'rgba(124,58,237,.92)'; rrect(-tw / 2 - padX, -bh / 2, tw + padX * 2, bh, 20); cx.fill();
+  let x = -tw / 2;
+  ws.forEach((s, i) => { const w = c.w[i], live = t >= w.start - .03 && t < (c.w[i + 1] ? c.w[i + 1].start - .03 : c.t1);
+    if (live) { cx.fillStyle = GOLD; rrect(x - 9, -CS * .6, wd[i] + 18, CS * 1.2, 10); cx.fill(); }
+    cx.fillStyle = live ? INK : PAPER; cx.fillText(s, x, CS * .36); x += wd[i] + sp; });
+  cx.restore();
+}
+const SUBS = CHUNKS.map(c => ({ t0: c.t0, t1: c.t1, text: c.w.map(x => x.word).join(' ') }));
+
+// ============================================================ render
+const HQ = { title: [1560, 1050, 900], big: [1660, 1060, 760], grave: [1760, 1060, 520] };   // Chavz bigger on chapter cards and punch words
+function render(t) {
+  t = clamp(t, 0, DUR);
+  const s = sceneAt(t), lt = t - s.t0;
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+  // cut-in: the new scene slides 5% and flashes for 2 frames
+  const kin = eo(seg(lt, 0, .22)); cx.setTransform(1, 0, 0, 1, (1 - kin) * W * .05 * (s.i % 2 ? -1 : 1), 0);
+  KIND[s.kind](t, s);
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  if (lt < .067 && s.i) { cx.fillStyle = 'rgba(255,255,255,.18)'; cx.fillRect(0, 0, W, H); }
+  const [x, y, h] = s.chavz || HQ[s.kind] || [1700, 1060, 560];
+  // mix: square head on evidence / numbers / score / Noam scenes, full-body Chavz everywhere else
+  if (s.noChavz || s.kind === 'episode') {} else if (s.sq ?? ['case', 'ledger', 'score', 'noam', 'board'].includes(s.kind)) squareHead(t, s, 1700, 800, 300);
+  else chavz(t, s, x, y, h);
+  captions(t);
+  cx.globalCompositeOperation = 'overlay'; cx.globalAlpha = .10; cx.drawImage(grain, 0, 0, W, H); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+  const v = cx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * 1.05); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.35)');
+  cx.fillStyle = v; cx.fillRect(0, 0, W, H);
+}
+
+// ============================================================ sound events (cuts, slams, stamps, typing)
+const EV = []; const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
+for (const s of SCENES) {
+  if (!s.i) continue;
+  ev(s.t0, s.kind === 'title' || s.kind === 'episode' ? 'whoosh' : 'cut');
+  if (s.stinger) ev(s.t0, 'stinger', { g: 1 });
+  if (s.kind === 'big') ev(s.t0 + .1, 'slam', { g: .9 });
+  if (s.kind === 'case') s.cards.forEach((c, i) => { ev(s.t0 + .35 + i * .55, 'type', { d: Math.min(1.5, (c.lines || []).length * .45), g: .4 }); if (c.stamp) ev(s.t0 + .6 + i * .55 + (c.lines || []).length * .45, 'stamp', { g: .8 }); });
+  if (s.kind === 'ledger') s.bars.forEach((b, i) => ev(s.t0 + .2 + i * .6, 'rise', { d: 1 }));
+}
+
+window.DUR = DUR; window.EV = EV; window.SUBS = SUBS; window.SCENES = SCENES;
+window.render = render;
+window.READY = true;
+render(+(new URLSearchParams(location.search).get('t') || 0));
+</script></body></html>

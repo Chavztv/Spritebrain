@@ -1,0 +1,23 @@
+{
+  "duration": 39.58,
+  "picture": "/home/user/short-drama/deadline-dc7q/edit/drama-work/out/edit/edit_music.mp4",
+  "room": "/home/user/short-drama/deadline-dc7q/edit/drama-work/out/edit/edit_edit.mp4",
+  "score": "/home/user/short-drama/deadline-dc7q/edit/drama-work/music/edit/m1.mp3",
+  "out": "realism-001-deadline-final.mp4",
+  "windows": {
+    "heidi": [[7.487, 8.724], [8.607, 9.464], [9.347, 11.754], [12.707, 14.207], [24.148, 25.845], [32.098, 33.285], [33.168, 34.368]],
+    "dante": [[11.637, 12.824], [15.568, 16.605], [16.488, 17.818], [25.728, 27.308], [36.933, 38.55], [38.433, 39.703]]
+  },
+  "rain_fill": {"from": 0.0, "to": 4.5, "until": 30.6, "gain": 0.5},
+  "tracks": [{"file": "dante_new.mp3", "who": "dante"}],
+  "lines": [
+    {"file": "l1.mp3", "pieces": [
+      {"src": [0.00, 0.66], "at": 7.565},
+      {"src": [1.00, 2.52], "at": 8.685, "tempo": 1.5},
+      {"src": [2.54, 4.12], "at": 9.64, "tempo": 1.12}]},
+    {"file": "bukas.mp3", "trim": true, "at": 12.767},
+    {"file": "ano.mp3", "trim": true, "at": 24.228},
+    {"file": "paano.mp3", "trim": true, "at": 32.178}
+  ],
+  "levels": {"voices": -15, "score": -26, "final": -14}
+}

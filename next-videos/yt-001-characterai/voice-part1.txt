@@ -1,0 +1,47 @@
+In August 2024, Google paid two point seven billion dollars to a company called Character.AI.
+
+In October 2026, that company filed for bankruptcy.
+
+And the best offer on the table came from Disney: twenty million dollars. Not for the company. Not even for the app. For a license to some of its code.
+
+So where did two point seven billion dollars go? Here's the strange part: nobody stole it. Everything in this story was legal. And that's exactly why it matters.
+
+I'm Chavz. Let's open the file.
+
+To understand Character.AI, you have to meet Noam Shazeer.
+
+In 2017, Noam was one of the eight Google researchers who wrote a paper called "Attention Is All You Need." It introduced the Transformer. That's the T in ChatGPT. Almost every AI chatbot you've used is built on that idea.
+
+A few years later, Noam and another Google engineer, Daniel De Freitas, built a chatbot inside Google. You might know it later as LaMDA. It could hold a real conversation. They wanted to put it in front of the public.
+
+Google said no. Too risky. Not ready.
+
+So in 2021, they left. They started their own company, and they called it Character.AI.
+
+The idea was simple. Don't build one assistant. Build millions of characters.
+
+You could talk to a fake Napoleon. A therapist-style bot. A video game hero. Or a character you made yourself. The app opened to the public in September 2022, a couple of months before ChatGPT.
+
+And people loved it. Not "tried it once" loved it. Some users spent hours a day talking to their characters. For a lot of them it wasn't a tool. It was company.
+
+By 2025, about twenty million people were using it every month. And the company's own CEO said the average user spent around eighty minutes a day talking to characters.
+
+Investors had noticed early. Back in March 2023, Andreessen Horowitz led a one hundred fifty million dollar round, valuing Character.AI at one billion dollars.
+
+The company was barely two years old. And it had almost no revenue.
+
+Here's the problem with building AI: it's incredibly expensive. Every message costs computing power. Millions of people chatting for hours a day costs a fortune.
+
+To keep up with OpenAI and Google, Character.AI would need billions more. And in 2024 that money was getting hard to find.
+
+Then Google came back.
+
+In August 2024, Google signed a deal reported at around two point seven billion dollars. But read the fine print. Google did not buy Character.AI.
+
+Google got two things. First, a license to use Character.AI's technology. Not exclusive. Character.AI could still use it too. Second, Google hired Noam, Daniel, and a group of their researchers. The founders went back to the company they'd left three years earlier.
+
+Investors got paid out. The founders went home to Google. And the company itself? It kept running. The company's lawyer, its general counsel, stepped in as interim CEO. It still had the app and millions of users. But it no longer had the people who built its brain.
+
+This kind of deal has a nickname in Silicon Valley: a "reverse acqui-hire." The same year, Microsoft did something similar with a startup called Inflection, and Amazon did it with one called Adept. Hire the talent, license the tech, skip buying the company, and skip the long antitrust review that comes with buying it.
+
+Totally legal. And for the big company, very efficient.

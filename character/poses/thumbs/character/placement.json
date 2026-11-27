@@ -1,0 +1,15 @@
+{
+ "scale": 0.36906019007391766,
+ "offset": [
+  3.177402323125648,
+  12.095036958817317
+ ],
+ "frame": [
+  840,
+  1440
+ ],
+ "swap_y0": 130,
+ "master": "character/chavz-fullbody-master.png",
+ "pose_source": "raw\\thumbs.png",
+ "lipsync": true
+}

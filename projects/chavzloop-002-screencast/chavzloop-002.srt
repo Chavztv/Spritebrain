@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:03,300
+Bawat reel ko, galing sa iisang utak.
+
+2
+00:00:03,350 --> 00:00:04,540
+Part 2 'to.
+
+3
+00:00:04,570 --> 00:00:07,540
+Sa Part 1, si Claude ang gumawa ng video.
+
+4
+00:00:07,570 --> 00:00:10,880
+Ngayon, kung paano niya naaalala lahat.
+
+5
+00:00:10,910 --> 00:00:12,800
+Gumawa ako ng isang folder.
+
+6
+00:00:12,830 --> 00:00:15,160
+Tinawag ko siyang Sprite Brain.
+
+7
+00:00:15,190 --> 00:00:15,650
+Nandito ang character ko, ang boses ko, ang brand ko,
+
+8
+00:00:15,650 --> 00:00:16,920
+x0
+
+9
+00:00:16,950 --> 00:00:18,100
+x1
+
+10
+00:00:18,130 --> 00:00:19,190
+x2
+
+11
+00:00:19,190 --> 00:00:19,670
+at bawat video na natapos namin.
+
+12
+00:00:19,670 --> 00:00:21,630
+x3
+
+13
+00:00:21,630 --> 00:00:25,480
+Tapos may isang file sa loob: CLAUDE.md
+
+14
+00:00:25,510 --> 00:00:27,700
+Dito nakasulat ang rules ko.
+
+15
+00:00:27,730 --> 00:00:29,200
+Walang pixelated na character.
+
+16
+00:00:29,230 --> 00:00:31,900
+Laging HD ang upload.
+
+17
+00:00:31,930 --> 00:00:34,160
+Pag binuksan ko si Claude sa folder na 'yan,
+
+18
+00:00:34,190 --> 00:00:35,640
+binabasa niya agad 'yan.
+
+19
+00:00:35,670 --> 00:00:38,340
+Kaya hindi ko na inuulit ang instructions ko.
+
+20
+00:00:38,370 --> 00:00:41,100
+Pag may binago kami, isang double-click lang,
+
+21
+00:00:41,130 --> 00:00:42,800
+naka-save na ulit lahat.
+
+22
+00:00:42,830 --> 00:00:46,540
+Bawat bagong video, may bagong lesson na nase-save dito.
+
+23
+00:00:46,570 --> 00:00:48,940
+Kaya kahit ilang reels pa ang gawin namin,
+
+24
+00:00:48,970 --> 00:00:15,620
+pareho pa rin ang quality, kasi—

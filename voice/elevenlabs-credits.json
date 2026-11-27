@@ -1,0 +1,8 @@
+{
+ "balance": 66362,
+ "total": 90000,
+ "as_of": "2026-11-06",
+ "source": "live read 2026-11-06: 9,356 of 90,000 used",
+ "renews": "November 13",
+ "note": "Between live reads, subtract credit_costs. Last: -7,990 YT-002 voice (4,742 + 3,248, 2026-11-24). Earlier -721 chavzloop-003. YT-001 (~7,340) may not be subtracted yet."
+}

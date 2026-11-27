@@ -1,0 +1,50 @@
+{
+  "video": "chavzloop-002-screencast",
+  "title": "Iisang utak (Part 2 of 001)",
+  "status": "APPROVED 2026-11-11 (v1) — POSTED on FB 2026-11-11: https://www.facebook.com/reel/1170358128669463/",
+  "script": "I:\\SPRITEBRAIN\\next-videos\\002-part2-chavzloop-001\\SCRIPT.md (approved by Teng 2026-11-11)",
+  "tests": "all 3 passed 2026-11-11 — proof in I:\\SPRITEBRAIN\\next-videos\\002-part2-chavzloop-001\\proof\\",
+  "style": "screencast (Living Screencast, 001 v5 template)",
+  "voice": {
+    "voice_id": "xQBcWvYBG6iJ8RZdy3Jj",
+    "model": "eleven_v4",
+    "flow_id": "sFSKW4XqEzVoOIoEpHhT",
+    "take_used": "TWGcUxqS820K6TXV2XZQ (Part one / Part two spelled out)",
+    "take_unused": "wWSkbGsLYYXg077XNeUp (digits read as 'Part dalawa / isa') — kept in source/take1/",
+    "file": "source/voice.mp3",
+    "duration_s": 51.2
+  },
+  "film_duration_s": 51.6,
+  "elevenlabs_credits": {
+    "before": 79814,
+    "after": 78354,
+    "kind": "tracked"
+  },
+  "paid": [
+    {
+      "step": "Chavz voice take 1 (digits 'Part 2' — not used)",
+      "amount": "728 ElevenLabs credits",
+      "usd": 0.12
+    },
+    {
+      "step": "Chavz voice take 2 ('Part two' spelled out — used)",
+      "amount": "732 ElevenLabs credits",
+      "usd": 0.12
+    }
+  ],
+  "lessons": [
+    "Numbers in the voice text must be English words ('Part two'), never digits — saved in chavzscript and build-notes.",
+    "Elements near the top of the monitor (sidebar, Explorer 'New') can't hold the sprite: the camera can't go above the monitor, so his head is cut. Stand him on rows lower down, to the right of the label."
+  ],
+  "v2": {
+    "built": "2026-11-11",
+    "status": "kept as the chavzsquare reference only — Teng: leave it (2026-11-11). Facebook keeps v1.",
+    "changes": [
+      "square-head section 21.5-31.6 s, morphs on the beat",
+      "sidebar shot inside the phone side-crop safe zone (cam x 380)",
+      "chapter labels lower-centre, 40 px, flash ~1.6 s then fade"
+    ],
+    "checks": "loop PASS 0.52 (HQ), -14.0 LUFS, no black frames",
+    "v1_files": "v1-posted/"
+  }
+}

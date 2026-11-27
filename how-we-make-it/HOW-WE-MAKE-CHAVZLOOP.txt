@@ -1,0 +1,103 @@
+HOW WE MAKE A CHAVZLOOP VIDEO — from scratch, step by step
+Chavz (Teng) · written 2026-11-11 · based on video 001 "Lahat ng reel ko, gawa ni Claude" (approved)
+
+What it is: a 9:16 Facebook Reel, about one minute long, in Taglish, where a small version of me (my real
+sprite character) hops around the screen, and the last frame is the same as the first frame - so it loops forever.
+Made with Claude (Claude Code) and the Lemo-Opuscar film style library.
+
+
+PART 1 - THE ONE-TIME SETUP (already done)
+------------------------------------------
+1. MY CHARACTER
+   My full-body sprite was turned into a talking kit with Higgsfield: one body picture, one blinking
+   picture, and 5 mouth shapes so he can lip-sync.
+
+2. THE 4 POSES
+   Point, cheer, shh and thumbs-up were made with Magnific (Nano Banana), all from the approved body.
+   My real head was pasted back on each one so the face always matches. (About 260 credits.)
+
+3. THE SMALL SPRITE
+   A small version of every pose with a see-through background, so he can hop around like a little mascot.
+
+4. THE FILM LIBRARY
+   Lemo-Opuscar (a library of film styles made in code) was installed and fixed to run on Windows.
+
+
+PART 2 - MAKING ONE VIDEO (repeat every time)
+---------------------------------------------
+1. SEND A LINK
+   I send a video link. Claude downloads it and writes down every word. We only take the IDEA -
+   never the other person's words or footage.
+
+2. WRITE THE SCRIPT
+   Claude writes an original Taglish script the way I talk. The trick: the last line flows straight
+   back into the first line, so the video can loop. I review and approve it.
+
+3. PICK THE STYLE
+   Claude picks the Lemo-Opuscar style that fits the script.
+   Video 001 used "Living Screencast" (a computer screen with the camera moving around it).
+
+4. MAKE MY VOICE
+   ElevenLabs makes the voice in my Chavz voice, one take. The price is checked first.
+   (Video 001: about 830 credits.)
+
+5. WORD TIMING
+   Every word gets its exact time, to the split second. Captions, lip-sync and camera moves
+   all follow these times.
+
+6. BUILD THE FILM IN CODE
+   Every screen, window and caption is drawn by code - no screenshots, no stock footage.
+   The style's own character is replaced by my small sprite. He:
+     - hops from button to button,
+     - points, cheers or does "shh" at the right moments,
+     - blinks and lip-syncs to the voice,
+     - has NO up-down bouncing.
+
+7. THE LOOP ENDING
+   The camera pushes into the small preview window. My sprite does one last jump and lands back
+   in his own body - exactly how he stands in the very first frame. So the end = the beginning.
+
+8. SOUND
+   - Music made to fit the exact length.
+   - Small blip sounds for each jump and landing. No outro "whoosh".
+   - The voice is evened out line by line, so the ending is as loud as the beginning (smooth loop).
+   - Loudness set to Facebook's level.
+
+9. CHECKS
+   - A tool compares the first and last frame; they must almost match
+     (video 001 scored 0.52 - the limit is 1.0).
+   - Captions, size (1080x1920) and length are checked.
+
+10. MY REVIEW
+    I watch it and say what to change. Video 001 took 5 versions before "Approved".
+
+11. SAVE IT
+    Everything is saved in I:\SPRITEBRAIN (double-click sync.cmd) and the log is updated.
+
+12. FACEBOOK UPLOAD PACK
+    Claude prepares the caption, hashtags and cover. I post it myself - Claude never uploads.
+
+
+WHAT I DO EACH TIME
+-------------------
+  1. Send the link.
+  2. Approve the script.
+  3. Review the video and say what to change.
+  4. Post it myself.
+
+
+THE RULES WE FOLLOW
+-------------------
+- Always my real sprite character. Never pixelated, never redrawn as another mascot.
+- In every Lemo-Opuscar style, the style's character is replaced by my sprite.
+- Original script only - ideas from the source, never its words or footage.
+- Check the price before anything paid; ask first if it's more than about 1 US dollar.
+- Nothing is posted without my go-ahead.
+- Everything is saved and updated in I:\SPRITEBRAIN.
+
+
+TOOLS USED
+----------
+Claude Code (Claude desktop app) · Lemo-Opuscar style library · ElevenLabs (my voice) ·
+Higgsfield (talking kit) · Magnific / Nano Banana (poses) · faster-whisper (word timing, runs on my PC) ·
+ffmpeg (video + sound) · all music and sound effects made in code.

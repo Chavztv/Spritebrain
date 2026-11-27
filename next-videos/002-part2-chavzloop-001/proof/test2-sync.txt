@@ -1,0 +1,7 @@
+Test 2 — sync.cmd, 2026-11-11 12:48
+== character ==
+== brand, grades, templates, voice ==
+== skills ==
+== loop reels ==
+== git snapshot ==
+Saved snapshot. 
